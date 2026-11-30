@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SUNDAY, NOVEMBER 29, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://pagesix.com/wp-content%2Fuploads%2Fsites%2F3%2F2026%2F11%2F150378372.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Judi Dench, 91, gives cheeky response when asked if she will go under the knife like Kris Jenner</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he iconic actress, 91, issued a cheeky response when asked by a fan whether she’d get a $100,000 facelift similar to the “Kardashians” star, 71, the Guardian reported in an interview Saturday. “It’s too late for me to have a facelift now; the whole thing has dropped off,” she responded. “But, whoever Kris Jenner is, good luck to her, I say.” “Laughter is vital — at least it is for me — as well as remaining optimistic; always look for the pluses in life.” In May 2025, Page Six previously confirmed that Jenner went under for a “facelift maestro” with plastic surgeon Dr. Steven Levine. At the time, the momager sent the internet into a frenzy when several fans mistook her for one of her daughters during an outing in Paris. “I had a facelift about 15 years ago, so it was time for a refresh,” she told the outlet. “I decided to do this facelift because I want to be the best version of myself, and that makes me happy.” “Just because you get older, it doesn’t mean you should give up on yourself,” the “Keeping Up With the Kardashians” alum continued. “If you feel comfortable in your skin and you want to age gracefully – meaning you don’t want to do anything – then don’t do anything. But for me, this is aging gracefully. It’s my version.” Jenner also gushed over the support of her six children — Kourtney Kardashian, 47, Kim Kardashian, 46, Khloé Kardashian, 42, Rob Kardashian, 39, Kendall Jenner, 31, and Kylie Jenner, 29 — saying how the youngest “was present at all times on FaceTime” during appointments. Our community is about connecting people through open and thoughtful conversations. We want our readers to share their views and exchange ideas in a safe space. In order to do so, we've created a simple set of rules that will improve your experience. Thanks for reading our community guidelines. Don't forget, freedom of speech is not the freedom of reach!</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Former porn star reveals how Jesus pulled him out of a 7-year industry spiral: 'It blew up my life'</h4>
+                <p>Joshua Broome recounts how childhood wounds and pornography led him to the adult film industry — before an encounter with Christ changed his life. At 12, Joshua Broome was exposed to pornography. By 21, he was working in the porn industry — a path that left him with deep shame, broken relationships, and suicidal thoughts. Now, more than a decade removed from that life, the former porn star is sharing his story of redemption on “Relatable” with BlazeTV host Allie Beth Stuckey and helping others find freedom from pornography through Walk Worthy Ministry. “My story really started with me growing up in a small town, and my mom and dad were both 15 when I was born, and I lived in proximity to my dad but I didn’t have a relationship with him. So I saw him marry someone else and then father two other kids, and it created the complexity within my head of ‘why don’t you … want to be my dad,’” Broome tells Stuckey.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div>
+            <div class="story-minor">
+                <h4>Jonathan Turley Weighs In On Just How Bad It Could Be For Ilhan Omar</h4>
+                <p>"If any of these allegations are true, she has been renewing the violations essentially by repeating them." George Washington University law professor Jonathan Turley weighed in Saturday on embattled Rep. Ilhan Omar (D-MN) and the ongoing investigations into her past and how they could impact her future. Turley, speaking with Fox News host Kellyanne Conway, said that the biggest problem with the accusations against Omar is that they detail possible ongoing and repeated deceptions — which means that each repetition could be weighed as a separate criminal action. One of those alleged deceptions is her name — which, according to the Department of Justice, is really “Ilhan Nur Said Elmi.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>The Democratic wave is set to change abortion laws in several states</h4>
+                <p>Six more states have full Democratic control and are preparing to act. Antiabortion forces are recalibrating their defenses.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/931/524/ukrainian-servicemen-bomb-fragments-zaporizhzhia.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Russia and Ukraine trade massive drone barrages, killing 4 as US peace talks continue</h3>
+                <p class="lead-summary"><strong class="drop-cap">P</strong>eople look at a residential building damaged in a Russian airstrike in Zaporizhzhia, Ukraine, Sunday, Nov. 29, 2026. (AP Photo/Kateryna Klochko) Russia claimed Sunday it shot down more than 1,000 Ukrainian drones for a second straight night as both sides traded deadly aerial strikes that killed at least four people despite ongoing U.S.-mediated peace talks. Russia's air defenses intercepted 1,017 Ukrainian drones overnight across 19 Russian regions and Russian-occupied Crimea, according to its Defense Ministry, which did not disclose how many drones were launched or reached their targets. The barrage followed a previous night in which Moscow claimed to have downed 1,246 Ukrainian drones, one of the highest totals reported since Russia launched its full-scale invasion nearly five years ago. In Russia's Belgorod border region, local officials reported one person killed and six wounded in Ukrainian drone attacks. Separately, Reuters reported that Ukrainian military intelligence announced on Telegram that its forces struck the KuibyshevAzot chemical plant in Togliatti, in Russia's Samara region, alleging the facility manufactured raw materials for explosives and ammunition.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Eisenkot calls off talks to form Israeli government with Netanyahu after meeting</h4>
+                <p>The ex-military chief is edging closer to a coalition deal to oust the longtime leader following their first known sit-down since the Oct. 27 election.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Christian sentenced to death over workplace conversation in Pakistan as US group fights to save him</h4>
+                <p>The former NFL player discusses ongoing violence against Christians in Nigeria, U.S. policy and why he believes Americans should pay more attention. Following a Pakistani Supreme Court ruling upholding the conviction and death sentence of a Christian man accused of blasphemy last month, a U.S.-based advocacy group is urging action to stop another Christian's death sentence also accused of the same crime.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>OPEC+ to set oil production targets for 2027 amid internal divisions</h4>
+                <p>The group is set to determine output targets for 2027 at the Sunday meeting, amid a projected oil surplus and unresolved war in the Middle East.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/11/931/523/a995d020499abb6f2133ec87efb6430a2acab98b7dfa451d6a3d37682f4f6ccc.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>How to Watch Commanders vs. Cardinals: TV Channel, Live Stream, Time</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he Washington Commanders visit the Arizona Cardinals in Week 12 of the 2026 NFL season on Sunday, Nov. 29, 2026, at 4:25 p.m. ET from State Farm Stadium in Glendale, Arizona. Washington is 4-5-1 and has won two straight. Arizona is 3-8 and has lost three in a row. The Commanders beat the Bengals 22-20 in Week 11, and kicker Drew Stevens made all five of his field goals. The Cardinals lost 34-7 at the Chiefs and gained 205 total yards. Jayden Daniels led three field-goal drives of 13, 11 and five plays in the fourth quarter against Cincinnati, the last set up by throws of 22 and 42 yards to Antonio Williams. He has 1,788 passing yards, 10 touchdowns and two interceptions in eight games, plus 335 rushing yards. Arizona allows 29.4 points per game and has lost three straight. That late-game control gives Washington a way to turn a modest offense into points, and it keeps the Commanders in games that stay close into the fourth quarter on the road. Rachaad White played a season-low 15 offensive snaps and did not carry the ball against Cincinnati as Jacory Croskey-Merritt returned from injured reserve. White has 65 carries for 275 yards and one touchdown, plus 19 catches on 23 targets for two more scores. Croskey-Merritt and Austin Ekeler took 20 of Washington's 26 rushing attempts Monday, and White averages 4.2 yards per carry this season. Arizona allowed 34 points at Kansas City, so the passing game may be where White earns his touches.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Crying Alabama fan goes viral during gut-wrenching loss to Auburn</h4>
+                <p>With under two minutes left in the rivalry game as Auburn led Alabama 30-23, Tigers quarterback Byrum Brown ran for a 7-yard gain for a first down as they ran out the clock for the upset victory at Saban Field. After the play, an ESPN camera found an inconsolable Alabama fan, crying while seemingly taking a video of herself or on FaceTime with someone. She then leaned on the shoulder of a friend and fellow fan next to her as the emotions took over. The fan appeared to say, “We lost to Auburn and it’s my last game,” per Jomboy Media. The game completely slipped away from the No. 6 Crimson Tide during the fourth quarter after three turnovers, which earned Auburn 16 points.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>How to Watch Seahawks vs. 49ers: TV Channel, Live Stream, Time</h4>
+                <p>The Seattle Seahawks visit the San Francisco 49ers in Week 12 of the 2026 NFL season on Sunday, Nov. 29, 2026, at 4:25 p.m. ET from Levi's Stadium in Santa Clara, California. San Francisco is 9-1 and has won three straight. Seattle is 6-4 and has won two in a row. The Seahawks beat the Raiders 21-13 in Week 10 and had a bye in Week 11. The 49ers beat the Vikings 35-10, and Mike Evans caught six passes for 109 yards and a score. Sam Darnold returns after missing the last two games with quad and rib injuries, and he is off the Seahawks' Week 12 injury report. He has thrown nine interceptions in seven games but has not fumbled this season. Darnold threw for 257 yards in the win over the Chiefs in Week 7. He threw two interceptions in the Week 5 loss to San Francisco. San Francisco allows 228.6 passing yards per game, and Renardo Green has four interceptions, so Darnold cannot afford more giveaways against the 49ers.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>ProphetX referral code NYPBONUS: Trade $40, get $40 for Patriots vs. Chargers</h4>
+                <p>Ready for another exciting NFL slate of games? New users can use the ProphetX referral code NYPBONUS to trade $40 and get $40 in prediction market value for this week’s slate of football matchups. The Chargers host the Patriots in Week 12 as both sides look to get their seasons back on track. They are looking for their second win, while the Patriots are hoping to keep the ship afloat without Drake Maye. New users who trade $40 after registering with the ProphetX referral code NYPBONUS will automatically receive a $40 bonus to use on subsequent trades. ProphetX is a sports-only prediction market that allows new users to place trades on various NFL markets from game picks to futures, all within a federally regulated sports prediction platform.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F11%2F150280380.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>William Shatner and John Carpenter’s foul-mouthed public feud is absolutely hilarious</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>ince the Macy’s Thanksgiving Day Parade was unprecedentedly pushed to Saturday, long after leftover turkey was turned into tacos, I don’t mind telling you what I’m thankful for three days later. This otherwise sleepy holiday week in the world of entertainment was shaken awake by a hilarious public feud between, of all people, “Halloween” director John Carpenter and William Shatner. If you thought that wealthy Hollywood legends with plenty of years under their belts would be cordial toward each other, you’d be dead wrong. Celebs of yore never got the PR training that makes today’s bold-facers so boring and fake. Unlike their squeaky clean, robotic successors, seasoned folks such as Carpenter and Shatner make whatever rude and cruel comment they want without a second thought. What could possibly have prompted the expletive-laced bashing of a beloved star who’s five years short of 100? Apparently the horror maestro felt burned that Shatner ignored him at a convention in Orlando, Florida. On the Nov. 18 episode of the “Dropping Names” podcast, which made headlines later, Carpenter, who hasn’t directed a movie in 16 years, ranted to Shatner’s fellow “Star Trek” actors Jonathan Frakes and Brent Spiner about Captain Kirk’s slight, like he was complaining about his neighbor’s fence at an HOA meeting. “This guy, he’s sitting in the greenroom, on his phone like this [scrolling]. And I just thought, ‘Well, I’m going to go in and introduce myself.’ I said, ‘Hello, Mr. Shatner, I’m John Carpenter,’” he recalled.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Ethel Kennedy had a 'wild streak,' fooled dinner guest with Judy Garland place-card prank: memoir</h4>
+                <p>Kyle Kennedy, granddaughter of Bobby and Ethel Kennedy, was a Georgetown University graduate and Teach for America alumna who championed education reform. Ethel was the matriarch of one of America’s most prominent political dynasties and the devoted wife of the late Sen. Robert F. Kennedy, with whom she raised 11 children.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Brittany Aldean says Christmas Eve task leaves husband Jason questioning her holiday shopping</h4>
+                <p>Brittany Aldean told Fox News Digital how she and country superstar husband Jason Aldean prepare for Christmas morning, celebrate with their children and keep their holiday traditions alive. Jason Aldean has one Christmas Eve responsibility that sometimes leaves him questioning his wife's holiday purchases.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Beach Boys co-founder and legendary singer Mike Love dead at 85</h4>
+                <p>Mike Love, who co-founded The Beach Boys in 1961 and defined the California sound, has died in Los Angeles at 85. "With great respect, I share that Mike Love died this evening, surrounded by family," his press representative, Katie Altman, said. "An American cultural icon, he will be remembered for his singular talent and inspiration to generations of musicians. We celebrate his remarkable contribution to American music and the joy he felt performing for his beloved fans."</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2023/03/931/523/1-STRESSED-MAN-ON-LAPTOP.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Banks warn AI agents could leave you paying for mistakes</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>urt 'CyberGuy' Knutsson joins 'Fox & Friends First' to discuss the threat of rogue artificial intelligence agents targeting bank accounts. Knutsson shares safety tips to protect personal finances from unauthorized transactions and addresses AI-enabled romance scams, detailing a case where a woman was defrauded of $10,000 by a scammer posing as Jon Bon Jovi. Would you trust an AI assistant to pay your bills or keep an eye on your spending? It sounds convenient until that assistant sends money somewhere you never intended. Now, some of America's biggest banks are warning customers that giving an AI agent access to their accounts could become an expensive mistake. Even a security breach involving the AI tool could leave you fighting over who should cover the loss. Citi recently updated its banking agreement with a warning that deserves attention. If you allow a third-party AI assistant into your account, the bank says it may treat the assistant's actions as authorized by you. Other major banks are tightening their policies, raising questions about what happens when technology gets something wrong with your money. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Banks are warning customers that giving AI assistants access to their financial accounts could leave them responsible for costly mistakes. (Kurt "CyberGuy" Knutsson) An AI banking agent is a digital assistant that can connect to your bank account and help manage your finances. It can analyze your spending, flag subscriptions you may have forgotten about and suggest ways to save money. More advanced agents can even make payments or transfer money if you give them permission.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Groupthink can be a good thing in browser tabs</h4>
+                <p>The tab groups feature in a browser can bring order to the chaos of having dozens of pages opened in a browser window.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Uber Kids lets 10-year-olds ride alone. Would you?</h4>
+                <p>Father of murdered college student Samantha Josephson shares key safety tips for passengers using rideshare services. He and his family are based in New Jersey; he spoke with Fox News Digital about his mission. His daughter was killed in March 2019 when she was a college senior.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
