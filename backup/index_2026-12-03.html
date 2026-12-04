@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>THURSDAY, DECEMBER 03, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.nationalreview.com/images/scms/yu68q2re/production/4bce7fbdcd53e2f425637a8309ce83140b07096b-2057x1200.jpg?w=600" alt="Lead Story Image" class="news-photo">
+                <h3>Vance Is Right About Health Care</h3>
+                <p class="lead-summary"><strong class="drop-cap">V</strong>ice President JD Vance speaks during a press conference in the James S. Brady Press Briefing Room at the White House in Washington, D.C., November 20, 2026. Critics of Vice President JD Vance are saying that his recent remarks about health care at Samford University show that he is betraying conservatism, caving to socialists, etc. I think the remarks are (a) being blown out of proportion and (b) mostly correct. Ramesh Ponnuru is the editor of National Review, a columnist for the Washington Post, and a fellow at the American Enterprise Institute. National Review Institute is a non-profit, 501(c)(3), journalistic think tank that preserves and promotes William F. Buckley Jr.’s legacy, supports the National Review mission, and advances the principles of a free society through educational and outreach programs. All contributions to it are deductible for income, gift, and estate tax purposes. EIN# 13-3649537 Every article in every issue, in your pocket. Enjoy all your favorite writers, plus the complete National Review archive. Critics of Vice President JD Vance are saying that his recent remarks about health care at Samford University show that he is betraying conservatism, caving to socialists, etc. I think the remarks are (a) being blown out of proportion and (b) mostly correct. Ramesh Ponnuru is the editor of National Review, a columnist for the Washington Post, and a fellow at the American Enterprise Institute.</p>
+                <p class="source-credit">— National Review</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>OpenAI, Anthropic, Google and Apple warn world to adopt advanced encryption as AI advances: ‘Do not ignore this’</h4>
+                <p>A coalition of US tech companies on Wednesday issued an extraordinary late-night call for ​organizations to urgently adopt an advanced form of encryption “as soon as possible,” with one executive saying online, “Do not ignore this. Do not underestimate it.” In nearly identical ‌messages, OpenAI, Anthropic, Cloudflare and Alphabet’s Google said they were among a group of big tech firms that were urging organizations to adopt post-quantum cryptography — a standard meant to resist potential efforts to decode encrypted data by advanced quantum computers — “and to accelerate the migration as soon as possible.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>The Schools That Are Reclaiming Christmas — And Your Child’s Education</h4>
+                <p>The average student spends 16,000 hours in school from Kindergarten to 12th Grade. That’s 13 years of lectures, field trips, musical performances, sporting events, science fairs, and — especially relevant this time of year — Christmas programs. No matter how invested you think your child is in classroom activities, these hours don’t add up to nothing. The word is “formation,” and the American school system is really good at it. Problems arise when you let your child’s school decide how they will form your child — what they will teach, celebrate, nurture and, on the flip side, what they will leave out, suppress, and manipulate.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>NY Times Prints Two Great Ideas For Democrats: Impeachment And Ending The Filibuster</h4>
+                <p>What if Republicans managed to take back the Senate and win the presidency in 2028? Wouldn’t that be the ultimate irony if Democrats eliminated the filibuster? For all the talk from Democrats that they’re ready to roll into Congress next year and immediately get to work on “affordability,” it’s surely just a matter of time before they openly resort to their anti-American impulses and start talking crazy again. The New York Times offered a helpful preview with a pair of columns this week. In the first one by Jeffrey Toobin, famous for once masturbating in front of colleagues on a work conference video call, the content creator said it was all but “imperative” for the next Congress to impeach President Trump.</p>
+                <p class="source-credit">— The Federalist</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/05/931/523/uk-conservative-leader-kemi-badenoch.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>UK opposition leader mocks education secretary's spelling in fiery clash over reforms: 'She can't spell'</h3>
+                <p class="lead-summary"><strong class="drop-cap">U</strong>K opposition leader Kemi Badenoch called a proposed school curriculum overhaul "evil" and mocked Education Secretary Lucy Powell's spelling during a fiery Parliament clash. Prime Minister Andy Burnham dismissed the attack as "utterly pathetic." A heated debate on education reforms erupted in the U.K. during a Parliament session on Wednesday, as Leader of the Opposition Kemi Badenoch accused Secretary of State for Education Lucy Powell of being unable to spell. During the session, Badenoch repeatedly criticized Powell over a government proposal to end compulsory national spelling and grammar exams for 11-year-olds as part of a sweeping curriculum overhaul. "They don't like excellence, they don't like aspiration, but they're shaking their heads. Just look at the education secretary. She said that there was too much focus on academic outcomes. That's what schools are for, of course," Badenoch said. Badenoch, leader of the Conservative Party, accused Powell of not knowing what playwright William Shakespeare wrote and claimed the secretary could not even remember basic initialisms.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>With Lula reelected, Brazil is ready to end diplomatic standoff with U.S.</h4>
+                <p>The row began when Brazil denied entry to two senior State Department officials it said were coming to sow doubt about the country's elections.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Where in the world is Alice Huang?</h4>
+                <p>As Nvidia CEO Jensen Huang faces questions from Congress about his affair with a Chinese executive alleged to be a spy, she is nowhere to be found.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>El Salvador begins single mass trial of 500 alleged gang leaders over nearly 15,000 crimes</h4>
+                <p>El Salvador President Nayib Bukele joined the annual National Prayer Breakfast in Washington, D.C., on Thursday, warning attendees that violent gang members in his country have a documented history of worshiping Satan. El Salvador has begun a single mass trial against hundreds of alleged leaders of the Barrio 18 gang accused of nearly 15,000 crimes dating back to 2012.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-z7e6oa6re-1796279044802.jpg?quality%3D90%26strip%3Dall%261796261077" alt="Lead Story Image" class="news-photo">
+                <h3>Lakers makes change for Luka Doncic that ‘paid off’ in dominant performance</h3>
+                <p class="lead-summary"><strong class="drop-cap">N</strong>EW ORLEANS — JJ Redick made a change to the Lakers rotation that he thinks went unnoticed. But the adjustment was not only noticed, but it also paid off for the Lakers in their 129-123 win over the Pelicans at Smoothie King Center as their long road trip continues. Typically, Luka Dončić plays the entire first and third quarters, and the back half of the second and fourth quarters, which is a rotation pattern that’s common for many star players. But Redick told Doncic on Tuesday that he wanted to make a change against the Pelicans, leading to the Slovenian superstar being subbed out at the 2:26 mark of the third with the Lakers trailing 92-84 and subbing back in with 9:22 remaining in the fourth with his team trailing 101-97. “Luka and I have been talking about it off and on,” Redick said. “I texted him [on Tuesday] and just said, ‘Are you good if we try this [on Wednesday]? And he actually, even though the score was what it was, we had talked pregame, we talked again at halftime, he came over to me, ‘we’re still doing the thing?’ I said, ‘we’re still doing the thing.’ And so everybody was on the same page with that.” And the change worked for the Lakers, who outscored the Pelicans 32-22 in the fourth-quarter minutes Dončić played. “JJ just texted me, you know, we wanted to try this,” Dončić said. “I said, of course, so that was basically it. Not much there, but it paid off.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>15 Biggest College Football Buyouts Among Active Coaches In 2026</h4>
+                <p>With the regular season wrapping up and the College Football Playoff right around the corner, the coaching carousel season is officially underway. Some programs swallowed massive buyouts to hit reset, such as Florida State, which owed coach Mike Norvell roughly $50 million after firing him midseason. Buyouts are factors every school weighs, and those figures are shaping the entire coaching carousel.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Knicks’ Mike Brown ‘flabbergasted’ that Jalen Brunson hasn’t been to foul line in last two games</h4>
+                <p>MILWAUKEE — Knicks coach Mike Brown was searching for adjectives to demonstrate just how shocking the stat is. Jalen Brunson went a second straight game without taking a single free throw during the Knicks’ 114-103 loss to the Bucks on Wednesday night at Fiserv Forum. He didn’t take any in the team’s loss to the Bulls a day prior, either. “I’m miffed. I’m flabbergasted,” Brown said. “I don’t know how you can have a guy that’s basically first-team All-NBA and drives the ball as much as he drives, just like a guy like Tyler Herro or [Ryan] Rollins or [Tuesday] night, [Tre] Jones. You got these guys that are driving and doing a great job of selling the foul and Jalen can’t get to the free-throw line. And I’m not sure what it is.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Suns acquire Dejounte Murray in trade with Pelicans for Jalen Green</h4>
+                <p>After rumors were brewing Wednesday night, the Suns traded Jalen Green to the Pelicans in exchange for Dejounte Murray, a second-round draft pick and a second-round pick swap, ESPN’s Shams Charania reported. The trade comes a little less than a month after Murray requested a trade out of New Orleans. The Pelicans said then that they’d “evaluate potential trade opportunities that are in the best interest of our organization.” On the other side of the deal, the 24-year-old Green, one of the players Phoenix acquired in the massive, seven-team trade that involved Kevin Durant going to the Rockets, has seen a drop-off in his scoring production from last season to this one.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-d6l99lim5-1796245991120.jpg?quality%3D90%26strip%3Dall%261796228066" alt="Lead Story Image" class="news-photo">
+                <h3>‘Ray Gunn’ review: Rare original animated movie that’s not moronic</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>itting through Disney’s dreadful “Hexed” last month, it struck me just how brainless most animated studio movies have become. In what once was one of our most inspired genres, the vast majority are now witless rip-offs of old hits that spout empty empowerment lessons, and exist in large part to sell cute toys. Their target audience? Fetuses. So, color me surprised that one of the better examples in a while comes courtesy of Skydance on Netflix, never anybody’s first stop when on the hunt for creative films. It’s called “Ray Gunn,” and it’s from Brad Bird, the man who directed “The Iron Giant” and “The Incredibles.” Of course, it’s not as incredible as those. Both were momentous in their day. But “Ray Gunn” is a good-time animated movie with a soul, rather than another goo-goo-ga-ga quarterly earnings report. The question is: Is it for kids? Look, I don’t know your kids. When I was 8, I thought “Rush Hour” was hilarious. But “Ray Gunn” is not foul-mouthed or inappropriate. It does have a fairly sophisticated vocabulary, though. I don’t recall the word “xenophobe” being spoken in “Toy Story 5.” And, although very funny, the story ultimately turns into a murder mystery. Do with that what you will. Bird’s clever idea apparently originated back in the 1990s, which could be why the movie feels so refreshingly against the assembly line grain. It’s a detective noir — a frosted glass window on the door, a cocky investigator, a voluptuous bombshell who could be imperiled or perilous — only it’s set in the future.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Michelle Pfeiffer says she took a ‘real risk’ joining Taylor Sheridan’s ‘The Madison’</h4>
+                <p>Michelle Pfeiffer tells Fox News Digital that ‘The Madison’ finally gave her the chance to share the screen again with Kurt Russell after their brief scenes in ‘Tequila Sunrise.’ Michelle Pfeiffer didn't ease back into television after her hiatus. She dove headfirst into two daunting roles.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Bonnie Raitt announces 2027 tour with Bruce Hornsby. Get tickets today</h4>
+                <p>Bonnie Raitt just announced she’s striking out on her nationwide The Tide Will Rise Tour with Bruce Hornsby and The Noisemakers. They’ll play 14 theaters, arts centers, amphitheaters and pavilions all over North America in June and July 2027. That includes a whopping six (!) shows in New York and New Jersey for the co-headliners.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Jessica Alba flaunts toned figure in barely-there bikini during winter beach vacation</h4>
+                <p>The 45-year-old actress shared photos from her vacation to Mexico, including some of her in different bikinis. (This video contains AI-assisted content.) Jessica Alba is bringing the heat this winter with a new set of bikini photos on social media. In a recent Instagram post, the 45-year-old actress shared a series of photos from her trip to the Four Seasons Resort Tamarindo in Mexico, which included some snaps of her in different bikinis as she enjoys the warm weather.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2025/09/931/523/college-campus-university_02.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>College Board data breach puts students at risk</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>urt 'CyberGuy' Knutsson joins 'Fox & Friends Weekend' to discuss a cyberattack on the College Board that accessed basic user info and triggered password resets on financial aid systems. Applying to college is stressful enough without worrying about hackers getting into your account. Now, students and parents across the country have another reason to be concerned about the safety of their personal information. The College Board data breach exposed account information and allowed hackers to initiate password resets for some accounts. The nonprofit organization behind the SAT and Advanced Placement (AP) exams also temporarily shut down its CSS Profile financial aid service. The timing couldn't be worse. Many families face college financial aid deadlines, starting Dec. 1, and have already submitted sensitive financial documents. Investigators are looking into whether artificial intelligence helped hackers gain access to College Board's systems. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. The College Board data breach disrupted financial aid services during a critical time for students applying to college. (iStock/Getty Images) On Nov. 27, the College Board confirmed that it had discovered unauthorized activity affecting some accounts and services. Hackers accessed systems that students and education professionals use to register for accounts and submit CSS Profile financial aid applications. The intrusion gave attackers access to basic account information and allowed them to initiate password resets in some cases. According to BleepingComputer, students began reporting unexpected password changes on Thanksgiving Day. Some were unable to regain access to their accounts. The College Board took steps to secure its systems and notified federal law enforcement authorities. The organization continues to investigate the full extent of the breach.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Trump’s campaign to rename the world’s hottest technology is not going well</h4>
+                <p>The president made MAGA and the Gulf of America stick, but his drive to make the world call AI “super intelligence” is stalling.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Read Jensen Huang’s opening statement to the Senate Banking Committee</h4>
+                <p>The Nvidia CEO’s planned remarks ahead of today’s testimony echo much of a statement issued for a separate, closed hearing earlier this week.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Flock cameras tracked innocent driver for days</h4>
+                <p>Automotive journalist Joel Feder was surrounded by four police cruisers in a Minnesota parking lot after an incomplete license plate entry triggered a stolen plate alert. He says that officers had been tracking him with Flock cameras for days. "Are you armed?" That's what a police officer shouted at automotive journalist Joel Feder after four police cruisers suddenly surrounded his Range Rover in a Kohl's parking lot. Joel was with his wife, returning Amazon packages on an otherwise normal Sunday afternoon. Seconds later, officers had their hands on their guns and were ordering the couple out of the SUV.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
