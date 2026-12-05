@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>FRIDAY, DECEMBER 04, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-gv2xr7nst-1796405231640.jpg?quality%3D90%26strip%3Dall%261796387268" alt="Lead Story Image" class="news-photo">
+                <h3>Viral Utah football fan swaps DM stories with Ole Miss internet sensation</h3>
+                <p class="lead-summary"><strong class="drop-cap">B</strong>rooklyn Briggs is the Utah Utes college football fan who went viral after being shown on the broadcast during a game this past weekend. The 24-year-old Briggs spoke with Sport & State about her newfound fame, and shared how her becoming an overnight celebrity came together. “We knew the camera at the far end was TV. So, it was like, ‘Oh, my gosh guys. It’s facing towards us. Get up!’ We knew it was facing towards us, but we didn’t know if it was on us,” Briggs said. “We just smiled, not really thinking anything of it. All of a sudden we’re on the Jumbotron, too. It’s like, ‘Oh, this is great. What a way to go out for the season.’ It’s like, ‘Oh my gosh, this is a real thing right now,’” she added Briggs also shared that she heard from Sara Smith, an Ole Miss fan who went viral after an ESPN cameraperson showed her in the stands during Ole Miss’ win over Louisville in September. Smith has spoken about the influx of DMs she received after going viral. And Briggs spoke about a similar experience. “[We] mainly laughed about the DMs that we’re getting,” Briggs said about her conversation with Smith. Briggs also mentioned that she has since received over 10,000 follow requests on her private Instagram account. Briggs and Smith are not the first college football fans whose looks caused them to go viral. And they won’t be the last.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Blue State Judge Blocks Law Keeping Boys Out Of Girls Sports After It’s Passed By Voters</h4>
+                <p>A Washington state judge temporarily blocked a measure restricting boys from competing in girls’ school sports Thursday, halting the law on the very day it was scheduled to take effect after it was passed by 56% of voters. King County Superior Court Judge Maureen McKee granted a preliminary injunction against Initiative 638, finding that a coalition of parents, educators, and transgender activists was likely to prevail on three challenges under the state constitution. The ruling means trans-identifying boys can continue competing in girls’ school sports under Washington’s previous eligibility rules while the lawsuit proceeds.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>Report Confirms That Immigrant-Headed Households Get Billions in Welfare Benefits Every Year</h4>
+                <p>A new report shows that immigrant-headed households got more than $264 billion in welfare benefits over the year, accounting for nearly 25 percent of all welfare expenses. The study, published by the Center for Immigration Studies (CIS), showed that 53 percent of households headed by immigrants used at least one major welfare program, compared to 37 percent of native-headed households. 📊 NEW REPORT: Immigrant-headed households received a total of $264.2 billion in welfare benefits over a year, accounting for nearly one quarter of total welfare expenditures.https://t.co/kLANpwBaL2 I thought everyone coming here was hard working and contributing to the economy and we couldn't even function as a nation without their labor?</p>
+                <p class="source-credit">— Townhall</p>
+            </div>
+            <div class="story-minor">
+                <h4>Scientists model mile-wide lunar tunnels for human shelter — and exploration of the moon's mysteries</h4>
+                <p>Scientists are basing their claims on lunar gravity models meant to identify potential tubes on the moon and say there is evidence that these tunnels could be gigantic enough to necessitate exploration. Planetary geophysics specialists say gravity data suggests there are conditions for enormous underground tunnels on the moon and are making their claims in the latest issue of the scientific journal Icarus. As noted on Science Direct, the models show that the tunnels could be as wide as military runway or a dam, at around two kilometers or 1.24 miles wide. Estimated to be about 330 feet deep, the tunnels are actually more shallow and narrow than previous estimates suggested.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2025/08/931/523/army-thumb.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Two US Army soldiers killed in deadly noncombat vehicle rollover while deployed in Jordan</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ox News' Lucas Tomlinson reports the latest after the deaths of two U.S. service members after an Iranian missile attack in Jordan. Two U.S. Army soldiers were killed Thursday in a noncombat vehicle accident while deployed in Jordan, according to U.S. Army Central. In a post on X, military officials said the crash did not occur during a combat operation or involve a military tactical vehicle. The soldiers' identities are being withheld until 24 hours after their next of kin are notified. At least five U.S. soldiers have died in Jordan since the war with Iran began in February. In July, three U.S. Army soldiers were killed in Iranian attacks on Muwaffaq Salti Air Base in Azraq, Jordan. TRUMP SALUTES 'GREAT HEROES' AS HE ATTENDS DIGNIFIED TRANSFER OF US SERVICE MEMBERS KILLED IN JORDAN, IRAQ The casket of Army Sgt. Angel Rampersad is brought out of the Calvary Assembly of God church during a funeral service for the soldier who was killed in action on July 17 at Muwaffaq Salti Air Base in Jordan on July 31, 2026 in the Queens borough of New York City.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>The Duterte dynasty is on trial, in Manila and The Hague</h4>
+                <p>Philippine Vice President Sara Duterte-Carpio took the stand in her impeachment trial Friday as her father, former president Rodrigo Duterte, faces the International Criminal Court.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>China targets humanoid-robot romance with proposed 'one-click' emotional shutoff standard</h4>
+                <p>A series of viral videos appears to show humanoid robots behaving unpredictably near adults and children, fueling renewed debate over safety standards. (Credit: Reddit) China is moving to rein in emotional dependence on humanoid robots with proposed new national standards that would require machines to have a "one-click" emotional shutoff function and get users' consent before making any intimate physical contact.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Maduro-era judges and their critics vie for seats on Venezuela’s new Supreme Court</h4>
+                <p>More than 1,000 candidates have entered Venezuela’s chaotic Supreme Court selection process, a proving ground for the U.S.-brokered path to elections.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-4snmnyjgj-1796393986190.jpg?quality%3D90%26strip%3Dall%261796376050" alt="Lead Story Image" class="news-photo">
+                <h3>UCLA football can make good on Bob Chesney’s bold guarantee in Big Ten Championship</h3>
+                <p class="lead-summary"><strong class="drop-cap">I</strong>NDIANAPOLIS – UCLA fans stood and smiled politely that day inside Pauley Pavilion, not quite sure they believed what they were hearing. Some Indiana fans smiled as well at the halftime speech, knowing what it was like to be part of such an unlikely football turnaround at a basketball school. Never mind that he had just taken over a program that hadn’t won a conference title in more than a quarter century; Chesney had a vision for where he wanted to go and the conviction to believe he would get there. “I want you to support this thing,” Chesney told those fans on that day late last January, “understand what we’re building and understand that we’re about to win a Big Ten championship.” Flapping both arms to punctuate his words, Chesney then swung one through the air. A smile emerged as the roars intensified. They got here by believing the same as their coach, persevering through almost every challenge. Winning the first 10 games set No. 14 UCLA (10-2 overall, 7-2 Big Ten) up for this epic possibility against No. 11 Indiana (10-2, 7-2) inside Lucas Oil Stadium even after the Bruins stumbled in each of their last two games. Chesney became a little salty this week when a reporter suggested that the Bruins needed a lifeline to reach this stage thanks to Washington knocking Oregon out of the Big Ten title game. “A lifeline’s fine, you can say that if you want – and I’m sure everybody else wants to say that,” Chesney said. “But we earned the right to be here, so let’s not forget about that part. But at the same point and time, you needed something miraculous to happen because you had a chance to control your own destiny and you didn’t.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>College football Week 14 predictions: Best bets, picks against the spread</h4>
+                <p>Although it is unfortunate that this week will feature the final Power Four conference championship games — set to be eliminated because of the 24-team playoff — the logic and meaning behind such matchups had already been irreparably damaged by realignment and imbalanced schedules. UCLA — an eternally awkward fit in the Big Ten — and Indiana made the title game by playing two of the softest schedules in the league. Utah — a Big 12 member since way back in 2024 — will face Texas Tech, which avoided the top two teams in league play. The greed that greenlit playoff expansion is shortsighted, but the first-round games on college campuses will often produce more compelling matchups than league title games.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>The 10 worst NFL coaching hot seats, from Aaron Glenn to a messy soap opera to a Super Bowl champion</h4>
+                <p>The same 32 men who were NFL head coaches on Feb. 9 still hold the jobs on Dec. 4 — and that’s just not how seasons go. Each of the past 12 seasons saw at least one head coach departure by now. During that span, some jobs were vacated more than once — Giants (Brian Daboll and Ben McAdoo), Titans (Brian Callahan and Ken Whisenhunt), Raiders (Josh McDaniels, Jon Gruden and Dennis Allen) and Panthers (Frank Reich and Matt Rhule) — and one head coach had it happen to him twice (Allen). Considering the amount of poor play in the league — eight teams have three wins or fewer — it’s a surprise to see the carousel not yet spinning. Only two coordinators have been fired.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>New Mexico’s football team is finally having a moment — it’s only costing them its savior</h4>
+                <p>Just a few years ago, Louis Trujillo, otherwise known as the “Lobos Red Sombrero Guy”, would stay through the final whistle of New Mexico football games with only a couple hundred fans left in the stands. Over the past two seasons, which saw the Lobos go from the doldrums of the sport to a fringe College Football Playoff contender, that all changed, with tens of thousands of fans keeping Trujillo and his longtime fan group, the North End Zone Howlers, company. But just as Albuquerque was falling in love with Lobo football again, the architect of the program’s revival is headed elsewhere. When head coach Jason Eck arrived on campus two seasons ago, New Mexico, long considered more of a basketball school than a football one, had given its gridiron fans little to be excited about — and it showed.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/931/523/willie-nelson-guitar.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Willie Nelson warned his band ‘if you’re wired, you’re fired’ over cocaine use: book</h3>
+                <p class="lead-summary"><strong class="drop-cap">L</strong>ily Meola, protege of country legend Willie Nelson, discusses the lessons she's learned from the music icon and the inspiration behind her anticipated debut album, "Lucky to Be," due July 17 through Nettwerk. Willie Nelson is opening up about some of his life's defining moments in his new memoir. The 93-year-old country music superstar and his wife, Annie D'Angelo, opened up about their parenting philosophy, life on tour together, the ups and downs of their 35-year marriage and how they support each other through life's hardships in his newly-released memoir titled, "The Last Leaf." In "The Last Leaf," Nelson reflects on the seven decades he has spent in the entertainment industry and his strict rules for his band while on tour. Nelson reflected on his bout with COVID-19 in his new memoir. (Gary Miller/Getty Images for Shock Ink) In the memoir, Nelson recalled his battle with COVID-19, noting he agreed to perform at the Moody Center in Austin in late April 2022 believing that the pandemic was over. D'Angelo was cautious, however, noting that since the event was indoors and there would be "tons of people breathing and singing without fresh air," telling the singer that people were still getting diagnosed with the virus and "you're still in the most vulnerable group."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>I talked to Demetri Martin about his must-see Christmas tour. Here’s why you need tickets</h4>
+                <p>“She was so moved that she cried,” the stand-up comic told The Post in an exclusive interview. “Our family isn’t the best at emoting, so I was really proud of myself for getting her something she really wanted.” While that’s undoubtedly a great holiday gift, we think the best present the former “Daily Show” correspondent has ever delivered is his excellent, new “Stand-Up Comedy For Christmas” album, which he just released. “I like the idea of classic Christmas albums,” Martin shared. “So, I said, ‘Hey, I wonder if I could do a show that’s just Christmas material?‘ And after setting that goal, I decided I wanted the album to be clean but as funny as anything that’s dirty.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>'Big Brother' star Paul Abrahamian accused of smuggling mummified child skull: report</h4>
+                <p>"Big Brother" star Paul Abrahamian was allegedly the recipient of a mummified human skull belonging to a young boy, according to the Los Angeles Times. (Michael Bucker) Reality star Paul Abrahamian was accused of collecting and transporting human remains, according to a report from the Los Angeles Times.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Crime in one city has been cut in half since ‘Grand Theft Auto 6’ release: cops</h4>
+                <p>Police in one North Carolina city claim they have seen a dramatic drop in crime after the release of the long-awaited blockbuster video game “Grand Theft Auto 6.” The Greensboro Police Department said on social media that crime dropped in most major categories by as much as half after the release of the popular crime-simulator. Reported robberies and fights went down a whopping 50%, auto thefts dropped by 33%, while vandalism fell 25%, vehicle burglaries compared to the week before the game was out. “For the record, we cannot confirm if GTA 6 WAS the cause, but it’s awfully suspicious,” the police department posted on X.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/04/931/524/carecloud-data-breach-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Medical device giant exposes sensitive personal data</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong> data breach at medical device giant Boston Scientific exposed sensitive personal and health-related information. (Nansan Houn/Getty Images) If you or someone you love relies on a pacemaker or another implanted medical device, the last thing you want to hear is that the company behind it suffered a cyberattack. Unfortunately, a major medical device data breach has exposed sensitive personal and health-related information belonging to more than 100,000 people. Boston Scientific, a Massachusetts-based medical device manufacturer, is notifying affected individuals following a phone phishing attack. The company makes products ranging from pacemakers and defibrillators to stents, catheters and endoscopes. The attack occurred in May 2026. Although Boston Scientific says it fully contained the incident when it discovered it, nearly six months passed before the company determined that individuals' personal information was involved. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. According to a breach notification filed with the California Attorney General's Office, hackers used a technique known as voice phishing, or vishing, to access certain cloud-based business applications. They downloaded company data between May 7 and May 12. Vishing involves manipulating someone over the phone into revealing confidential information or granting access to a system. For example, a criminal might impersonate an IT support representative and convince an employee to hand over login credentials. Boston Scientific discovered potential unauthorized access on May 12 and launched an investigation with outside cybersecurity experts. We reached out to Boston Scientific for additional information about the incident. "The incident was fully contained at the time it was discovered in May 2026 but affected certain personal information," a Boston Scientific spokesperson told CyberGuy.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Why a mysterious math breakthrough has tech firms scrambling to protect your data</h4>
+                <p>Companies are accelerating upgrades to their encryption after warnings from the NSA about an AI discovery.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>SOUND OFF: Bill Gates' AI warnings spark big reaction</h4>
+                <p>What do you think about Bill Gates' AI warnings to Congress? Give us your comments! (ROSLAN RAHMAN/AFP via Getty Images, File) Bill Gates' open letter calling on Congress to take seven steps on AI has sparked a big reaction online. What do you think? Give us your comments here!</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Tesla chair says she is heading a committee exploring a merger with SpaceX</h4>
+                <p>Robyn Denholm said the merger between the two companies headed by Elon Musk is not guaranteed to happen, however.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
