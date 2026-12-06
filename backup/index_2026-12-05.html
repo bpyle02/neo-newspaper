@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SATURDAY, DECEMBER 05, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://media.townhall.com/cdn/hodl/2026/96/cc751974-69b6-4d71-8543-367516e592b9.jpg" alt="Lead Story Image" class="news-photo">
+                <h3>Christian Convert Faces Death Sentence After 'Contempt of Islam' Charge</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong> Muslim man in Egypt converted to Christianity — now he’s in prison and prosecutors are reportedly pushing for the maximum sentence (25 years or the death penalty), according to a congressional letter. Said Abdelrazek converted to Christianity in 2018, after which he was persecuted legally and socially. He fled to Russia in 2019 as a religious asylee, but was sent back to Egypt in 2024 following a Russian arrest over “his connection to a privately filmed video that was purportedly offensive to Islam,” according to the U.S. Commission on International Religious Freedom. Under interrogation by Egyptian authorities, Abdelrazek was asked to rethink his faith, delete his social media, and even keep an eye on other Christian converts. He was released and told not to share his faith. In mid-2025, Abdelrazek was again arrested for sharing his beliefs online, and he was charged by Egypt's Supreme State Security Prosecution with “contempt for Islam” and a slew of other offenses. As his next hearing approaches on December 8, six lawmakers are urging Egyptian authorities to release Abdelrazek. Rep. Riley Moore (R-WV) spoke with Fox News about the case, pointing out that the U.S. provides more than $1 billion in aid to Egypt annually. “This is a blatant case of weaponizing blasphemy laws to persecute Christians, and it is unacceptable, especially for a country receiving $1.3 billion in U.S. military assistance,” he said. Moore added that if the Egyptian government refuses to play ball, he and his House colleagues will work to make military aid contingent on Abdelrazek’s release. Moore is just one of six lawmakers, including Sen. Josh Hawley (R-MO), who penned a letter in November to Egyptian President Abdel Fattah el-Sisi about the matter, detailing allegations of torture while in custody. The lawmakers also note that nearly 200 other Christians are reportedly under lock and key in Egypt, citing several examples, including a Christian YouTuber. “We, therefore, call for you to provide an immediate update on Said Abdelrazek’s current condition and the status of his case. We call for Mr. Abdelrazek to be immediately released and all charges against him dropped, and insist that Mr. Abdelrazek must be kept safe during any remaining detention,” the letter states. “We further call for all prosecutions and detentions against Christians and other religious minorities in Egypt based on blasphemy and false terrorism charges to be halted. Peaceful religious expression is never a crime and must be protected.</p>
+                <p class="source-credit">— Townhall</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>What to know about the military firing squad execution at Fort Hood</h4>
+                <p>Nidal Malik Hasan is set to be put to death at 1 p.m. local time Saturday at the military complex in Texas. It would be the first military execution since 1961.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Jensen Huang Reveals Shocking Detail About Chinese Lover’s Access To His Personal Devices</h4>
+                <p>Huang was called to Capitol Hill by lawmakers to provide answers on his affair with the Megaspeed executive. Nvidia CEO Jensen Huang revealed the Megaspeed executive and suspected Chinese spy with whom he was having an affair could have had access to his personal devices while in China, a newly released transcript reveals. The House Foreign Affairs Committee, led by Rep. Brian Mast (R-FL), released the 253-page transcript featuring Huang’s closed-door testimony on December 4. Huang was called to Capitol Hill by lawmakers to provide answers on his affair. He indicated that in Shanghai in 2024, Megaspeed executive Alice Huang could have had access to his PC and smartphone while he was not in the room.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>Nick Freitas: Young men are losing the war on lust — h​ere's how to win</h4>
+                <p>Todd Friel joins Nick Freitas to explain why guilt and willpower aren't enough to break habitual sin. For young Christian men caught in the cycle of pornography, hating their sin isn't the same as being free from it. In fact, Christian author Todd Friel argues that one uncomfortable truth may be keeping them from finding victory: They don't actually hate the sin as much as they claim. On “Nick Freitas,” Friel, author of “Go Serve Your King,” tackles the struggle with lust and pornography that ensnares so many young men. “We do need to start here, because 1 John is very clear. If you keep on sinning, you’re of the devil. It’s 1 John 2:89,” Friel tells Freitas.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/Balochistan.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Deadly attack on Canadian-operated gold mine in Pakistan leaves dozens held hostage</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he Yemen-based terror group has repeatedly targeted Saudi Arabia’s main airport in Riyadh over the past week. The latest Houthi attack killed 12 people and injured 300, prompting President Donald Trump to say the United States will ‘take a look’ at further involvement. A separatist group attacked a gold mining operation in Balochistan, Pakistan, killing at least eight people and kidnapping an additional 30. Pakistan's government confirmed the attack in a Saturday post on X, touting the government's rescue mission which it claims saved hundreds, while blaming an allegedly Indian-backed separatist group. "Fitna-ul-Hindustan tried to enter Reko Diq mining project camp in District Chagai with the aim to take hostages, particularly foreigners, employed at the camp. Due to quick response and effective resistance by security apparatus at the camp, terrorists could only make some locals and few foreigners hostage. After making propaganda videos, three foreign employees and five innocent Pakistanis were murdered in cold blood and haste," Pakistan posted from its official government X account.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>A teacher’s project shows how AI can change the search for Holocaust victims</h4>
+                <p>After an AI agent helped him discover his father had a half-sister who died in a ghetto, a Jerusalem teacher broadened his search for buried history.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Canadian man flies plane over Cuba, drops pamphlets, crash-lands in Florida</h4>
+                <p>Steve Mylrea had said he wanted to “liberate Cuba.” He brought his dog, Mexicali.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Saudi-led coalition launches 'decisive' response against Iran-backed Houthis following 'terrorist acts'</h4>
+                <p>Former U.S. Air Force intelligence officer Jake Sotiriadis discusses the Houthi threat in the Middle East as Saudi Arabia prepares for the war to continue into 2027 on ‘Fox News Live.’ The Saudi-led coalition said it launched a "decisive military response against the Houthi terrorist militia" Saturday after vowing that the group's "terrorist acts targeting civilians and civilian objects will not go unpunished."</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-5y9876yfw-1796489422671.jpg?quality%3D90%26strip%3Dall%261796471451" alt="Lead Story Image" class="news-photo">
+                <h3>Bill Belichick drawing interest from NFL teams  as ‘very real’ potential return looms</h3>
+                <p class="lead-summary"><strong class="drop-cap">M</strong>ultiple NFL teams have reached out to the former Patriots and current North Carolina coach about a potential 2027 return, and the possibility is “very real,” according to insider Tom Pelissero. Belichick is finishing the second season of a five-year, $50 million deal with the Tar Heels, and his buyout would cost just $1 million. The possibility of the 74-year-old returning to the NFL certainly would become the biggest coaching storyline in the offseason, especially since the Cowboys’ job could be open. Belichick is arguably the greatest football coach with his six Super Bowl wins while leading the Patriots and his pair of championships as a Giants assistant. He led New England from 2000-23 and oversaw two dynasty runs, but his tenure ended after the team went 4-13 in his final season. The Falcons interviewed him for their opening that offseason, but they ultimately went with Raheem Morris, whose tenure lasted two seasons before his dismissal. Belichick then headed to the college ranks and took over the Tar Heels, a solid program hoping to break through as a national contender. His first year did not go well with a 4-8 record and plenty of controversy surrounding his relationship with his now ex-girlfriend Jordon Hudson. If Belichick returns to the NFL, gigs that could be open include the Cowboys, Buccaneers, Saints, Rams — if Sean McVay opts to retire — Jets, Titans, Colts, Steelers and Chargers.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Oklahoma State star Drew Mestemaker tells The Post why he’s the best college QB — as Jets seek long-term fix</h4>
+                <p>Oklahoma State quarterback, and potential Jets draft target, Drew Mestemaker takes a timeout for some Q&A with Post columnist Steve Serby. Q: If you could build the perfect quarterback, what trait or traits would you take from Drew Mestemaker? A: (Laugh) I think my mentality when I’m on the field. It’s my biggest separator, honestly. I went to the Manning Camp with all those big-time quarterbacks, and everyone throws it good, everyone’s big, everyone’s strong when you’re there. Some guys just flip that switch when you get on the field, and I think that’s what makes people big-time players. A: It was kind of crazy being around all those guys. They’re great football players, but they’re just normal dudes at the end of the day. It was really cool to just kind of sit down with them and talk about normal stuff, and obviously pick their brain on football stuff, but hear what they have to say about life and just normal day-to-day stuff.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Betr promo code NYPBONUS: Get up to $200 back in bonus, four no-sweat tokens, plus a free pick for Championship Saturday</h4>
+                <p>Five FBS Conference Title games are on the docket, and the Betr promo code NYPBONUS allows new users to get up to $200 back in bonus, four no-sweat tokens, and a free pick for any of Saturday’s championship matchups. Wake Forest and Miami will kick off the schedule of games at noon in the ACC championship, followed by Texas vs. Georgia at 4 p.m. ET in the SEC Finale, with both games on ABC. The Big Ten title game will close things out on FOX at 8 p.m. ET with UCLA and Indiana meeting in Indianapolis. The Betr Picks promo code NYPBONUS can be applied when signing up for Betr Picks, whether you’re entering to play college football Week 14, NFL Week 13, or any other market on the platform.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Mets’ spending has to continue once MLB lockout ends with glaring holes remaining</h4>
+                <p>The Mets did more expensive business than any team before the lockout (by a lot), yet their work is not done. Consider that just two teams invested more than $325.75 million between free agency and contract extensions this offseason — or the difference between the first-place Mets ($741 million) and the second-place Padres ($415.25 million). Don’t miss Mike Puma’s text messages from Queens and beyond — he’s giving Sports+ subscribers the inside buzz on the Mets.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F150860720.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Jonathan Roumie, who portrays Jesus in ‘The Chosen,’ can’t go to Mass without being mobbed by adoring fans</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he beloved actor, who plays Jesus in the TV series “The Chosen,” can’t leave the house without being showered with presents from adoring fans around the world — including in his native New York City. “A lot of books … little religious items. Sometimes little crosses, Christmas ornaments or handmade stuff, cute little trinkets and keepsakes.” Roumie, who was born in Hell’s Kitchen and raised in Woodside, Queens, performed at Carnegie Hall for the first time last week, and after the show, called “An Advent Evening,” he took home a bag full of presents. “They’re the greatest fans in the world. They’re very generous, they’re always looking out for me, always trying to make sure I’m spiritually well-read.” During a recent trip to the Big Apple, he gave fans their own early Christmas present — seeing “Jesus” in the flesh. “I was at a Starbucks the other day and there was a girl working there and I just ordered like a latte and then she just stopped for like 15 seconds and she didn’t move and I thought maybe something was happening to her,” Roumie recalled. “I’m like, ‘Are you OK?’ … She’s like, ‘Are you Jonathan Roumie?’ … And I realized she was literally in shock for that moment and I thought she was having a stroke.” Roumie, a devout Catholic, narrates “Luminiscence: Christmas Wonder,” an immersive light and music show at St. Patrick’s Cathedral until Jan. 3 — where he realized a few years ago he could no longer attend Mass without drawing a crowd.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Former ‘Family Feud’ host John O’Hurley says show’s crude humor went too far</h4>
+                <p>Greg Gutfeld’s new game show puts four contestants—fresh from 90 days of isolation—to the test. Can they spot real news? After four seasons as host of "Family Feud," John O’Hurley said he wasn’t always happy when he left work because he felt the show was becoming too sexually explicit.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Morgan Fairchild admits she ditched her real name after messy divorce at 23</h4>
+                <p>Morgan Fairchild, Nicollette Sheridan, Loni Anderson, Linda Gray and Donna Mills all star in the holiday movie "Ladies of the '80s: A Divas Christmas." When Morgan Fairchild walked away from a rocky marriage in her early 20s, she didn't just start over — she left her real name behind for good.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Test your pop culture: From Hollywood to the Heartland</h4>
+                <p>The Pop Culture Quiz is your weekly test of what’s making headlines and breaking the Internet, from the Heartland to Hollywood.This week's quiz spotlights a heroic celebrity moment, an actress' big risk and a racy holiday lingerie campaign. Can you get all 5 questions right?For more Entertainment articles, visit www.foxnews.com/entertainmentTo try your hand at more quizzes from Fox News Digital, click here.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/Identity-Theft-Photo-1_001.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>You should never ignore these 7 hidden warning signs of identity theft</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>urt 'CyberGuy' Knutsson joins 'Fox & Friends First' to discuss the threat of rogue artificial intelligence agents targeting bank accounts. Knutsson shares safety tips to protect personal finances from unauthorized transactions and addresses AI-enabled romance scams, detailing a case where a woman was defrauded of $10,000 by a scammer posing as Jon Bon Jovi. Your credit card is in your wallet. The charges look normal. Then a utility company sends you a welcome letter for a service address you have never heard of. It could be a mistake. However, criminals can use your personal information to open accounts, obtain medical care or claim government benefits without ever touching your credit card. Some identity theft warning signs can be particularly easy to overlook if you manage multiple financial accounts, insurance policies or Medicare benefits. Knowing what to look for and how to respond could help you catch fraud before it causes further damage. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Unexpected bills or unfamiliar account notifications can be early warning signs of identity theft, even when your credit card statements look normal. (Photo Illustration by Kira Hofmann/Photothek via Getty Images) Here are seven identity theft warning signs that can help you spot suspicious activity, even when your credit card statements look perfectly normal. An unexpected welcome letter from an internet provider, cellphone carrier or utility company could indicate someone opened an account in your name. Check the service address, start date and account details. An unfamiliar provider name may belong to a legitimate parent company. However, a service address you have no connection to deserves further investigation.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Is Nvidia too big to fail? The tech industry isn’t waiting to find out.</h4>
+                <p>Jensen Huang’s national security scandal may increase the appetite for alternatives to Nvidia’s dominant but expensive artificial intelligence chips.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Fall detection robot could help seniors living alone</h4>
+                <p>An Oregon man trapped under a boulder while fishing alone was rescued after asking Siri to call 911. If you have an aging parent who lives alone, you probably know that uneasy feeling when they don't answer the phone. You hope they're out running errands or simply left their phone in another room. However, there's always that worry in the back of your mind that something may have happened.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Trump-allied firms have a new weapon in their fight with Congress</h4>
+                <p>The Trump administration has argued that executive privilege could extend to private-sector advisers, potentially giving companies a weapon against congressional investigators.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
