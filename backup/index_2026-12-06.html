@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SUNDAY, DECEMBER 06, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.nationalreview.com/images/scms/yu68q2re/production/5421ade811b046eed0ea41decde68482513dc714-2057x1200.jpg?w=600" alt="Lead Story Image" class="news-photo">
+                <h3>Chuck Schumer Sees the Writing on the Wall</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>enator Chuck Schumer (D., N.Y.) arrives at the U.S. Capitol before the start of President Donald Trump’s Senate impeachment trial, February 3, 2020. Last week, Senator Chuck Schumer fended off a bid from Senator Chris Van Hollen to take over as leader when Democrats assume control of the chamber in the new year. Now, he says, “It’s time to pass the torch.” Schumer told the New York Times that he won’t run for reelection in 2028, freeing up both his New York Senate seat and the leadership post in the Senate, which will become even more powerful if Democrats regain the White House in two years and control all of Washington. At first blush, the decision is an acknowledgment by the 76-year-old Schumer — who was first sent to Washington as a congressman the year that Ronald Reagan defeated Jimmy Carter — that he isn’t getting any younger. But it is also clearly an indication that the party is moving in a very different direction. When he was elected, his city was led by a centrist Democrat, Ed Koch. Now it is led by a democratic socialist, Zohran Mamdani. Though a reliable liberal Democrat for most of his career, by the standards of the current Democratic Party, Schumer is on the center-left both ideologically and temperamentally. A tactician obsessed with the art of the possible, Schumer has traditionally favored achievable incremental reforms over transformational change of the kind demanded by the more radical elements of his party’s base. However, given the resurgent socialism among the Democratic Party, his way of doing things has fallen into disfavor. Even in his home state, his approval rating had sunk to 36 percent this fall, according to Quinnipiac, putting his reelection chances in peril. He has tried his best to placate the progressive wing of the Democratic Party in recent years. Along with Senator Elizabeth Warren, Schumer pushed President Joe Biden into issuing an unconstitutional executive order attempting to wipe away hundreds of billions of dollars in student debt. Just last week, he refused to rule out packing the Supreme Court, saying in response to a question about the prospect, “The Supreme Court needs a lot of change. It is built with a MAGA majority.” No issue has given him more problems than Israel. Schumer used to tell pro-Israel audiences that his surname is derived from the Hebrew word “shomer,” meaning “guardian,” and that he would be a guardian of the Jewish state. But in a party that has been taken over by anti-Israel mania tinged with the antisemitic suspicion that Jews harbor dual loyalties, Schumer’s once proud boasts have become the focal point of internal criticism. This was a key part of Van Hollen’s case against him in the leadership race. Ever the politician, Schumer attempted to navigate these waters by becoming a harsh critic of Israeli Prime Minister Benjamin Netanyahu, using him as a Trump-like hate figure that would allow him to criticize Israel while claiming that his problem was confined to its leadership. Schumer’s PAC plowed $67 million into the campaign of anti-Israel radical Abdul El-Sayed, only for the senator-elect to immediately call for him to be replaced as leader.</p>
+                <p class="source-credit">— National Review</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Corporate greed or DC red tape? What’s really driving retailers slashing American jobs and hiring overseas</h4>
+                <p>Fox News Digital spoke to Theo Wold, former White House Deputy Assistant for Domestic Policy under Trump, about the controversy surrounding Kroger’s move to offshore jobs. Major U.S. retailers like Kroger face mounting conservative backlash for cutting domestic jobs in recent years while also hiring overseas in India. And the widening gap between U.S. overhead and offshore payroll raises whether the exodus stems from corporate greed or Washington policies pricing American white-collar workers out of their own market.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Army Firing Squad Executes Muslim Fort Hood Terrorist</h4>
+                <p>Nidal Hasan murdered 13 fellow soldiers and wounded more than 30 others in a November 2009 shooting rampage. The U.S. military executed Muslim Fort Hood terrorist Nidal Hasan by firing squad Saturday, marking the Army’s first execution since 1961. The firing squad consisted of 14 soldiers: four assigned to fire live rounds, nine assigned to fire blanks, and one officer in charge, according to the Army. The group included one woman. All firing squad members volunteered for the assignment. “After placing the Condemned Prisoner into a seated execution chair, the Commandant, United States Disciplinary Barracks, read the Condemned Prisoner’s charges, directed that a hood be placed over Hasan’s head, and issued the execution order to the firing squad,” the official statement read.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>'I Am Certainly Not a Hero': Luigi Mangione Begs Judge for Leniency in CEO Murder Case</h4>
+                <p>Luigi Mangione, the 28-year-old man who pleaded guilty in August to two federal stalking charges and admitted to killing UnitedHealthcare CEO Brian Thompson, is asking the judge for leniency. Following a federal judge dismissing two charges earlier this year that carried a possible death sentence, Mangione and his team are asking for a sentence of no more than 25 years, arguing “his capacity for rehabilitation and redemption need not be extinguished forever.” “I realize that Mr. Thompson was someone who was loved, who was admired and who meant a great deal to many people,” Mangione said, adding that he’d been thinking about the victim impact statements every day. “I am truly sorry that I have stolen Mr. Thompson from his family, and I hope that my plea and sentence will give them some measure of peace and healing.</p>
+                <p class="source-credit">— Townhall</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/10/931/523/Netanyahu-Eisenkot-split.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Netanyahu rival looks to secure leadership in final hours before deadline</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ox News chief foreign correspondent Trey Yingst reports on Israeli Prime Minister Benjamin Netanyahu’s failed push for a unity government on ‘America Reports.’ Israeli opposition leader Gadi Eisenkot has just hours to finalize a government for the Sunday night deadline in order to oust Israeli Prime Minister Benjamin Netanyahu. Eisenkot has been in negotiation with various Israeli parties for weeks since the Oct. 27 elections. Israeli President Isaac Herzog determined Eisenkot had the best chance of establishing the 61-seat majority to create a government in the Knesset, but as of midday Sunday, Eisenkot sits at just 47 seats. The former IDF general has been in talks with ultra-Orthodox religious groups and Arab parties to get him across the finish line. If Eisenkot cannot assemble a government, he can petition Herzog for a two-week extension of the deadline. Yashar party leader Gadi Eisenkot faces a Sunday night deadline to put together a coalition after being tasked by President Isaac Herzog to form a government. (Erik Marmor/Getty Images) Sunday's negotiations come after Eisenkot rejected a final unity offer from Netanyahu on Friday, which he described as a "plot."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Israel says it killed senior Hamas leader in Gaza strike</h4>
+                <p>Nafez Sbaih is the fifth head of Hamas’s military wing to be killed since the war began, according to Israeli leaders.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Witkoff and Kushner tout ‘progress’ on Ukraine. Critics say they’re out of their depth.</h4>
+                <p>European, Ukrainian and U.S. officials have expressed growing alarm about the envoys’ flattery of Russian leaders and parroting of Kremlin talking points.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Exclusive video shows Hamas terrorists using Gaza aid warehouse as military base</h4>
+                <p>Footage recovered by the IDF shows terrorists using a warehouse containing boxes of aid as a military base, according to the Israeli military. Exclusive GoPro footage obtained by Fox News Digital shows Hamas terrorists engaged in combat against Israeli forces while using a humanitarian aid warehouse in the Gaza Strip as a military base.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/11/931/523/d6d0527567e76bea7493bc476240ebe0df3b0f7f20a159fe3bd08a54636345f2.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>How to Watch Dolphins vs. Broncos: TV Channel, Live Stream, Time</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he Miami Dolphins visit the Denver Broncos in Week 13 of the 2026 NFL season on Sunday, Dec. 6, 2026, at 4:05 p.m. ET from Empower Field at Mile High in Denver. The Dolphins are 1-10 and have lost five straight. The Broncos are 8-3 after their six-game win streak ended in Pittsburgh. Miami threw two interceptions in a 23-12 loss to the Jets in Week 12. Denver managed 205 total yards in a 27-5 loss at the Steelers in Week 12. Miami passes for only 164.0 yards per game, among the worst in the NFL, and Kyle McCord has been the quarterback for the last three games, all losses. He threw for 218 yards with a touchdown and two interceptions against the Jets in Week 12. He has completed 53.3% of his passes for 529 yards over that stretch, with one touchdown and three interceptions, and he has taken 10 sacks. Denver has 32 sacks, so McCord has to get the ball out faster than he did against the Jets, who sacked him five times. Ollie Gordon II has 154 carries for 673 yards and four touchdowns, and his 20 catches add only 108 yards, so Miami needs his production on the ground. He gets the ball in space too, with a catch rate of 80.0% on 25 targets and 118 yards after the catch, so he is a factor even when the carries dry up. A Denver run defense that gives up 125.4 yards per game, in the bottom 10 of the NFL, is the matchup that Miami's 108.5 rushing yards per game needs most. Denver scored five points at Pittsburgh in Week 12, and Bo Nix is averaging only 5.9 yards per attempt on 362 throws.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>ESPN catches brunette Georgia fan dropping f-bomb during SEC championship game</h4>
+                <p>A comforting 24-3 lead during the second quarter of Georgia’s dominant 34-17 SEC Championship game win was not enough for one Bulldogs fan, who let the Texas Longhorns hear it about a pass interference call on Saturday night. ESPN/ABC cameras caught a woman, who was wearing a strapless floral top, seemingly screaming “Boo, f–king cheaters” to the Longhorns after Georgia was called for pass interference with 22 seconds remaining in the first half. “Did arch dump her ?” another posted in reference to Arch Manning, who finished the night with 194 yards in the air for one touchdown and one interception.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>How to Watch Eagles vs. Cardinals: TV Channel, Live Stream, Time</h4>
+                <p>The Philadelphia Eagles visit the Arizona Cardinals in Week 13 of the 2026 NFL season on Sunday, Dec. 6, 2026, at 4:05 p.m. ET from State Farm Stadium in Glendale, Arizona. Philadelphia rallied from 21 points down to beat the Cowboys 39-38 in Week 12, with DeVonta Smith catching 11 passes for 200 yards. Arizona threw four interceptions in a 27-17 loss to the Commanders in Week 12. Philadelphia has allowed 38 sacks, among the five most in the NFL, and Joe Milton has taken 15 of them. He still averages 7.5 yards per attempt and has run for 86 yards and a touchdown. He completes 58.1% of his throws, so a stalled drive can end quickly when the pocket collapses, and his scrambles are how he escapes it. Arizona has recorded 23 sacks this season, outside the top 15 in the NFL, so a Philadelphia line that has struggled to protect meets a pass rush that has not been among the league's best.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>ProphetX promo code NYPBONUS: Trade $40, get $40 for Chargers vs. Buccaneers</h4>
+                <p>Another Sunday full of football has arrived and new traders can use the ProphetX promo code NYPBONUS to trade $40 and get $40 in prediction market value for the NFL Week 13 slate. Two underperforming teams meet in Tampa Bay, where Baker Mayfield and the Buccaneers are favored by a touchdown over the Chargers. New users who trade $40 after registering with the ProphetX promo code NYPBONUS will automatically receive a $40 bonus to use on subsequent trades. ProphetX is a sports-only prediction market that allows new users to place trades on various NFL markets from game picks to futures, all within a federally regulated sports prediction platform.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/10/931/523/erin-murphy-then-and-now.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>'Bewitched' star Erin Murphy says she avoided Hollywood's child star pitfalls by making 'good decisions'</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he actress, who played Tabitha, told Fox News Digital that she takes responsibility for her own choices in her life. Former 1960s child star Erin Murphy believes she avoided Hollywood's child star pitfalls because she made her life "positive and different." "Everyone has kind of free will and control over what they do with their life," Murphy, who played adorable daughter Tabitha on "Bewitched" from 1966 to 1972, told Fox News Digital. She continued, "So, I made what I would consider good decisions. I try to be a positive person. And I mean, I can't credit anyone or blame anyone for how I've lived my life. It's all what I've chosen to do." Erin Murphy played Tabitha on "Bewitched" from 1966 to 1972. (ABC Photo Archives/Disney General Entertainment Content via Getty Images; Hollywood To You/Star Max/GC Images) Murphy, who stepped away from the industry after the show ended at about 8 years old to have a normal childhood experience, said that she’s always felt she has a "perfect amount of fame." "I get to do like all the cool, fun stuff, but I can still go anywhere," she explained. "I mean, I can't imagine not going to the grocery store, not, you know, not doing everything that I do in my life. So I'm just famous enough for the fun, but I still have all the normal."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Billie Holiday pardoned by Trump nearly 80 years after notorious hotel room drug raid</h4>
+                <p>Trump pardoned Holiday’s federal drug conviction she received nearly 80 years ago. Holiday was convicted of narcotics possession in 1947 in Pennsylvania, leading the singer to receive a sentence of one year and a day behind bars. Holiday was one of 63 pardons and commutations that the White House said Trump signed earlier this week. Holiday was a defining voice in American jazz and swing music. Known by the nickname “Lady Day,” she died on July 17, 1959, in New York City at the age of 44. Five of her most recognizable works include the anti-lynching protest song “Strange Fruit,” the self-penned classic “God Bless the Child,” “Lover Man (Oh, Where Can You Be?),” “Summertime” and her final studio album, “Lady in Satin.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>‘Frasier’ star says cast staged ‘heartbreaking’ intervention for Kelsey Grammer at height of sitcom fame</h4>
+                <p>Kelsey Grammer tells Fox News Digital how faith played a role in his healing and helped him through his grief. He notes writing his memoir, "Karen: A Brother Remembers," in honor of his sister helped fortify his faith. Kelsey Grammer was making millions laugh on "Frasier," but behind the scenes, his personal struggles left co-star Jane Leeves heartbroken and determined to help.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>What these vicious award snubs and shakeups mean for the Oscars: Tom Cruise, ‘The Debut’</h4>
+                <p>But think of this past action-packed week of award season, which never flippin’ ends, like the midterm elections. Thanks to a downpour of nominations and year-end lists, there was a sometimes brutal referendum on the movies and actors in contention that firmly established who’s in and who’s out of the race. The big announcements came courtesy of the National Board of Review (a strange, anonymous group of NYC “film enthusiasts”), the AFI Awards (juries of real Hollywood pros, critics and scholars) and the Critics Choice Awards (511 cranks). All three orgs named their 10 best films of the year, with some groups handing out acting prizes, special citations and other nods.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/07/931/523/doordash-delivery.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>DoorDash data breach exposes personal info in AI attack</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ormer national security adviser Robert O'Brien discusses DoorDash falling victim to an artificial intelligence-enabled cyberattack, the growing threat of AI-driven cybercrime and concerns over the ability of businesses to safeguard sensitive consumer data on 'America Reports.' Ordering a meal from your phone has become second nature for many of us. You enter your address and place your order, trusting the company to protect your personal information. However, a new DoorDash data breach raises concerns about what happens when that information falls into the wrong hands. DoorDash has disclosed that hackers used artificial intelligence (AI) tools to gain access to its systems. For the overwhelming majority of those affected, the exposed information consisted solely of an email address. For others, the breach may have exposed additional contact information, including phone numbers and delivery addresses. Criminals could use these details to launch convincing scams. With the holidays underway and many of us relying on delivery services, here's what you need to know about the breach and how to protect yourself. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. DoorDash discovered unauthorized activity in November 2026. The attackers reportedly searched DoorDash's systems for vulnerabilities between October 22 and November 25, 2026. However, the precise date the attackers first gained access and how long they maintained that access remain unclear. In a statement to CyberGuy, a DoorDash spokesperson said, "Unauthorized actors used AI tools to gain access to information about our users. We shut down the unauthorized access, launched an investigation, and quickly patched the affected systems." DoorDash has yet to identify the specific AI tools involved or explain the technical details of the vulnerability. The company also has yet to disclose how many people the breach affected.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>British spy chief warns of 'potentially catastrophic risks' with AI, calls for crisis hotlines with China</h4>
+                <p>Former National Security Advisor Robert O'Brien joins 'Fox News Sunday' to warn that China and other adversaries are using advanced AI tools to probe American networks. He says classified FBI and CIA systems remain secure, while urging stronger deterrence and defenses to protect local power grids and water systems.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
