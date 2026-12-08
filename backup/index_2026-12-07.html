@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>MONDAY, DECEMBER 07, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.nationalreview.com/images/scms/yu68q2re/production/8dd8ccfd994b9d8eab78582311f32afec32c9579-2057x1200.jpg?w=600" alt="Lead Story Image" class="news-photo">
+                <h3>In Defense of ‘Bootstraps’</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>nyone who can read a poll knows what conservatives are up against. Echelon Insights’ annual exploration of America’s “political tribes” is a good place to start. Every summer since 2021, the pollster has evaluated where Americans stand on a variety of core beliefs. On economic matters, its findings indicate that conventional conservative policy prescriptions are losing ground. Noah Rothman is a senior writer at National Review. His third book, Blood and Progress: A Century of Left-Wing Violence, was published by Hachette in May 2026. National Review Institute is a non-profit, 501(c)(3), journalistic think tank that preserves and promotes William F. Buckley Jr.’s legacy, supports the National Review mission, and advances the principles of a free society through educational and outreach programs. All contributions to it are deductible for income, gift, and estate tax purposes. EIN# 13-3649537 Every article in every issue, in your pocket. Enjoy all your favorite writers, plus the complete National Review archive. Anyone who can read a poll knows what conservatives are up against. Echelon Insights’ annual exploration of America’s “political tribes” is a good place to start. Every summer since 2021, the pollster has evaluated where Americans stand on a variety of core beliefs. On economic matters, its findings indicate that conventional conservative policy prescriptions are losing ground. Noah Rothman is a senior writer at National Review. His third book, Blood and Progress: A Century of Left-Wing Violence, was published by Hachette in May 2026.</p>
+                <p class="source-credit">— National Review</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Blanche defends using TikTok settlement funds for Trump projects, says Justice Dept. has authority</h4>
+                <p>Vice President J.D. Vance and Attorney General Todd Blanche on Monday defended the Trump administration's decision to spend $300 million from a federal settlement with video-sharing app TikTok on the president's Washington projects.</p>
+                <p class="source-credit">— Washington Times</p>
+            </div>
+            <div class="story-minor">
+                <h4>Nvidia Made A Secret Pledge To Beijing To Get A Chip Deal Done, Report Says</h4>
+                <p>Nvidia's Chief Counsel Tim Teter acknowledged the company's pact last week in closed-door questioning from Congress. Nvidia entered into a deal with Beijing six years ago that helped Chinese state-controlled companies get more computing power out of Nvidia chips despite U.S. export controls, a new report says. The chipmaker, according to a report by CBS News, citing Chinese corporate and government filings, struck a deal with the Chinese government in 2020, promising that it would not “onshore critical technology to the United States” as a condition of China approving its acquisition of the Israeli high-speed networking company Mellanox.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>Something is wrong with the Knicks — and that’s where the certainty ends</h4>
+                <p>It would be easier if, each time we watch the Knicks play, we saw an obvious example of what Pat Riley used to alternately call “The Disease of Me” or “The Disease of More.” Symptoms include sleepwalking through games with evident disdain and regular TV shots of the bench looking aloof and uninterested. It would also be easier if, in a narrative some seem determined to distribute lately, the Knicks spent all summer fat and happy while celebrating their triumph, if they’d all reported to training camp overweight and out of shape. But the truth is, the only member of the team who really looks like he did that is now a backup center for the Celtics.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/931/523/refinery-attack.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>NATO ally eyes helping Ukraine strike Russia as spy chief vows to make Moscow 'feel it'</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>t least eight people are dead after a wave of Russian drone attacks across Kyiv and the surrounding region, damaging Germany’s embassy in the Ukrainian capital. Germany is said to be preparing to help Ukraine strike military targets deep inside Russia as its spy chief vowed to make Moscow pay for what he described as a covert campaign against the nation, according to reports. Germany's Federal Intelligence Service, known as the BND, is already laying the groundwork to provide Kyiv with specific targeting intelligence inside Russian territory and deploy intelligence personnel to Ukraine, German public broadcaster ARD reported on Monday. The plans, the outlet said, follow the passage of intelligence reforms by Germany's parliament that are set to take effect Jan. 1, 2027, marking a dramatic shift in Berlin's involvement in the war. President of the Federal Intelligence Service (Bundesnachrichtendienst, BND) Martin Jaeger arrives for a hearing in front of a parliamentary committee, on October 5, 2026 in Berlin.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Nearly 4,000 missing in Nepal floods declared dead, including about 70 Americans</h4>
+                <p>Many of the missing Americans had traveled to Nepal to make a spiritual pilgrimage to Mount Kailash in Chinese-occupied Tibet.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Zelensky, in London, wins pledge of missiles to be rushed from Britain</h4>
+                <p>The Ukrainian prime minister also warned that ongoing British help was likely to make the U.K. a Russian target.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Iran-backed Hezbollah protests unleash chaos as Middle East nation fears return to civil war</h4>
+                <p>Protests erupted after Lebanon referred a case over seized Hezbollah explosives to its Judicial Council. The prime minister says more than 80 troops and officers have been injured in protests. (LATIN AMERICA NEWS AGENCY via Reuters.) Lebanon is facing a growing threat of internal conflict as Hezbollah supporters escalate violent anti-government protests, testing the country's leadership and its ability to confront the Iran-backed terrorist organization amid a U.S.-backed push to disarm the group.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-cysk70a4c-1796678313028.jpg?quality%3D90%26strip%3Dall%261796660326" alt="Lead Story Image" class="news-photo">
+                <h3>Tom Brady quizzes Brock Purdy about diaper duty after second child’s birth</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he San Francisco 49ers star quarterback welcomed his second child with his wife, Jenna, before facing the New York Giants this past weekend. Purdy spoke with seven-time Super Bowl champion Tom Brady on the FOX broadcast after the win, who was curious to hear how Purdy fares with one of fatherhood’s less glamorous duties. “Man, I’ve gotten good with my first daughter. So this one, hopefully, should be smoother. Help out my wife a little bit. But changing diapers, man, it’s always tough. So shout-out to all the moms,” Purdy responded. This is not the first time Purdy has talked about diapers. He was asked how fast he was the first time he changed a diaper compared to now on the 49ers’ “You Got Mail” podcast at the end of September. “Yeah, it took me a while… Jenna’s like, ‘Let me see it.’ Boom, boom, boom. She does it in two seconds. For me, it took me a little while, but I got the hang of it,” Purdy said. “As Millie has gotten older, the tough part is she has to be in the mood to get her diaper changed. And if she’s not, she’s rolling around, and I’m like trying to pin her down, and, wipe and all that stuff. And I’m like, ‘Jenna, how do you do this?’” he added. Our community is about connecting people through open and thoughtful conversations. We want our readers to share their views and exchange ideas in a safe space. In order to do so, we've created a simple set of rules that will improve your experience.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Matthew Schaefer funk worsens in Islanders’ loss to Avalanche</h4>
+                <p>It is only the third time all season that the Islanders have lost consecutive games, so why is it that the word coming to mind after Monday afternoon’s defeat on home ice to a better, faster Avalanche team is most associated with Jimmy Carter? The Islanders’ malaise felt so poignant in front of this audience of schoolchildren and — allegedly — European television viewers not so much because of the 2-1 final score after Cale Makar won it in a shootout for Colorado, but because of all the context surrounding it. Truth be told, keeping the Avs to two goals and winning the high-danger chances at five-on-five represented one of the Islanders’ better efforts of late.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Where to watch Cowboys vs. Seahawks on Monday Night Football for free</h4>
+                <p>This week’s Monday Night Football matchup is an NFC showdown between the Dallas Cowboys (5-7) and the Seattle Seahawks (6-5). Both teams enter Week 13 hoping to turn things around from losses in Week 12. On Thanksgiving, the Cowboys played their division rival Eagles and lost a 39-38 heartbreaker by just one point. The Seahawks were ahead by 14 points when the second half of their Week 12 matchup with the 49ers began, but the Niners completed a 17-point comeback in the fourth quarter for a 20-17 victory. Tonight’s matchup will be a wide receiver showcase, as the only two receivers to log 1,000 receiving yards so far this season will go head to head. Seattle’s Jaxon Smith-Njigba leads the league with 1,345 receiving yards, while Dallas’ CeeDee Lamb has 1,242.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Cowboys vs. Seahawks betting promos: Gather up to $2K in sportsbook, prediction market bonuses for ‘MNF’</h4>
+                <p>The Cowboys are down but not exactly out of the NFC East race, however last week’s one-point loss to the Eagles has them two games under .500. For Dallas to pull off an upset, it’ll need to solve a Seahawks defense that remains one of the league’s best against the run, allowing opponents just 88 yards on the ground per game. On the other end of the field, Sam Darnold is looking to regain his form. Even with Jaxon Smith-Njigba available to target, he’s thrown an interception in seven of eight starts this season, with the lone exception being Week 1 when he sustained a hip injury on the game’s first drive.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-lirybu9jf-1796672823432.jpg?quality%3D90%26strip%3Dall%261796654919" alt="Lead Story Image" class="news-photo">
+                <h3>The 2027 Golden Globe nominations look like a European award show</h3>
+                <p class="lead-summary"><strong class="drop-cap">Y</strong>ou know, back in the old days when used car salesmen from Europe would nominate “The Tourist” and “Burlesque,” and pit Olivia Colman in “The Favourite” against Constance Wu in “Crazy Rich Asians.” But since the group revamped its voting body after some scandals by enlisting more than 500 reputable film critics and reporters who live around the world, rather than a few handsy LA-area dry cleaners, the show has become much, much more highbrow than the Oscars. For instance, when the nominations for the 2027 Golden Globe Awards were announced Monday morning, there was not a single American woman in the best actress in a motion picture – drama category. Those nominees were: British-born Emily Blunt (“Disclosure Day”), Jeon Do-yeon (“Possible Love”), Virginie Efira (“All of a Sudden”), Sandra Hüller (“Rose”), Renate Reinsve (“Fjord”) and Léa Seydoux (“Gentle Monster”). Four of those are foreign-language films. Their performances are all great, but realistically viewers of this show ostensibly celebrating Hollywood will only have watched one of their movies. Three guesses which. The US film industry still won out, though. Leading the pack, with nine nods, was Christopher Nolan’s “The Odyssey.” It made the list for motion picture – drama, director, actor – drama (Matt Damon), supporting actress (Anne Hathaway, Samantha Morton), supporting actor (John Leguizamo), score, song and that weird “Cinematic and Box Office Achievement” prize that’s there to guarantee some famous people show up.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Cindy Crawford feels 'shattered' two months after son Presley Gerber's overdose death</h4>
+                <p>Fox News senior medical analyst Dr. Marc Siegel discusses the Presley Gerber death investigation, college drug fatalities and his book 'The Angels Among Us' on 'America's Newsroom.' Cindy Crawford says she feels "shattered" more than two months after the overdose death of her son, Presley Gerber. He was 27.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>‘The Ring’ child star becomes Nvidia CEO Jensen Huang’s worst nightmare for starring role in House hearing</h4>
+                <p>WASHINGTON — One of the world’s richest men got quite the scare last week from a former child actor who starred in a horror classic. David Dorfman, who appeared alongside Naomi Watts and Brian Cox in 2002’s “The Ring,” was asked to play a different role when Nvidia CEO Jensen Huang sat for a transcribed interview before two House committees Dec. 1. Dorfman, who also appeared in the sequel “The Ring Two” as well as the 2003 remake of “The Texas Chainsaw Massacre,” now works as chief counsel for the House Select Committee on the Chinese Communist Party, and was a key questioner of Huang during the sit-down.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Arnold Schwarzenegger says OJ Simpson lost 'Terminator' role for not seeming like a 'killing machine'</h4>
+                <p>Fox News host Jesse Watters reacts to the death of O.J. Simpson as Americans remain divided over the verdict in his infamous trial almost 30 years later on 'Jesse Watters Primetime.' Arnold Schwarzenegger says he nearly missed out on his iconic role as "The Terminator" to O.J. Simpson.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/couple-calculating-monthly-finances.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Major financial data breach hits 3.3M people</h3>
+                <p class="lead-summary"><strong class="drop-cap">C</strong>ybercrime losses reached nearly $21 billion last year, prompting Kurt Knutsson to warn of increasingly sophisticated AI scams. He joins 'Fox & Friends Weekend' to break down the FBI data, highlighting that investment fraud alone cost victims $8.65 billion. Knutsson hosts a free live class to teach families how to protect their money and secure accounts. You may know the name of the financial advisor who helps manage your retirement savings, but how much do you know about the companies behind your investments? Those companies may hold some of your most sensitive personal information, and a single security breach could put your financial future at risk. A major financial data breach at U.S. investment firm Osaic Wealth has affected more than 3.3 million people. The exposed information may include Social Security numbers and financial account numbers, giving criminals valuable details they could use to target investors. What's particularly concerning is that other major investment firms, including Betterment and Ameriprise Financial, have experienced data breaches this year. Even if the latest breach doesn't affect you directly, it serves as a warning for anyone who has money invested through a financial institution. Here's what happened and how you can better protect yourself and your savings. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. A data breach at investment firm Osaic Wealth has put sensitive personal and financial information belonging to more than 3.3 million people at risk. (Kurt "CyberGuy" Knutsson) Osaic Wealth is a major U.S. broker-dealer and investment advisory firm. Even if you have never heard of the company, your financial advisor may work with it. According to its website, the broader Osaic network has more than $810 billion in assets under administration. As of October 2026, it works with over 10,000 financial professionals and has served more than four million clients. According to a filing with the Iowa attorney general, Osaic received an email on Nov. 9, from an unknown party claiming to have obtained company data. Osaic launched an investigation with the help of outside cybersecurity professionals.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Tiny BrainBots could change how we treat brain cancer</h4>
+                <p>CEO of Sellas Life Sciences Angelos Stergiou explains how AI is revolutionizing medicine by enabling precision medicine in cancer treatment. What if tiny robots traveling through your bloodstream could carry cancer medication into your brain? Researchers at the California Institute of Technology (Caltech) are bringing that possibility closer to reality.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
