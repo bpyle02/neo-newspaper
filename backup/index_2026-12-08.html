@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>TUESDAY, DECEMBER 08, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://media.townhall.com/cdn/hodl/2026/341/b02416cf-9850-41a1-b08e-b3d37ac539f2.jpg" alt="Lead Story Image" class="news-photo">
+                <h3>This Black Woman Had a Message to the Asian Community. She Can Go to Hell, Too.</h3>
+                <p class="lead-summary"><strong class="drop-cap">I</strong> had to simmer down while listening to this drivel. Some black woman mocked the Asian community’s response to the brutal murder of Chinese immigrant chef Jacky Liang, and most of it was pseudointellectual slop. She seems irritated that no one is using "no justice, no peace” at rallies, before saying these people should “just go home”—eye-roll-worthy, again. There’s much more I could say, but I’d lose my job. We’re not going anywhere. We’ll go to work tomorrow and continue fighting for justice for Liang, who was beaten to death by black youths on Thanksgiving Eve. An innocent Chinese man was brutally beaten to death on a New York City subway, and this woman's response to the Asian community demanding justice is to mock their accents and repeatedly tell them to “just go home.”The lack of basic human decency is absolutely astonishing.… Granted, some black social media users are apologizing, saying they’re tired of the lack of accountability. No, no apology is needed; you didn’t beat Liang to death. But we need a debate about accountability because some folks don’t know what that word means. That’s your problem. A Black woman on TikTok speaks out about the senseless death of Jacky Liang and calls for accountability within her own community. We need more honest conversations like this. We should all want better for one another. “I am sick and tired of the lack of accountability within the Black community.” “What is the Black Caucus doing for the Black community? … Why aren’t they spending their time and the taxpayers’ hard-earned money to figure out what the fuck is going on in the Black community and fixing it?” “It’s embarrassing. And it’s exhausting because we’ve been talking about this shit for years.” “We can no longer blame the white man for the foulness that’s happening within the Black community. It’s nobody else’s fault.” “Fuck you and that blue wave. I’m so upset.” I’m calling for a boycott of ALL ASIAN OWNED BUSINESSES. Restaurants, stores, laundromats, nail salons, beauty supply stores, dry cleaners…. ALL OF IT. They swear Black ppl hate them, (when white ppl brutalize them MORE) so I propose we SHOW THEM. Editor's Note: Do you enjoy Townhall's conservative reporting that takes on the radical Left and woke media? Support our work so that we can continue to bring you the truth.</p>
+                <p class="source-credit">— Townhall</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>California Gov. Gavin Newsom fundraises off AOC announcement</h4>
+                <p>The donations are split between her Senate run and Newsom’s political action committee that supports Democrats.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>How to watch Rock and Roll Hall of Fame 2026 induction ceremony live for free</h4>
+                <p>Last month, new inductees were honored during the 2026 Rock and Roll Hall of Fame induction ceremony; now, the ceremony is set to air tonight, Dec. 8, as a three-hour TV special. This year’s 18 inductees include legends like Phil Collins, Wu-Tang Clan, Billy Idol and Queen Latifah, plus a handful of notable no-shows, Iron Maiden, Oasis and Sade. Though the Rock and Roll Hall of Fame 2026 induction ceremony took place on Nov. 14, it will be broadcast tonight, Dec. 8, at 8 p.m. ET. If you don’t have cable, you’ll need a live TV streaming service to stream the 2026 Rock and Roll Hall of Fame induction for free.</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </div>
+            <div class="story-minor">
+                <h4>Hunter Biden Has A Gold Medal. Conservatives Need One Too.</h4>
+                <p>We put $100,000 behind the novelists, filmmakers, reporters, and songwriters who will tell a better American story. Hunter Biden last month won a gold medal from the College Historical Society at Trinity College Dublin, a university that has stood since 1592 and keeps the Book of Kells under glass. This is the society’s highest honor: the Gold Medal for Outstanding Contribution to Public Discourse. Past awardees include three Nobel Peace Prize winners, among them Desmond Tutu. Hunter’s federal convictions ended with a pardon from his dad, former President Joe Biden, who flew in and took a front-row seat.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2025/04/931/523/gettyimages-2199453516-scaled.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>India touts 'advanced stage' of trade talks with US as new threat of 25% tariff looms</h3>
+                <p class="lead-summary"><strong class="drop-cap">I</strong>ndia Index founder and CEO Samir Kapadia joins 'Mornings with Maria' to break down Rubio’s India trip, the US push to secure critical minerals and counter China and balancing Pakistan ties amid Iran tensions. U.S. Ambassador to India Sergio Gor fueled expectations of an imminent deal Monday, hinting that "good things" and "big things" could happen when Prime Minister Narendra Modi travels to Florida for the G20 Summit next week. "While the G20 plays no formal role in bilateral trade, it provides the essential face-to-face setting for Prime Minister Modi and President Trump to lock in the headline announcement," Ajay Srivastava, founder of the Global Trade Research Initiative, told Fox News Digital. "However, finer details of the deal and implementation is likely to be phased into mid-2027 — both to complete U.S. Section 301 statutory review procedures and to avoid political backlash in India ahead of key assembly elections in the farm-heavy states of Uttar Pradesh and Punjab." India’s Ministry of External Affairs has also confirmed the talks are now at an "advanced stage," following a three-day visit by a delegation from the Office of the United States Trade Representative (USTR) last week.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>In far-right breakthrough, Germany’s AfD wins control of a regional government</h4>
+                <p>Ulrich Siegmund of the far-right, anti-immigrant Alternative for Germany party breached coordinated resistance from other parties to become premier of Saxony-Anhalt state.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>US, Israel question UN official for urging Gaza rebuilding without saying Hamas must disarm</h4>
+                <p>Military operations and diplomatic challenges take center stage as Israeli Prime Minister Benjamin Netanyahu addresses national security and regional stability on 'Life, Liberty & Levin.' Netanyahu discusses the ongoing conflict with Hamas, the importance of the Abraham Accords and more.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Convicted murderer escapes Belgian prison after swapping clothes with daughter</h4>
+                <p>Belgian police said Jessica Lancini was serving a 30-year sentence after being convicted of murder. She walked out of prison after switching places with her teenage daughter, according to Belgian media.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/1200/675/indiana.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>After Calling CFP ‘Corrupted And Rigged,’ Curt Cignetti Turns Focus To BYU</h3>
+                <p class="lead-summary"><strong class="drop-cap">I</strong>ndiana coach Curt Cignetti spent Sunday reflecting on the College Football Playoff selection committee's decision to send the two-time Big Ten champion Hoosiers on the road. One day after the two-time AP Coach of the Year used his social media account to accuse the process of being "corrupted and rigged," Cignetti on Monday repeatedly emphasized that the eighth-ranked and defending national champion Hoosiers were thinking about only one thing — beating No. 10 BYU on Dec. 18. "We're focused on Brigham Young, 100 percent focused on them," Cignetti said. "We respect them and what they've accomplished and, you know, we're focused on our prep." Cignetti thought the Hoosiers (11-2, No. 9 CFP) had done enough to earn a first-round home playoff game after beating then-No. 15 UCLA 31-21 on Saturday night for the Big Ten title. As Indiana celebrated on the field, Cignetti told the crowd and a national television audience he was eager to play one more game in front of a sold-out Memorial Stadium crowd next week. But when the pairings came out, the Hoosiers moved up two spots — one short of supplanting BYU, the Big 12's third-place team, as the final first-round host.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Dana White: Barack Obama gave me ‘presidential slapping’ after Josh Hokit’s Michelle comment</h4>
+                <p>The UFC President revealed that he called former President Barack Obama to apologize after the UFC’s Freedom 250 fight card, which took place on the White House South Lawn. Hokit defeated Derrick Lewis by TKO in that fight and then claimed that Obama’s wife, former First Lady Michelle Obama, was “a man” in a rather embarrassing scene. “After the White House fight, I called the President and I said, ‘I’d like to apologize to you and to your wife and to your children for what happened last night,'” White revealed in an appearance on the “It Is What It Is” podcast. “He gave it to me a little bit. He wasn’t like, ‘Ah, no problem.’ He gave me a little presidential slapping around,” White added. “But he couldn’t have been classier. He could not have been a nicer guy. And we had a great conversation, but I apologized and I said, ‘More importantly, I’d like to apologize to your wife and to your kids that that happened.’ And I’ve never told that story before. This is the first time I’ve ever told.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Celtics vs. Hawks prediction, picks: Atlanta’s stout defense will dicate NBA Cup semifinal Tuesday</h4>
+                <p>When the NBA first pitched the idea of the in-season tournament, the prospect of creating an environment that had the feel of a playoff game was one of the biggest factors. Over the years, we’ve seen teams take advantage of the experience that can be gained when young, inexperienced teams get a chance to play with some stakes. The Hawks fit the profile of the type of team that has thrived in this space like the Pacers, Thunder and Spurs in previous seasons. This current version of the Hawks was bounced from the playoffs last season and is playing like it has something to prove. Taking on a Celtics team that is well versed in high-stakes basketball should be a good test of whether Atlanta is ready to take another step.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>UCLA’s Wayne Knight, Scooter Jackson win major Big Ten awards</h4>
+                <p>The tiny running back and speedy defensive back were among the nation’s best players this season, accelerating a rebirth of Bruins football under coach Bob Chesney. They were rewarded accordingly Tuesday, with Knight selected the Ameche-Dayne Running Back of the Year and Jackson earning the Tatum-Woodson Defensive Back of the Year. They joined their coach as major award winners after Chesney swept the Big Ten Coach of the Year honors, earning the Hayes-Schembechler (coaches) and Dave McClain (media) awards. Both players were also consensus All-Big Ten First-Team selections, with Knight earning honorable mention recognition as a return specialist from the coaches and media.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/michelle-pfeiffer-margo-money-troubles-fyc.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Michelle Pfeiffer admits to ‘creepy’ childhood habit she compares to Charles Manson’s followers</h3>
+                <p class="lead-summary"><strong class="drop-cap">‘</strong>The Madison’ star tells Fox News Digital she credits strong genetics but says daily workouts is the one habit she refuses to skip. Long before Michelle Pfeiffer earned three Oscar nominations, launched a fragrance line or picked up a paintbrush, she expressed her creative instincts in a much stranger way. As a kid, the actress used to wait until her family fell asleep before sneaking out of her bedroom to rearrange their furniture, a late-night habit she now calls "a little weird, creepy." Michelle Pfeiffer revealed a late-night childhood habit she now finds a "little weird, creepy." (River Callaway/Variety via Getty Images) Pfeiffer faces a packed production schedule in 2027, juggling cameras on two major series. Cameras roll on "Margo's Got Money Troubles" right around the time the second season of "The Madison" premieres, then she heads back to Sheridan's Montana set later in the year to shoot Season 3. "With ‘Margo,’ I’m like, ‘Is there maybe a script I could read?’ But they’re still working and honing, and I know I won’t get scripts for ‘Madison’ until maybe the week before we start shooting," she told the outlet.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Desperately seeking Santa: Find all things festive in unlikely places in and around NYC</h4>
+                <p>When I was growing up, I rode the wooden escalators at Macy’s up to Santa’s perch every Yuletide season, and then my parents called it a day. Who knew there was a whole world of untraditional meet and greets with ol’ St. Nick out there? Well, at least now there is. This one’s for the shopaholic mama and papa bears: At Belmont Park Village, pair designer boutique hopping with Santa visits at this open-air outlet mall about 20 miles from Midtown Manhattan. After you all ham it up for the camera with Sinterklaas, rally the crew over to the artisan toy workshop and an oversized snow globe for a photo experience, both complimentary with Village membership (sign up for free on the mall’s website).</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Pink files for divorce from Carey Hart after 20 years of marriage and months of speculation</h4>
+                <p>Pink has filed for divorce from motocross star Carey Hart after nearly 21 years of marriage. The 47-year-old singer filed for an uncontested divorce from Hart, 51, on Tuesday, Dec. 8 in New York City, according to online court records obtained by Fox News Digital.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Rock & Roll Hall of Famer says God gave him ‘every word’ to classic Journey hit</h4>
+                <p>Journey keyboardist Jonathan Cain credits his Christian faith as a driving force behind some of the rock band’s biggest hits and what he describes as a backstage prayer miracle he witnessed on tour. Speaking with Fox News Digital after wrapping a more than 100-show tour and releasing his new Christmas single, “Upon a Night Divine,” the Rock & Roll Hall of Famer discussed how a spiritual reawakening transformed his life and why he believes God helped him write Journey’s classic ballad “Faithfully.” “[God] showed me that ‘Faithfully’ was me and him in a room. We wrote that together. And I was so touched when I realized that,” Cain said.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/524/nasa-satellite-orbit.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>How many satellites have your home in their sights?</h3>
+                <p class="lead-summary"><strong class="drop-cap">W</strong>atched.earth reveals satellite imaging activity near your home and raises questions about privacy from orbiting cameras. (yalax via Getty Images) You've probably searched for your home on Google Earth. But what if you could find out how many satellites have been within photographing range of your backyard in the past seven days? A free website called Watched pulls back the curtain on satellite activity that most of us rarely think about. It reveals which satellites could have photographed your property and whether publicly available images exist from those passes. You might be surprised by how much activity takes place above your neighborhood. All of this raises a bigger privacy question. With so many ways for strangers to see where you live, how much control do you really have over images of your home? Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Armaan Gupta, a computer science student at the University of Waterloo in Canada, developed Watched in less than 48 hours. He realized that much of the satellite imagery available to the public was too complicated for most people to access. According to the University of Waterloo, the website attracted more than 1.1 million visits within its first week. Gupta has already received offers to purchase the platform. However, his immediate priority remains improving the quality of the available imagery. Watched analyzes the movements of approximately 400 satellites over the previous seven days. These include weather satellites and those equipped with optical or radar imaging technology. If you'd rather avoid searching for your own home, start with a familiar landmark such as the Empire State Building. The website also lets you replay satellite passes and view historical images showing how an area has changed since 2015.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Nuclear arms control advocates have a warning for AI researchers</h4>
+                <p>Disarmament experts urged AI developers to establish clear red lines to define the technology’s dangers.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Some AI may be too dangerous for private firms to possess, Microsoft says</h4>
+                <p>Microsoft's president Brad Smith argued that the industry and the government haven't done enough to contain the potential dangers of artificial intelligence.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>This astronaut just ran the Memphis marathon from space</h4>
+                <p>A harness and bungee cords kept Anil Menon from floating away from his treadmill on the International Space Station.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
