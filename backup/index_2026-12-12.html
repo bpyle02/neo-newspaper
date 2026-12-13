@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SATURDAY, DECEMBER 12, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://pagesix.com/wp-content%2Fuploads%2Fsites%2F3%2F2026%2F12%2F151847241.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>‘Mob Wives’ star Renee Graziano checks into rehab 3 years after overdose</h3>
+                <p class="lead-summary"><strong class="drop-cap">R</strong>enee Graziano checked into rehab, more than three years after she nearly died from an overdose. The former “Mob Wives” star checked into a treatment facility earlier this week, the Daily Mail reported Friday. “Recovery is an ongoing battle. Some days are harder than others, and Renee knew she needed a little extra support right now,” Renee’s sister Jennifer Graziano told the outlet. “She made the decision to check herself into a treatment facility so she could stay on course,” Jennifer added. “We’re all proud of Renee for knowing when to ask for help and doing what she needed to do for herself.” A source told the outlet that the former reality TV star, 57, is expected to stay in treatment until she gets the help that she needs. The “Marriage Boot Camp” alum suffered a widely publicized near-fatal fentanyl overdose on Sept. 18, 2023. At the time, Renee was dining with a friend at a Florida restaurant when she received a bag containing fentanyl and heroin instead of cocaine. Renee later shared that she “died” twice, suffered broken ribs and a fractured sternum, was intubated for three days and spent nine days in the hospital relearning to walk. The “Celebrity Big Brother UK” alum said on the “Dumb Blonde” podcast that she does not “remember anything” from the beginning of her hospitalization and that “no one” in her family visited her at the hospital. Our community is about connecting people through open and thoughtful conversations. We want our readers to share their views and exchange ideas in a safe space. In order to do so, we've created a simple set of rules that will improve your experience. Thanks for reading our community guidelines. Don't forget, freedom of speech is not the freedom of reach!</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Supreme Court to hear case on Trump’s U.S. attorney picks</h4>
+                <p>The justices will examine Trump’s moves to bypass Congress by using temporary appointments to put loyalists in top prosecutor roles.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Kagan Halts Judicial Blockade Against Trump’s Bid To End Temporary Status For Venezuelans</h4>
+                <p>Supreme Court Justice Elena Kagan paused a lower court blockade against President Trump’s efforts to revoke Temporary Protected Status (TPS) for Venezuelan nationals in America on Friday. The ruling comes months after the high court sided with the administration on the merits of the issue. In a short order, Kagan temporarily stayed a Dec. 8 decision by the 9th Circuit Court of Appeals. That ruling upheld a district court judge’s blockade on the administration’s bid to end TPS for Venezuelan nationals residing in the United States under the program. Biden Homeland Security Secretary Alejandro Mayorkas initially granted TPS to Venezuelans in 2021, and subsequently extended it in 2023 and 2025, with the final extension set to expire in October 2026. After being sworn into office last year, then-Trump Homeland Security Secretary Kristi Noem ended TPS protection for Venezuelans, which prompted a lawsuit against the agency.</p>
+                <p class="source-credit">— The Federalist</p>
+            </div>
+            <div class="story-minor">
+                <h4>Did White Racism Cause the NYC Subway Murder?</h4>
+                <p>The problem is not that whites are subtly controlling black teenagers but that their parents aren’t controlling them. A demonstrator holds a sign calling for justice for Jacky Liang outside Brooklyn Family Court in New York City, December 10, 2026. A couple of black youths beat and stomped an Asian man to death on the New York City subway, and we are supposed to believe that complex racial dynamics driven by white people were at play. This is the contention of the country’s first youth poet laureate, Amanda Gorman, who blamed whites for turning blacks against Asian Americans, and various progressive Asian-American voices.</p>
+                <p class="source-credit">— National Review</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/07/931/523/trump_iran-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Trump offers Iran $300M medical lifeline amid wartime shortages, looming shutdown: report</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ox News provides coverage of the deepening economic crisis in Iran as the U.S. blockade continues. The Trump administration has reportedly offered in recent days to facilitate the delivery of up to $300 million in American-made medicine to Iran as Tehran grapples with a worsening health crisis and wartime shortages. Axios first reported the humanitarian proposal Friday, citing officials who also said Iran's Islamic Revolutionary Guard Corps (IRGC) rejected the offer, calling it an "insult." President Donald Trump had already expressed support for sending medical supplies to Iran on Oct. 28, confirming at the time that he had approved Vice President JD Vance's outreach to Iranian official Mohsen Rezaei, secretary of the Supreme National Security Council, "Basically, it's getting supplies in to help people that are not well," Trump told reporters at the time. Iran's Foreign Ministry denied receiving the offer Friday, dismissing the report as a "shameful lie" and accusing Washington of waging psychological warfare against Tehran, according to Iran International.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>U.K. investigates alleged breach of public figures’ passport data</h4>
+                <p>A cybersecurity researcher claimed he accessed passport details of Prince Harry and Meghan, OpenAI chief Sam Altman, Microsoft co-founder Bill Gates and others.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Zelenskyy invites Trump to war-torn Ukraine during phone call: 'See and hear for himself'</h4>
+                <p>U.S. Ambassador to NATO Matthew Whitaker joins ‘America Reports’ to discuss President Donald Trump’s talks with Russian President Vladimir Putin and Ukrainian President Volodymyr Zelenskyy about holiday ceasefires in Ukraine. Ukrainian President Volodymyr Zelenskyy said Friday he invited President Donald Trump to visit war-torn Ukraine during a phone call lasting more than 50 minutes as Washington pushes to end Russia’s nearly five-year war.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Russia agrees to holiday ceasefire in Ukraine after Trump-Putin call</h4>
+                <p>Ukrainian President Volodymyr Zelensky confirmed a temporary ceasefire and a prisoner exchange after his own call with President Donald Trump on Friday.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/statics.foxsports.com/www.foxsports.com/content/uploads/2026/12/931/523/a0f04fa7-nfl-16x9-1.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>How Every Joe Burrow-Patrick Mahomes Matchup Has Gone Between Bengals, Chiefs</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>or the sixth time, Patrick Mahomes and the Kansas City Chiefs (9-3) will face off against Joe Burrow and the Cincinnati Bengals (8-4) this Sunday (1 p.m. ET on FOX) in a matchup that evokes memories of playoff football and riveting late-game finishes altogether. Here's how the five all-time meetings between the two superstar quarterbacks and their respective teams have played out: Note: The Chiefs and Bengals have played six times since Burrow entered the NFL in 2020, but the Cincinnati quarterback didn't play in a Week 17 matchup in 2023 due to a season-ending wrist injury. The back-to-back AFC-champion Chiefs made a trip to the Queen City in Week 17 of the 2021 NFL season and left there understanding what many believed to be an emerging truth: The Bengals were legit. In the first half, the Chiefs did whatever they wanted, reaching the end zone four times and taking a 28-17 lead into halftime. Then, the Bengals' defense tightened, holding Mahomes & Co. to a mere field goal in the second half, while Cincinnati's offense chipped away at the deficit. The Bengals pulled within four points on a 69-yard touchdown connection from Burrow to rookie wide receiver Ja'Marr Chase on the fourth play of the third quarter and later took the lead on a 5-yard touchdown reception by fellow receiver Tyler Boyd.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Time to embrace the chalk in fantasy football DFS for Week 14</h4>
+                <p>People love to remind others that you “can’t win them all.” It is a nice thing to say to someone who just suffered a rare loss. What about those seeking an elusive win? Where are those “can’t win them all” upbeats with some words of encouragement? Do they want us to lose them all? We’re waiting. See, the Madman’s DFS tally of record this season on these pages is a big fat donut. That is a dollar sign followed by a 0. It is the nothing at the end of the phrase “a whole bunch of …” It is equal to the number of touchdowns scored by Travis Etienne Jr. this season. Nowhere to go but up, right? But how to do that? Going for broke has left us, well, broke. Now it is just about getting on the scoreboard. Instead of constantly shooting for the top few spots among thousands and thousands of entries, this time we are just aiming for the payline. Basically, we’re kicking a field goal just to prevent the shutout.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Falcons Announce Another Extension, This Time For Kicker Jake Moody</h4>
+                <p>The Atlanta Falcons announced on Friday they have signed kicker Jake Moody to a two-year contract extension. Moody has made each of his three field goal attempts and four extra point attempts in three games since signing with Atlanta on Nov. 11. The Falcons signed Moody after releasing kicker Nick Folk.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Rory McIlroy, Gordon Ramsay among celebs taking in hyped Tyson Fury-Anthony Joshua fight</h4>
+                <p>Celebrities visited Principality Stadium on Friday night to take in what many consider the biggest fight in British boxing history. The Wales venue welcomed many from around the world in the landmark boxing event headlined by former heavyweight champions Tyson Fury and Anthony Joshua in a long-awaited clash for British supremacy in the sport’s historical “glamor” division. Rory McIlroy, one of the best golfers of his era, offered a prediction on the main event. He said his head says Fury, and his heart says Joshua. Golf legend Rory McIlroy tells The Ring his prediction for Tyson Fury vs Anthony Joshua 🔮 ⛳️#FuryJoshua is LIVE NOW on Netflix 📺 pic.twitter.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/richards.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Denise Richards hunting for ‘friends with benefits’ amid divorce: ‘I just want to sleep with someone’</h3>
+                <p class="lead-summary"><strong class="drop-cap">C</strong>arol Alt explained her ‘Paper Empire’ co-star, Denise Richards, and her husband played a major role in her decision to launch an OnlyFans account. Denise Richards is looking for a "friend with benefits," and she's turning to a dating app to find one. In a raw and candid conversation with ex-husband Charlie Sheen on his "Mostly Sheenius" podcast, the "Wild Things" star revealed she has joined a dating app looking for "only friends" while battling a messy divorce from Aaron Phypers. "Truthfully, I just want to sleep with someone. I'm not really interested in a relationship right now," Richards told Sheen. Denise Richards is not looking for a relationship right now but is trying to find a "friends with benefits" situation on a dating app. (Michael Tullberg/Getty Images) Charlie Sheen and Denise Richards have a great co-parenting relationship years after their divorce. (Getty Images for Netflix) "I just went on a dating app, but I haven't gone on a date. But I said ‘only friends,’" she said. "I know that's terrible. Our kids are going to be like, ‘Mom,’" Richards joked. "But I'm not in a place right now to have a relationship."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Famous ‘Sopranos’ booth gets a new owner — and the creator weighs in</h4>
+                <p>The anonymous buyer that snagged the iconic booth from “The Sopranos” finale has been revealed: it’s none other than HBO. After snapping it up at a 2024 auction for over $82K, the premium cable network used the famous furniture – where Tony Soprano may have been whacked – for an event held on Monday, Dec. 7 to celebrate the show’s debut on HBO Max in 4K Ultra HD. “Frankly, I couldn’t believe Holsten’s was getting rid of the booth in the first place,” series creator David Chase exclusively told The Post. “HBO stepped up as always, and they are to be truly thanked for buying and saving this piece of ‘Sopranos’ history. Those onion rings left something to be desired.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Vince Gill admits his kids ‘get shortchanged’ by his 52-year career: ‘If there’s regret, it’s probably that’</h4>
+                <p>Vince Gill reflected on the biggest personal sacrifice he made to become a country music legend. Gill, 69, who performed an emotional tribute to Dolly Parton with Lainey Wilson at the 60th CMA Awards last month, admitted that he missed out on a few things while building his career.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>‘GTA 6’ wins game of the year at Game Awards — just three weeks after release</h4>
+                <p>“GTA 6” won game of the year at the Game Awards just three weeks after its Nov. 19 release, taking home eight awards at Thursday night’s ceremony. The Rockstar Games blockbuster also picked up awards for best game direction, best narrative, best adventure game, best performance, best score and music, best audio design and the fan-voted players’ voice award at the ceremony, held at the Peacock Theater in Los Angeles. The eight wins bring “GTA 6” to 10 Game Awards victories overall, including two previous wins for most anticipated game in 2024 and 2025. It fell short of the record for most awards at a single ceremony, however. That distinction belongs to “Clair Obscur: Expedition 33,” which won nine awards last year.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/03/931/523/medical-research.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Google AI helps fight resistant cancer cells in lab</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ox News senior medical analyst Dr. Marc Siegel discusses a new national cancer vaccine program. Siegel explains how artificial intelligence is helping scientists design these treatments to train the human immune system to target mutated tumor proteins. If you've ever had a loved one go through cancer treatment, you know how much hope comes with finding a medication that works. It can be heartbreaking when cancer stops responding to treatment, leaving doctors with fewer options. Now, artificial intelligence may help researchers find new ways to fight resistant cancer cells. Google DeepMind recently introduced CellGemma, an AI model that predicts how human cells respond to potential treatments. Working with researchers at the University of Pennsylvania, Google helped identify drugs that made certain thyroid cancer cells more vulnerable to immunotherapy in the lab. While the research is still in its early stages, the results suggest AI could help scientists find new ways to fight cancers that resist treatment. Here's how Google's technology works and what it could eventually mean for patients and their families. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Laboratory findings showed fewer surviving thyroid cancer cells after 33 hours when researchers combined CAR T-cell therapy with a drug identified using CellGemma, compared with CAR T-cell therapy alone. (Marvin Joseph/The Washington Post/Getty Images) One of the biggest challenges in cancer research is figuring out how cells will respond to a particular drug. A medication that works against one type of cancer cell may have little effect on another. Even within the same tumor, cells can respond differently to treatment. Researchers often spend considerable time testing potential drugs in the laboratory. However, the sheer number of possible treatments makes it difficult to explore every option.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Anthropic pauses some AI work and warns its technology has gotten riskier</h4>
+                <p>The company behind the Claude chatbot said it was pausing initial training of its next AI model by at least six weeks to make security upgrades.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>This little-known label reveals the true cost of your internet</h4>
+                <p>The FCC-required online labels are supposed to cut through hidden fees and fine print but can themselves be hard to find.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>WEIGH IN: After celebrity passport hack, is your personal info safe?</h4>
+                <p>A hacker claims to have exposed flaws in the immigration systems of six nations, posting to a blog what he claims to be passport and visa photos of global leaders and celebrities. A hacker claimed he breached the immigration systems of multiple countries and posted pictures of passports apparently belonging to Prince Harry and Meghan Markle, Angelina Jolie, Bill Gates and many more famous names. What do you think? Is your personal information safe from hackers? Give us your comments below.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
