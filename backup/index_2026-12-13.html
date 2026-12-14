@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SUNDAY, DECEMBER 13, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://media.townhall.com/cdn/hodl/2026/341/4a003852-c8d2-413f-ac69-1981ab37951e.jpg" alt="Lead Story Image" class="news-photo">
+                <h3>New Footage Allegedly Shows 13-Year-Old Suspect Beating Girl Months Before Liang Murder</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he 12-year-old (now 13) who allegedly stomped on Chinese immigrant Jacky Liang’s head and neck, leading to his death, was caught on video assaulting a teenage girl just several months ago, according to the New York Post. The footage from outside a Brooklyn school shows the girl being surrounded by a group of young people as a boy — identified by the Post as Christopher Rodriguez, who has been charged with second-degree murder in the Liang killing — repeatedly punches her and throws her to the ground. It’s difficult to make out in the video, but the Post claims Rodriguez kicks the girl in the head as his last move — not dissimilar to his alleged attack on Jacky Liang. The girl, whose face has been blurred by the Post, is left beaten on the concrete holding her cell phone. The New York Post obtained Department of Education records stating that the girl suffered a broken nose, as well as a black eye and scratches on her face and body. Rodriguez was reportedly arrested and suspended from school for over a month. The 12-year-old accused of murdering Jacky Liang allegedly assaulted a girl outside of school just months before the murder, according to the New York Post. The mob did nothing to help as Christopher Rodriguez apparently pummeled her. This little thug should never see the outside of a prison cell. Rodriguez was charged with second-degree murder on Monday in the Jacky Liang case and has been remanded to a non-secure juvenile facility. On Monday, President Trump commented on the brutality of the crime and criticized the fact that Rodriguez will likely only spend up to 18 months in a juvenile detention center because of his age at the time of the alleged attack. “I think it’s terrible. I think it’s terrible. I think it’s really terrible because he’s young that he’s gonna, what, spend very little time in jail? It’s ridiculous… it was violent and vicious, the way he jumped right on the throat — you don’t… there has to be retribution for that. They cannot let that go unchecked.” “This kid is an animal. I don’t care if he’s 12 years old or if he’s 100 years old. He’s an animal, what he did, and he should pay a much bigger price,” he added. Trump signed an executive order on Thursday directing the attorney general to establish a voluntary federal-state compact that would encourage states to adopt tougher criminal penalties, including provisions allowing minors accused of serious violent offenses to be prosecuted as adults.</p>
+                <p class="source-credit">— Townhall</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Draymond Green disses Giannis in two-man MVP race headlined by Luka Doncic</h4>
+                <p>The NBA season is just over a quarter of the way done, and it appears the MVP race will come down to two players: Warriors star Draymond Green spoke about the MVP award on his podcast and called it a “two-man race.” “I know this is a huge debate, and I know that I’m not a part of the majority right now, but at No. 2 is Wemby,” Green said. “Where I say Wemby is 2 and Luka is 1 is they have the same amount of losses.” Coming into Saturday, the Lakers had lost one fewer game than the Spurs, and San Antonio had played one more game — which Green acknowledged, but he still believes that shouldn’t factor into the MVP race.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Robert De Niro hosts ‘SNL’ this week—Here’s how to watch for free</h4>
+                <p>Live from New York, an acting legend returns to the Studio 8H stage as host for the first time in 16 years. Robert De Niro is set to host tonight’s episode of “Saturday Night Live.” It marks the Oscar winner’s fourth time hosting following episodes in 2002, 2004 and 2010. He’s also only hosted in the month of December, and keeps that streak alive tonight. De Niro, 83, has made periodic returns to the “SNL” stage with over a dozen cameo appearances throughout the years. In his two most recent appearances in 2019, he played Robert Mueller, and in the 2025 “SNL50” special, he appeared alongside Rachel Dratch in a Debbie Downer sketch.</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </div>
+            <div class="story-minor">
+                <h4>Biden was ‘proud’ of his clemency record; now, inmates he freed are accused of returning to their old crimes</h4>
+                <p>Fox News chief political analyst Brit Hume weighs in on former President Joe Biden defending his use of the autopen for mass clemency decisions on 'Special Report.' A man convicted of possession with intent to distribute crack cocaine and released early by President Joe Biden is facing the same federal charge again, the Department of Justice announced Wednesday.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/10/931/523/benjamin-netanyahu-october.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Netanyahu vows political comeback as supporters rally against Israel's new government: 'We will return'</h3>
+                <p class="lead-summary"><strong class="drop-cap">G</strong>adi Eisenkot unseats Benjamin Netanyahu as Israel's prime minister. Hugh Hewitt joins to analyze the political shift in the Middle East and potential ramifications on U.S. policy. He also looks ahead to the G20 summit in Florida. Benjamin Netanyahu is not going quietly. Israel's longest-serving prime minister and longtime counterpart of President Donald Trump vowed to fight his way back to power Saturday as supporters rallied in Tel Aviv against the country's new government, just two days after his ouster. "Thank you from the bottom of my heart to the thousands of right-wing protesters in Kaplan tonight. We're fighting together!" Netanyahu wrote on X, according to the platform's translation. Israel's Prime Minister Benjamin Netanyahu speaks to his supporters during a Likud Party meet-and-greet held as part of the campaign ahead of Israel's legislative election, at King Solomon Hotel in Netanya on Oct. 22. (Jack Guez/AFP via Getty Images) Netanyahu shared footage of demonstrators waving Israeli flags along Kaplan Street, previously a focal point for protests against his own government.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Blast at explosives factory in Serbia kills at least 11, injures more than 1,700</h4>
+                <p>The cause of the blast is under investigation, but authorities said nothing was being ruled out, including sabotage.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Rallies worldwide honor Jacky Liang, Chinese chef who was killed on N.Y. subway</h4>
+                <p>The protests and marches on what has been declared “National Jacky Liang Day” spanned from coast to coast, as well as in Europe and Asia.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Inside Israel’s diplomatic reset: Eisenkot government looks to rebuild US ties, reshape Middle East alliances</h4>
+                <p>Rebeccah Heinrichs reacts to Gadi Eisenkot winning the vote to replace Benjamin Netanyahu. Donald Trump endorses the political change as a positive development. Israel's new government is embarking on an ambitious diplomatic reset, seeking to rebuild American support, advance President Donald Trump's Middle East agenda and translate years of military achievements into lasting regional agreements.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-7qqm9ehwr-1797117222368.jpg?quality%3D90%26strip%3Dall%261797099250" alt="Lead Story Image" class="news-photo">
+                <h3>This is Scott Morrow’s chance to seize Rangers role he’s been fighting for</h3>
+                <p class="lead-summary"><strong class="drop-cap">B</strong>efore the clearest lane to regular playing time of Scott Morrow’s career opened, this season — on paper, at least — had already become a whirlwind. He’d made the roster out of training camp as the fourth right-handed defenseman. He watched the first 14 games from the press box. Then, when Sean Durzi sustained a lower-body injury, he emerged as a piece of the Rangers blue line that needed to stay in the lineup when Durzi returned, which led to time on his off side. And when the Blueshirts sent Braden Schneider to the Sabres on Thursday in exchange for Ryan McLeod, Morrow cracked the top three on the depth chart for his natural side. Join Post Sports+ for exciting subscriber-only features, including real-time texting with Mollie Walker about the inside buzz on the Rangers. But Morrow found a silver lining to it all. In a way, it hasn’t felt chaotic at all. “Honestly, I think it’s been easier than past years, just because it’s not like every game alternating [in and out of the lineup],” Morrow said Saturday after the Rangers’ optional practice. “It’s more, I kinda had one stretch where I wasn’t playing and now I have a stretch where I’m playing. So honestly, it kinda feels like it’s been split into two parts. “The first part was a mental challenge, but it allowed me some time to be around the guys, get comfortable around the group and continue to work on my game.” This is what the Rangers envisioned with Morrow’s potential when they acquired him from the Hurricanes in July 2025 as part of the K’Andre Miller return, but Morrow’s path to the lineup — even when in Carolina — had always been complicated. He logged two NHL games in 2023-24. Another 14 in 2024-25. Even last year, when he appeared in 29 games during a lost Rangers season, there wasn’t much consistency when they were at full strength. He skated in just one game after the calendar flipped to February.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Army knocks off Navy in high-scoring, back-and-forth thriller</h4>
+                <p>EAST RUTHERFORD, N.J. — Cade Hellums threw two touchdown passes, Jack Bousum forced and recovered a fumble by Jackson Gutierrez and Army beat Navy 27-24 on Saturday in a back-and-forth, high-scoring 127th edition of the service academies’ annual game. Hellums outdueled Gutierrez, who tied the Midshipmen record with three TD throws in the Army-Navy game, last done by George Welsh in 1954. Connecting with Brady Anderson and Noah Doblin, Hellums became the first Black Knights quarterback with multiple touchdown passes in this game since Trent Steelman in 2010. The teams combined for five of them, the most since at least 1994, and the margin was within one possession for the fifth time in six years. Dawson Jones made a 38-yard field goal with 7:26 left to put Army ahead after Bousum’s strip sack.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Moment massive brawl breaks out in stands at Tyson Fury-Anthony Joshua bout</h4>
+                <p>While it was a snoozefest in the ring during the highly anticipated boxing match between Tyson Fury and Anthony Joshua on Friday night, it appears the real action was happening in the stands at Principality Stadium in Cardiff, Wales. Since the fight concluded, multiple videos have surfaced on social media of a brawl between boxing fans taking place in the arena’s upper deck. The fight started as a group but eventually separated into their own two matchups, featuring fans exchanging blows back and forth with one another. 🚨Fight of the night! Well disappointed to say the least but at least the crowd gave some entertainment! 🥊💥 pic.twitter.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>USC defensive end Kameryn Crawford makes stunning decision</h4>
+                <p>USC football coach Lincoln Riley said his team wouldn’t need to be super active in the transfer portal given that he expected the overwhelming majority of his roster to remain intact. These are the players coming and going from the team in the transfer portal, according to media reports and transfer announcements on social media. Impact of departure: This is a big loss considering Crawford was one of the most productive players on the Trojans’ defense. He finished second on the team with seven tackles for loss — including two sacks — along with four quarterback hurries and one fumble recovery. Crawford had been even more prolific in 2025, with 10.5 tackles for loss and 5.5 sacks. His departure leaves a big hole on the defensive line.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F151845573.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Two friends from neighboring NJ towns will face off in ‘The Voice’ finale</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he Jersey Shore enclave has been home to musical legends Bruce Springsteen, Jon Bon Jovi, Queen Latifah, Charlie Puth and Count Basie — and now a pair of singers battling it out on “The Voice.” Mia Knight, 17, of Holmdel, and Connor Closs, 23, of Middletown, are going head-to-head on the NBC competition series’ Season 30 finale on Dec. 14. The crooners from neighboring towns have actually known each other since 2023, when they were both cast in a revue show for young singers, “Hits! The Musical,” and toured the country for four months. “It was such a shock to hear that Connor was on the show,” Knight told The Post. “I couldn’t believe when I saw him and am so excited to be sharing this experience with him. “It was so amazing to catch up with him while we’ve been on the show. We are both friends and stayed in touch after the tour. We also constantly support each other on the show.” She said having a fellow New Jerseyan — in addition to “Voice” coach Queen Latifah — with her for the ride has been comforting. “It’s just made being away from home a little easier knowing we can always relate to all things in New Jersey — from our music icons [to] restaurants around Red Bank,” she said of Closs, who was unavailable to comment. Knight called advancing to the Top 5 “the biggest accomplishment I have had in my entire life,” and said she can feel the Garden State support — at spots like MJ’s Restaurant Bar & Grill in Monmouth County’s Middletown, which is hosting a “Voice” finale viewing party, asking guests on Instagram to “show up for TWO of our own.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Jennifer Lopez and her kids 'were sobbing' together after their emotions ‘exploded’ during Ben Affleck split</h4>
+                <p>'Clerks' actor and director Kevin Smith spoke with Fox News Digital at the 'Clerks III' premiere about Ben Affleck and Jennifer Lopez's Georgia wedding, praising Lopez's decorating skills and the couple's relationship. During an appearance on the "IMO with Michelle Obama and Craig Robinson" podcast, the 57-year-old singer explained she has very open communication with her 18-year-old twins Max and Emme, noting "they went through things with me."</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>More ‘Broadway-bound’ musicals should be killed out of town</h4>
+                <p>Remember when overly supportive parents started telling their kids, “You can be whatever you want to be”? That advice always struck me as odd. Because, for example, I cannot be an NBA player. I’m 5 foot 10. Even if I had any athletic ability — and I do not! Shocker, I know — I’d have no shot whatsoever. I’m too short to even bother. Well, rather like those misguided folks whose dreamy encouragement is at a total disconnect from reality, many wrongheaded people are out there egging on inadequate new musicals to go the distance. And then, time and again, those overconfident future flops arrive in Midtown on a high only to get abruptly pulled back down to earth by critics and audiences.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Elizabeth Hurley stuns in new bikini photos on Instagram from her recent 'little beach escape'</h4>
+                <p>Elizabeth Hurley is leaving her fans wanting more with her new vacation photos on social media. The 61-year-old actress stunned in new Instagram photos from her beach vacation, captioning the post, "A little beach escape." In the photos, Hurley gives fans a peak at her nude string bikini and her toned abs underneath a patterned brown and white swimsuit cover-up with a halter neckline, which left her torso exposed.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/Scammers-Retiree-Photo-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>What scammers can learn about retirees in minutes</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>labama resident Tony Hayes shares his shocking experience of having his personal photos stolen and used in a widespread romance scam ring on platforms like Facebook and Instagram. Hayes describes the devastating financial and emotional toll on victims who were catfished by accounts using his likeness. You've worked hard to build your savings and enjoy a comfortable retirement. However, some of the things you've worked so hard to achieve could make you a target for scammers. What's particularly concerning is how much scammers can learn about you without ever hacking into your computer or smartphone. According to Chubb's 2026 Wealth Protection Report, released Dec. 2, 78% of affluent North Americans surveyed expressed concern about identity theft, while 69% worried about their personal data falling into the wrong hands. Yet nearly 40% reported having no cyber insurance. The survey included 1,000 individuals in the U.S. and Canada with at least $1.5 million in investable assets. There's good reason for that concern. According to the FBI's 2025 Internet Crime Report, people aged 60 and older reported more than $7.7 billion in losses in 2025, up 59% from 2024. What's even more alarming is that 12,444 people in that age group reported losing more than $100,000 each. So, how much of your personal information is already out there, and what can you do to protect yourself? Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Scammers can use publicly available information, including property records and social media posts, to target retirees and their savings.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>How AI could affect your holiday return refunds</h4>
+                <p>Fox News senior national correspondent William La Jeunesse reports on whether major retailers and airlines use artificial intelligence and shopper data to personalize prices. Kurt 'CyberGuy' Knutsson also joins 'America Reports' to warn Cyber Monday shoppers about fake package delivery texts, spoofed social media discounts and other scams.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
