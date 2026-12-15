@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>MONDAY, DECEMBER 14, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.nationalreview.com/images/scms/yu68q2re/production/2a2829c60a3cb28de94509143e2cd8e7d2ab8ab7-2057x1200.jpg?w=600" alt="Lead Story Image" class="news-photo">
+                <h3>AI Takes Another Step Toward Dystopia</h3>
+                <p class="lead-summary"><strong class="drop-cap">P</strong>resident Donald Trump speaks in the White House briefing room in Washington, D.C., November 9, 2026. Location: Microsoft’s “Lab for Doing Cool Stuff Without Any Regard for the Consequences.” A 20-something coder bursts into the boss’s office, breathless, and says, “Hey, sorry to barge in like this — I normally wouldn’t because I have anxiety — but we just invented something amazing. So. Wouldn’t it be cool if we could undermine public trust in media even more, in a way no one anticipated or asked for?” National Review Institute is a non-profit, 501(c)(3), journalistic think tank that preserves and promotes William F. Buckley Jr.’s legacy, supports the National Review mission, and advances the principles of a free society through educational and outreach programs. All contributions to it are deductible for income, gift, and estate tax purposes. EIN# 13-3649537 Conservative journalism worth paying for. $4 a month for your first six months, then $10 a month. Ends Monday, Dec 14. Location: Microsoft’s “Lab for Doing Cool Stuff Without Any Regard for the Consequences.” A 20-something coder bursts into the boss’s office, breathless, and says, “Hey, sorry to barge in like this — I normally wouldn’t because I have anxiety — but we just invented something amazing. So. Wouldn’t it be cool if we could undermine public trust in media even more, in a way no one anticipated or asked for?</p>
+                <p class="source-credit">— National Review</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Democrats pick Philadelphia as host city for 2028 national convention</h4>
+                <p>The Democratic National Committee announced Sunday that the convention would take place from Aug. 7-10, 2028.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Female Dem Governor Not Running, but If 2028 'All Straight White Men,' She'll Be 'Furious'</h4>
+                <p>Democrat New Jersey Gov. Mikie Sherrill isn’t running for president in 2028 — but she’ll be “furious” if her party’s candidates are all “straight white males.” Appearing on CNN’s “State of the Union” on Sunday, Sherrill was asked by host Dana Bash if she planned to run in 2028, but the governor said she’s still running New Jersey. “You said that there are people urging you to run for president in 2028, but you also said: ‘I am running New Jersey, and I am very excited to be doing so,’” Bash said. “I just want to be absolutely clear. Is there any chance that you will jump into the presidential race in 2028?”Sherrill replied: “I am not running for president. I am running New Jersey. I think it's an incredibly important position.</p>
+                <p class="source-credit">— Townhall</p>
+            </div>
+            <div class="story-minor">
+                <h4>Family worship: America’s moral crisis has a 400-year-old solution</h4>
+                <p>A record 56% of Americans rate the country’s moral values as poor. Owen Anderson finds in the Westminster Standards a prescription that requires Christian parents to act. What has happened to us as a people? How does a child become capable of stomping on the head of another human being? On December 4, Jie Cai “Jacky” Liang, a 42-year-old Chinese immigrant who worked as a chef in New York City, died from his injuries after a subway beating on November 25. Among those accused of participating in the attack was a boy who was only 12 at the time. How can a father instruct his children in truths that he has never taken the trouble to understand?</p>
+                <p class="source-credit">— The Blaze</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/jorge-luis-mg-mother-ciudad-juarez-sisters-investigation.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Texas teen and sister found shot and buried under concrete in Mexico after vanishing on ATV ride: officials</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>arla and Alexa Hernández Talavera were found dead in Ciudad Juárez a week after vanishing on an ATV outing. Karla’s boyfriend faces a forced disappearance charge. (Credit: Chihuahua State Attorney General’s Office) Two days after police arrested an El Paso teen’s boyfriend, investigators found her and her older sister dead beneath a layer of concrete in a Ciudad Juárez ditch, a week after the sisters vanished on an ATV outing. The bodies of Karla Jissel Hernández Talavera, 19, and Alexa Guadalupe Hernández Talavera, 26, were found early Friday on a property near Ciudad del Conocimiento in southeastern Ciudad Juárez, acting Chihuahua Attorney General Gilberto Loya said. Autopsies determined both sisters died from gunshot wounds to the head, and their bodies showed signs of torture, Mexican newspaper La Jornada reported. "This doesn’t end with one arrest," Loya said in a video statement translated from Spanish. "We will go after everyone who took part, whoever they are. This is a crime against two young women, and we will investigate it with the full weight of the law."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Elephants help capture escaped tiger in India</h4>
+                <p>Commandos from the country's counterterrorism force were also drafted to locate the beast, which got out of a rescue center and was found after eight days.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Netanyahu, now ex-prime minister, rallies supporters against Israel’s new leader</h4>
+                <p>“We’ve only just begun,” Benjamin Netanyahu wrote on X, after a demonstration organized by far-right activists turned violent in Tel Aviv on Saturday.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Putin warns Europe, touts ‘Satan 2’ nuclear missile on 'combat duty' as leaders arrive for G20</h4>
+                <p>Fox News chief national security correspondent Jennifer Griffin reports on Russian President Vladimir Putin's warning to NATO regarding the use of long-range weapons in Ukraine on ‘America Reports.’ Russian President Vladimir Putin warned Sunday that Moscow was ready for war if Europe attacked Russia, claiming its newest nuclear-capable intercontinental ballistic missile, dubbed "Satan 2," was on "combat duty."</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-f206aybcj-1797203990745.jpg?quality%3D90%26strip%3Dall%261797186100" alt="Lead Story Image" class="news-photo">
+                <h3>Shedeur Sanders, dad Deion embrace after QB’s sensational performance in huge Browns win</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>hedeur Sanders shared a moment with his father, NFL legend and Colorado Buffaloes coach Deion Sanders, in the tunnel after the 24-year-old quarterback led the Browns to a 27-13 win over the Falcons on Sunday. The elder Sanders was waiting for his son after he walked off the field to congratulate him on the impressive performance, which saw the younger Sanders throw for 235 and a touchdown while completing all but three of his 33 pass attempts in the win. Deion Sanders was beaming with pride as he spoke with his son in a short clip that has gone viral. The two dapped each other before Shedeur Sanders went to head into the Browns locker room. Shedeur Sanders had plenty to smile about after the game, which included going 16-for-16 on pass attempts to start the Week 14 contest, which was the best start’s to a game in Browns franchise history. “Under control and composed, there’s no other way to put it,” Browns head coach Todd Monken told reporters about Shedeur Sanders’ performance. “I saw him take another step. That’s what I saw.” The effort on Sunday was the latest case for the former Buffaloes quarterback that he can be a starter in the NFL. He had 209 passing yards and two touchdown passes in the Browns game against the Bengals last weekend. “All he did was work. … From New Orleans to last week to this week, you can really see growth,” Monken said. “You can really see growth in his operation and how he plays the game.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>How to Watch Colts vs. Eagles: TV Channel, Live Stream, Time</h4>
+                <p>The Indianapolis Colts visit the Philadelphia Eagles in Week 14 of the 2026 NFL season on Sunday, Dec. 13, 2026, at 1 p.m. ET from Lincoln Financial Field in Philadelphia, Pennsylvania. Indianapolis is 3-9 and has lost two straight, starting with a 26-3 loss at Houston in Week 11. Philadelphia is 4-8 after winning back-to-back games in Weeks 11 and 12, the second a 39-38 comeback at Dallas. The Colts lost to the New York Giants 34-30 in Week 12, and tight end Tyler Warren caught six of his nine targets. The Eagles then fell 39-38 at Arizona in Week 13, and DeVonta Smith scored on one of his four catches.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Padres broadcaster saves man’s life with mouth-to-mouth: ‘He was dead’</h4>
+                <p>Grant, who has been San Diego’s color analyst since 1996 and signed an extension earlier this year, was watching a college basketball game in Alpine Tobacco Company in Alpine, California, when he heard a man collapse in the corner. “I look, and there’s a gentleman lying down on his left side, just down,” Grant told ABC 10 News. “Tried to feel for a pulse…nothing. Shawn [the tobacco shop’s owner] beelines from the back of the bar. I think I did three or four chest compressions. Shawn comes over; Shawn goes to work on his chest,” Grant recalled. “Shawn’s doing the compressions, and then I say, OK…it’s time to get personal with Bob. Tilt his head back, plug his nose…we’ve got to get some oxygen into his lungs,” he added.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>How to Watch Buccaneers vs. Ravens: TV Channel, Live Stream, Time</h4>
+                <p>The Tampa Bay Buccaneers visit the Baltimore Ravens in Week 14 of the 2026 NFL season on Sunday, Dec. 13, 2026, at 1 p.m. ET from M&T Bank Stadium in Baltimore, Maryland. Both teams are 4-8. Tampa Bay lost to Detroit and Carolina in Weeks 11 and 12 before turning things around, while Baltimore has lost two straight, including a 35-33 setback at Carolina in Week 11. The Buccaneers beat the Los Angeles Chargers 20-12 in Week 13, and tight end Cade Otton caught four passes for 58 yards. The Ravens lost 26-23 in overtime at Houston in their last game, and Derrick Henry carried 20 times for 83 yards.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/patty-charles-esten.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>‘Homestead’ star Charles Esten’s blunt advice for lasting marriage after 35 years</h3>
+                <p class="lead-summary"><strong class="drop-cap">C</strong>harles Esten credits his wife Patty Hanson for keeping their 35-year marriage strong and shares his simple rule for a lasting union. "Nashville" star Charles Esten is sharing the secret behind his 35-year marriage to his college sweetheart Patty Hanson. During a recent interview with Fox News Digital, the 61-year-old actor, who is currently starring in the second season of Angel Studios' post-apocalyptic drama "Homestead: The Series," revealed how he and Hanson have kept their union strong through the ups and downs of life. "Well, I would say her," Esten said. "She does. People that ask for advice, again and again, it's like, ‘Pick the right one.’" "Nashville" star Charles Esten shared the key to his 35-year marriage to his college sweetheart Patty Hanson.  (Gregg DeGuire/FilmMagic; Charles Esten/Instagram) "I've said this before, but this is true," he continued. "If I'd written down a list of the top 10 most important things in a lifemate or a partner and a wife for me at that age when we met at 21, it would have been very different from the top 10 that I would write now."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Journey drummer Deen Castronovo dead at 62, days after stepping away from band over health concerns</h4>
+                <p>Journey keyboardist Jonathan Cain told Fox News Digital how a spiritual awakening after his father’s death inspired his Christian music, a young fan’s miraculous cancer remission and a new Christmas single focused on faith. Longtime Journey drummer and vocalist Deen Castronovo has died, following a medical emergency at Scottsdale Stadium in Arizona on Saturday night. He was 62.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>John Tesh admits 'biggest mistake' after cancer diagnosis nearly ended marriage</h4>
+                <p>John Tesh is reflecting on the darkest chapter of his decade-long battle with prostate cancer, revealing that self-destructive habits pushed his marriage to actress Connie Sellecca to the brink. In an exclusive interview with Fox News Digital, the former TV host — who recently released his first new Christmas album in 15 years, "Epic Christmas" — opened up about how his harrowing battle with cancer revealed sides to himself he could barely recognize, and explained how family, faith and music helped push him through.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Marilyn Monroe coroner feared he was ‘pawn in a cover-up’ after star’s organ samples were destroyed: book</h4>
+                <p>The Golden State Killer investigator points to inconsistencies in the Hollywood icon's death scene and says alternate theories deserve renewed scrutiny. He is the co-host of "Celebrity Crime Scene: Marilyn Monroe" on FOX. This story discusses suicide. If you or someone you know is having thoughts of suicide, please contact the Suicide & Crisis Lifeline at 988 or 1-800-273-TALK (8255).</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/07/931/523/android-phone-photo-2.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Hidden malware found on more than 220,000 Android devices</h3>
+                <p class="lead-summary"><strong class="drop-cap">C</strong>ybersecurity threats escalate as Leah Siskind analyzes Google’s warning about hackers using AI to automate cyberattacks against companies. Discussing the battle between defenders and attackers with John Roberts, the FDD AI Research fellow references Anthropic’s release of advanced models months ago. Siskin warns that super advanced AI models now have the dangerous ‘ability to detect vulnerabilities’ in software systems. There's something reassuring about taking a brand-new phone out of its box. You figure you're starting fresh, without any of the security problems that might have affected your old device. But what if dangerous Android malware was already hiding inside your new phone before you bought it? New research from cybersecurity firm Kaspersky reveals that the company identified more than 220,000 Android devices infected with a strain of malware called Keenadu during the first 10 months of 2026. The actual number of affected devices could be higher. Even more concerning, some devices can appear to work perfectly for months before the malware becomes active. With so many of us shopping for discounted electronics this holiday season, here's what you need to know before buying your next Android phone or tablet. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Hidden Android malware can compromise your personal information even if your phone appears to be working normally. (Brent Lewin/Bloomberg via Getty Images) According to Kaspersky, the monthly number of Android devices it detected with malware in their firmware or system apps grew to more than 2.5 times the level recorded a year earlier. Keenadu and Triada accounted for 88% of devices on which Kaspersky detected preinstalled malware between January and October 2026.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Limit how closely your mobile apps can know your location</h4>
+                <p>Privacy settings allow you a choice between completely cloaking your coordinates and giving an app a missile lock on your location</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>AI photo matching reunites lost cat after 8 days</h4>
+                <p>Meghan Joyce, CEO of Duckbill, explains how AI technology from companies like Ring is revolutionizing the search for lost pets. Owners can upload photos to a database that uses AI to match them with images from animal shelters and Ring doorbell camera footage. This advanced facial recognition tech aims to quickly reunite one in three pets that go missing in their lifetime, utilizing technology for community good.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>The less obvious case for using a VPN for browsing the internet</h4>
+                <p>The uses for a virtual private network or online activities go beyond encryption against snoopers.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
