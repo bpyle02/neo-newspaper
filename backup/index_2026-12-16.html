@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>WEDNESDAY, DECEMBER 16, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2025/12/931/523/capitol-hill-holiday-christmas-tree.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Reporter’s Notebook: Three bills test Congress as time runs out amid Christmas crunch</h3>
+                <p class="lead-summary"><strong class="drop-cap">H</strong>ouse lawmakers block debate on annual defense legislation as the GOP delays a key vote on the FISA surveillance program. Fox News chief congressional correspondent Chad Pergram reports on the latest developments on Capitol Hill on ‘Special Report.’ Take the three wise men who traveled to visit Jesus. Each offered a gift: gold, frankincense and myrrh. The House faced a trifecta of major bills which Members blocked from debate last week. There was the annual defense policy bill. A measure to reauthorize a key antiterrorism program called FISA Section 702. Finally, there was a revamped plan to regulate money in intercollegiate athletics. The Capitol Christmas tree, a 53-foot red fir from the Humboldt-Toiyabe National Forest in Nevada, is illuminated in Washington, Dec. 2, 2025. (J. Scott Applewhite/AP Photo) The House GOP leadership massaged this trio of bills in an effort to bring them to the floor again this week. The concern is that the 119th Congress is running out of track. The House and Senate must adopt the same version of each piece of legislation. But the House had to nix the FISA bill due to continued bipartisan opposition to the bill over what opponents characterize as surveillance lacking the Fourth Amendment protection of warrants. It never even made it to the floor for a test vote. "We're going to defend the Constitution. The Fourth Amendment," declared Rep. Keith Self. R-Texas. And frankly, this is Bill of Rights Day. So the very day that we are honoring the Bill of Rights, we are being asked to vote on a bill to violate the Fourth Amendment. That's ironic." "I think there are a lot of members who are going to be ‘no’ on the rule," predicted Rep. Andy Harris, R-Md., outgoing Chairman of the Freedom Caucus. "They don't have the votes for FISA," moaned Rep. Jim McGovern, D-Mass., the top Democrat on the Rules Committee. "They control the House, the Senate and the White House and they can't seem to get a goddamn thing done." Earlier in the day, yours truly pressed House Speaker Mike Johnson, R-La., about why GOP leaders were convinced "this is the magic day to finally make this work."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Infamous boxer Imane Khelif returns to the ring — and beats up a 44-year-old woman</h4>
+                <p>After two years away from the ring, Imane Khelif returned to boxing in Paris on Tuesday night. His opponent, Elsa Hemat, had never been stopped in a match before, but Khelif is used to breaking barriers. Khelif is an Algerian boxer who won gold in women's 66kg boxing at the Paris Olympics in 2024 without losing a single round. He has repeatedly been proven to be male. Khelif was reportedly set to box undefeated Clarida Sarabia on Tuesday night, but after that boxer pulled out, she was replaced by Elsa Hemat, who has just a 6-14-2 record. At the event titled She's Back, Khelif won by technical knockout in the sixth and final round of the super welterweight bout. Hemat had never been stopped in a fight before, and although she is 44, she is still active in the ring, with at least two previous fights in 2026.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div>
+            <div class="story-minor">
+                <h4>Israel claims Palestinian basketball player killed in Gaza strike was Islamic Jihad commander</h4>
+                <p>Palestinian national basketball team player Mousa Khaled Omar Mousa was killed in an Israeli airstrike in central Gaza on Friday. The Israeli military subsequently alleged that he was a deputy sector commander in the Palestinian Islamic Jihad terrorist organization. “[Mousa] was presented as an innocent basketball player on the national Palestinian team on social media, and his terrorist affiliation was not discussed,” the Israel Defense Forces (IDF) said in a press release. “This case presents another example of terrorists being presented as civilian innocent professionals, whether it be athletes, journalists, medical workers or humanitarian aid workers, while actively operating as terrorists,” the IDF added.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Nancy Mace Fires Parting Shot At Trans-Identifying Dem: ‘Tim McBride Is A Man’</h4>
+                <p>"We will not let mentally ill men strip away our rights. Not now, and not ever," Mace said in her farewell speech. Rep. Nancy Mace (R-SC) took a swing at Rep. Sarah McBride (D-DE) — whose birth name is Tim McBride — in her farewell speech on the House floor, saying the transgender-identifying man will “never know the struggle of real women.” Mace used her Tuesday speech to address a comment from McBride earlier this month, who said that the South Carolina Republican belongs in the “dustbin of history.” “Tim McBride says I belong in the dustbin of history,” Mace said. “Let me tell you, Tim McBride, you know nothing of the struggle of real, biological women in this country that strived for more than a hundred years to get the right to vote, women who’ve been raped and who were ignored.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/02/931/523/hospital-uk.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Nazi salute, death threats and abuse fuel antisemitism concerns in UK's National Health Service</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>uthor and Holocaust educator Dov Forman says Britain’s new measures are a start but warns the government must follow through with action. A Jewish nurse’s account of being subjected to a Nazi salute has put a spotlight on allegations of antisemitism within the United Kingdom's National Health Service (NHS), where Jewish patients have also reported taking steps to conceal their identity while receiving medical care. The nurse’s account was featured in a documentary by Campaign Against Antisemitism (CAA), a British advocacy group pressing healthcare officials and regulators to address reports of antisemitism involving patients and medical professionals. Concerns gained renewed attention over the weekend after a Jewish doctor in Britain described on social media what she said was a week of antisemitic abuse, including while working in a hospital. FROM LONDON SYNAGOGUES TO NEW YORK PRESCHOOLS — ANTISEMITIC ATTACKS ESCALATING ON BOTH SIDES OF THE ATLANTIC A staff member walks through a corridor inside a National Health Service hospital in the U.K. (Chris J.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>At Trump’s G-20, Putin got a platform and Zelensky got the blame</h4>
+                <p>By almost any measure, it was the worst Group of 20 summit for Ukraine since Russia’s full-scale invasion began in February 2022.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>China’s military sought banned Nvidia chips for shadowy air base, records show</h4>
+                <p>Nvidia’s CEO seeks to downplay the Chinese military’s interest in restricted chips. Documents show it pursued them, including for a base home to experimental drones.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Germany's AfD targets illegal migration as Austrian politician tells asylum seekers 'Our country, our rules'</h4>
+                <p>Leaders of the right-wing Alternative for Germany (AfD) party celebrates the party's victory in the Saxony-Anhalt state elections on Sunday, in which the party captured 39 seats in the state's 83-seat parliament. Credit: The Associated Press. Following the right-wing AfD’s first major electoral breakthrough in Saxony-Anhalt, the German party’s state governor pledged Tuesday to establish a "remigration" office, saying his government would seek to "combat the incentives for illegal migration" while accelerating deportations and encouraging voluntary departures.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/army-navy-game.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>2026 edition of Army-Navy rivalry becomes second-most-watched game in series since 1990</h3>
+                <p class="lead-summary"><strong class="drop-cap">'</strong>Jesse Watters Primetime' visits MetLife Stadium to speak with fans tailgating ahead of the annual Army-Navy football game, highlighting the excitement, traditions and patriotic spirit surrounding one of college football's most storied rivalries. While the college football regular season was basically over, one game was able to take center stage and make the most of the opportunity presented. The Army-Navy Game always takes place the week after championship Saturday, a fitting pedestal for a game that oftentimes represents more than just football. This year, viewers were feeling extra proud of our armed forces, giving the game its second-highest viewership numbers since 1990. Navy Midshipmen quarterback Jackson Gutierrez (8) drops back to pass against the Army West Point Black Knights during the first half of the 127th Army-Navy game at MetLife Stadium. (Danny Wild-Imagn Images) According to CBS Sports, an estimated 8.5 million viewers tuned in to see Army take down Navy by a score of 27-24, with a peak viewership number topping 11.5 million sets of eyeballs. With America turning 250 years old this past July, maybe viewers were feeling the love for their country a little extra for this edition of the Army-Navy game. Regardless, in the face of a 24-team College Football Playoff and rampant NIL payments, it's easy to be cynical about the state of the sport. Army West Point Black Knights kicker Bryson Hosea (90) and long snapper Ryan Snipes (67) during the first half of the 127th Army-Navy game at MetLife Stadium.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Bucky Irving fantasy football fallout: Sean Tucker could be a league winner</h4>
+                <p>The Buccaneers’ star running back appeared to announce his retirement at just 24 years old in a stunning Instagram post Wednesday morning, coinciding with the start of the fantasy football playoffs in most leagues. Irving, who subsequently shared a photo of himself in a walking boot, was reportedly dealing with an ankle injury suffered in Sunday’s 33-32 win over the Ravens, with sources describing the situation as “fluid” to ESPN’s Adam Schefter. A whopping 69.6 percent of managers who rostered Irving on Sleeper qualified for the playoffs, per Sleeper, trailing only those who owned Chuba Hubbard (77.6 percent) and Jahmyr Gibbs (75.4 percent).</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Steph Curry suddenly lands on Warriors’ injury report with new issue</h4>
+                <p>The Warriors superstar made a sudden and unexpected re-appearance on their injury report ahead of Golden State’s game against the Pacers in Indiana on Thursday night. Curry, 38, was listed as questionable with inflammation and soreness in his right elbow. The ailment is different from the torn oblique in his midsection that caused him to miss nine games. He said that he was fully recovered from the oblique injury and played like it in four games since making his return last week against the Pelicans. He has scored 134 points in 121 minutes, an average of 33.5 per game, including 40 the last time Golden State took the court, Monday night in a 135-129 loss to the Grizzlies.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Buccaneers coach reveals Bucky Irving’s status as retirement drama unfolds</h4>
+                <p>On Wednesday, the head coach acknowledged the concerning and cryptic statements made by his star running back the past two days regarding potential retirement, injury struggles and mistreatment claims. “We are aware of Bucky’s recent statements. He has been excused from team activities today for personal reasons,” the Bowles statement read. “Bucky is an important member of the Buccaneers organization and we will continue to work through this and provide him support.” “I never said he was retired. I just said it’s an ongoing situation, and the statement is the statement, and everything’s fluid right now,” he told reporters while adding he has been in direct contact with Irving.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F152349969.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Choose your favorite film from this list — and science will reveal what it says about you</h3>
+                <p class="lead-summary"><strong class="drop-cap">Y</strong>our favorite films could offer clues about your personality — and science is getting in on the action. A new study from University of Pennsylvania researchers Gideon Nave, Peter J. Rentfrow and Sudeep Bhatia found that the movies people are drawn toward are linked to their personalities, including how open-minded, outgoing, agreeable or emotionally sensitive they tend to be. “Movie content, captured by text keywords, predicts aggregate audience personalities beyond genre, demographics, and attributes like quality and popularity,” the researchers wrote. The team analyzed 846 films and 994,175 Facebook likes from users in its movie dataset, drawing on personality profiles collected through a Facebook app used by approximately 3.5 million people. If your idea of a relaxing evening involves haunted houses, demons and things lurking in the dark, you may have more in common with fellow horror fans than just a taste for terror. Think psychologically unsettling fare like “The Babadook” or “Hereditary,” where anxiety and emotional turmoil are practically characters of their own. Spooky cinephiles scored higher in neuroticism and lower in agreeableness and extraversion. The study also found that dark themes and keywords like “evil,” “darkness” and “screaming” were linked to audiences more prone to negative emotions. Those who prefer science-fiction and fantasy films scored higher in openness, a trait associated with curiosity, creativity and an appetite for unconventional ideas.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Sex Pistols cancel concerts last-minute as guitarist Steve Jones is hospitalized</h4>
+                <p>Co-founder and guitarist Steve Jones talks about the legendary band's 50th anniversary, their punk rock legacy, and return to the road. The North American tour kicks off September 11. The Sex Pistols were forced to cancel back-to-back U.K. concerts after founding guitarist Steve Jones suffered a medical emergency and was rushed to the hospital.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Here’s how to watch National Lampoon’s Christmas Vacation on Hulu</h4>
+                <p>No holiday season is complete without a stack of gifts under the tree, lots (!) of lights and an annual rewatch of “National Lampoon’s Christmas Vacation.” The 1989 cult classic starring Chevy Chase, Beverly D’Angelo and Randy Quaid is currently streaming on Hulu and just waiting for you to fire it up all over again. In case you need a refresher, director Jeremiah S. Chechik’s comic romp revisits the Griswolds — this is the third entry in the “Vacation” franchise — and follows Clark’s (Chase) earnest if sometimes misguided efforts to produce the perfect Christmas only to be thwarted at every turn.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Prince Harry can’t make Princess Diana film from ‘pool house in Montecito’ as UK move sparks tension: expert</h4>
+                <p>Celebrity Intelligence founder Dan Wakeford examines the potential motives behind Prince Harry and Meghan Markle's U.K. return, from homesickness to a Princess Diana project. If Prince Harry wants to pull off a blockbuster Princess Diana documentary, one royal expert says he couldn't exactly produce it "from a pool house in Montecito."</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/09/931/524/travel-vpn-tips.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>How to stream safely while traveling for the holidays</h3>
+                <p class="lead-summary"><strong class="drop-cap">B</strong>efore connecting to public Wi-Fi during holiday travel, confirm the official network name to avoid fake hotspots. (Kurt "CyberGuy" Knutsson) Have you ever checked out of a hotel and realized halfway home that you forgot to sign out of Netflix? You remembered your phone charger, but the next guest may still have access to your streaming account. Whether you're curled up on a relative's couch or winding down in a hotel room after a long day of traveling, you're probably thinking more about watching Home Alone 2 than protecting your personal information. Fortunately, knowing how to stream safely while traveling can help keep strangers out of your accounts. Before you hit play this holiday season, let me walk you through a few simple ways to protect your privacy and avoid some common streaming headaches while you're away from home. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. At home, you have some control over your Wi-Fi network. On the road, you're relying on someone else's setup. Fortunately, most major streaming services already encrypt your connection. That makes it much harder for someone sharing your Wi-Fi network to intercept your login information. However, that doesn't mean every network deserves your trust. For example, a scammer could create a fake hotspot called "Airport_Free_WiFi" that looks nearly identical to the airport's legitimate network. Once you connect, a fake login page could trick you into entering your email address or password. Even legitimate public networks can reveal certain information about your online activity, including which services you connect to. Meanwhile, that big-screen TV in your hotel room presents another privacy concern. If you forget to sign out, the next guest could have access to your streaming account.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>States sue OpenAI, other AI firms alleging they launched dangerous technology</h4>
+                <p>In sworn declarations, OpenAI employees claimed the company pushed to cut short safety tests before product releases.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Inside the Commerce Dept. as it fast-tracked Nvidia while delaying others</h4>
+                <p>Trump appointees moved to get licenses for the Nvidia chips approved swiftly, while other companies faced lengthy delays due to confusion about a patchwork of restrictions.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Nvidia CEO Jensen Huang reportedly tells Congress he had more affairs with foreign women</h4>
+                <p>Nvidia CEO Jensen Huang testifies before the House Intelligence Committee in a closed-door session, admitting a personal affair raised security risks. Nvidia CEO Jensen Huang reportedly told Congress last week that he had sex with more foreign nationals than he had previously disclosed, according to The New York Times.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
