@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>FRIDAY, DECEMBER 18, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.theblaze.com/media-library/image.jpg?id=68952811&width=980" alt="Lead Story Image" class="news-photo">
+                <h3>Whitlock says college sports are being 'burned to the ground' after Texas Tech QB ruled ineligible days before playoff</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong> last-minute eligibility ruling has thrown Texas Tech's playoff plans into turmoil, but Whitlock argues the quarterback fiasco is just one symptom of a collapsing college sports system. College football's biggest games are days away, and Texas Tech still doesn't know who its starting quarterback will be. Somehow, that's where the sport is in 2026. A Kentucky judge has ruled quarterback Thomas Castellanos ineligible, potentially overturning an earlier injunction from a Texas court and throwing his status for Texas Tech's College Football Playoff matchup with Miami into question. The CFP management committee is weighing a forfeit if the ruling stands, ESPN reported. BlazeTV host Jason Whitlock sees the legal mess as more than a quarterback controversy. He argues it's a symptom of a college sports system consumed by NIL money, the transfer portal, and a vacuum of leadership — one in which nobody seems to have the authority or willingness to enforce consistent rules. “The playoff games are just three, four days away for college football. Miami, Texas Tech on Saturday. We don’t know who the starting quarterback’s going to be because some judge in Kentucky has decided Thomas Castellanos isn’t eligible,” he explains. “And I’m not blaming the judge,” he continues. “I’m blaming the absolute utter chaos and fraud and BS that has been invited into college athletics that here we are, four days away from the biggest games of the college football season, and Texas Tech doesn’t know who its starting quarterback is going to be because some judge in Kentucky said nope, this guy should be ineligible because the judge in Texas that issued an injunction at the start of the season was wrong.” “This is insanity and this is going to lead to the collapse,” he says. “College, look, it looks good on the outside, but the chaos in college football, in college athletics, it's unsustainable.” Castellanos' eligibility situation is particularly bizarre given his recent NFL aspirations. Whitlock explains that Castellanos attended multiple NFL camps during the offseason and, he believes, tried out for the Tennessee Titans and Miami Dolphins as a wide receiver. Whitlock notes the Texas judge determined Castellanos still had "some eligibility left in college," despite having played what Whitlock believes was his fifth year. “And so for the last six weeks, this Thomas Castellanos has been their quarterback,” he says. “And now, right before the playoffs, now can’t play. And the conversation, the rumor around Texas Tech is like they’re playing him regardless of what these judges say and they’ll just deal with the consequences afterwards.</p>
+                <p class="source-credit">— The Blaze</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Shedeur Sanders Is Finally Becoming His Own Man In Cleveland</h4>
+                <p>For the first time in his football life, the conversation surrounding Sanders is all about the football. This article was written by Matt Foley and published on Sport & State, a new media company founded by Clay Travis that is built around sports, culture, original voices, and live conversation. As a high school quarterback at Trinity Christian in Texas, Sanders starred in a televised reality series. There were diamond-encrusted watches, celebrity visitors on the sidelines, and, by the time he made his way to college, millions in endorsement deals. Not to mention the omnipresence of one of America’s most charismatic athletes.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>New York’s Amazon Attack Has Nothing to Do with Cost Relief</h4>
+                <p>A delivery worker pulls a cart loaded with Amazon packages across a street in Manhattan, New York City, December 9, 2026. In Zohran Mamdani’s New York, the cause of “affordability” apparently means saddling average New Yorkers with potentially hundreds of dollars more in fees every year. Under the pretense of worker protection (of course), the New York City Council has effectively voted for this outcome, with Thursday’s passage of a Mamdani-backed bill that could overhaul Amazon’s delivery system. The company, in turn, may charge customers up to $5 on every order to cover the costs of the new regulation. The five Republican members on the council rejected the Delivery Protection Act, while the 41 others rubber-stamped it.</p>
+                <p class="source-credit">— National Review</p>
+            </div>
+            <div class="story-minor">
+                <h4>The Socialist Takeover Of An Unexpected California City Is A Warning To The Whole Country</h4>
+                <p>‘Anthony is a proponent of a policeless state, advocating for the abolition of police and prisons. He identifies himself as a futurist, abolitionist, and a Marxist.’ The thing that media are describing as “the first-ever socialist takeover of a California city” is worse than that, because the place that it happened isn’t the place where it could have been expected. The first California city with a DSA-majority city council isn’t the far-left university town people call Berzerkeley, and it isn’t the People’s Republic of Santa Monica. It’s Burbank. And if the first socialist city council meeting was predictably insane, there’s a still a bunch of background that needs to be explained. The decline of Burbank is a very American decline.</p>
+                <p class="source-credit">— The Federalist</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/Witkoff_Ukraine_pow_exchange-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>‘Torture is the norm’: Freed Ukrainian POWs reveal horrors endured behind Russian prison walls</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>rump’s envoys vow to continue peace negotiations after witnessing firsthand the human suffering of prisoners returning from captivity. Harrowing images of emaciated Ukrainian prisoners of war returning from Russian captivity are putting a spotlight on Moscow's treatment of prisoners as President Donald Trump's envoys Steve Witkoff and Jared Kushner push for an end to the nearly five-year war. The two envoys traveled to Belarus Wednesday to witness what has been billed as the largest prisoner exchange since Russia launched its full-scale invasion of Ukraine in February 2022, describing the operation as a diplomatic breakthrough and an emotional reminder of the human cost of the conflict. While some freed Ukrainian prisoners were seen embracing one another and calling their families, others appeared severely underweight, with sunken cheeks and hollow eyes. Some required wheelchairs, crutches or transportation by ambulance, according to Reuters. A Ukrainian prisoner of war (POW) wrapped in a national flag reacts while using a phone, as he returns after a swap, expected to be the largest since the start of Russia's attack on Ukraine, at an undisclosed location in Ukraine.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Download maps and keep emergency cash, Canada’s government says amid cyberattacks</h4>
+                <p>The Canadian government has published a “digital disruption checklist” for households amid cyberattacks.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>What daily life looks like in Cuba as U.S. pressure chokes the country</h4>
+                <p>With Cuba facing its worst economic and social crisis in decades, under pressure from the U.S., the resilience that long characterized daily life there is cracking.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Christmas markets are a security ‘fortress,’ attendees can’t help fear for safety: European Parliament member</h4>
+                <p>Fox News' Greg Palkot reports on security concerns in Europe as British officials warn that Christmas markets and festive events could be targets for terrorist attacks. A Romanian member of the European Parliament describes Christmas markets this year as looking like fortresses, saying that "sadly, I don't think anybody can go" to them "without worrying what could happen."</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fch-rgers-49ers.jpg?quality%3D90%26strip%3Dall%261797581993" alt="Lead Story Image" class="news-photo">
+                <h3>Millions of dollars flipped in chaotic 49ers-Chargers finish</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>fter the total for the West Coast battle opened at 47.5 points and closed at 51, it looked like one of the easier Unders of the year, with the 49ers dominating 31-7 with just 1:50 remaining. Incredibly, the Chargers scored two touchdowns in the final 1:48 to cash bets on the Over — and cover the 10.5-point spread — with San Francisco ultimately winning 31-21. BetMGM Sportsbook tells The Post that the 49ers -10.5 accrued 54 percent of the money, while DraftKings Sportsbook tells The Post that 79 percent of the money was on the 49ers -10.5, so the Chargers +10.5 appears to have been a massive moneymaker for the betting shops. The 31-7 blowout turned into 31-21 in the blink of an eye after the Chargers drove for a touchdown and the 49ers’ ensuing drive ended with a field goal attempt that was blocked by Donte Jackson and returned for a touchdown with 1:18 remaining. Los Angeles did not get the two-point conversion, leaving an insurmountable 10-point deficit as the Chargers had no timeouts and less than 90 seconds remaining in the game. The wild sequence resulted in an earth-shattering backdoor cover that surely left every bettor in shock as one of the wildest bad beats of the year. Sportsbooks do not report exact dollar figures for games, though prediction market Kalshi reports that $102 million was traded on the outcome of Thursday’s game. “Some people that stuck around and watched that field goal return for a touchdown are pretty happy right now, and others are saying, ‘What the hell?'” Al Michaels said on the broadcast.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Ex-NFLer Max Bullough’s house burns down in ‘devastating’ fire</h4>
+                <p>Michigan State football coach Max Bullough’s home in the Haslett, Mich. area was completely destroyed in a fire at 9:30 p.m. Sunday, according to WLNS. Bullough, his wife, Bailee, and their four young sons fled the home and made it out safely, she told the outlet. According to the outlet, the family believes that the fire may have started somewhere in the basement but the cause is unclear. “As many of you may have heard, our family suffered a devastating loss this past Sunday night when a fire completely destroyed our home,” Bailee wrote, adding a photo of their home after the fire and a suitcase with a teddy on it.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Polymarket promo code NYPMAX1: Deposit $10, get $25 for College Football Playoff</h4>
+                <p>The Polymarket promo code NYPMAX1 lets prediction market traders deposit $10 to get a $25 trading bonus for this weekend’s College Football Playoff first-round games. After seven of the eight first-round games in the 12-team College Football Playoff era were decided by double digits, this year’s more competitive slate opens Friday night with defending national champion Indiana laying a point at BYU. Six of the eight participants boast top-25 defenses, and points could be particularly scarce when SEC rushing leader DeSean Bishop and Tennessee, a 4.5-point favorite, encounter Iowa’s formidable defensive front Saturday.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Lazar Stojkovic resolved to stay with St. John’s in ‘hard moment’ after tragedy struck at home</h4>
+                <p>He was afraid for his family and friends. Saddened by what happened to the town of Baric, Serbia, only a few miles from where he grew up in Obrenovac. A deadly blast at an explosives factory in Baric, near the Serbian capital of Belgrade, killed 14 people and injured nearly 1,800 others. Thousands had to be evacuated from their homes after more than 10 detonations were recorded in under five minutes. One of his friends was hospitalized. BBC reported that the blasts were so powerful, they were registered as a 2.8-magnitude tremor. Get Zach Braziller’s text messages with all the latest St. John’s info and get your questions answered — exclusive to Sports+ subscribers.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/justin-timberlake.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Justin Timberlake says childhood abuse sent ‘a shockwave through our family’: documentary</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>inger and songwriter Justin Timberlake was arrested Monday night and accused of driving while intoxicated in New York, according to the Associated Press. Justin Timberlake says he was abused as a child while attending a daycare near his home in Tennessee. The singer, 45, reflected on his upbringing as he reconciled with the past during the third episode of AppleTv's "Timberlake" documentary. "You're leading down a road that I don't know if I want to f---ing talk about, but I trust you, so f--- it," Timberlake told director Fisher Stevens. Justin Timberlake admitted he suffered abuse as a child in the third episode of his self-titled AppleTv documentary. (Jamie McCarthy) "It took me a long time to sort of come to terms with what it actually was. You know, you're a kid and it's still a blur." "My parents divorced when I was three … I don't even know how far I want to go into detail about the bits and pieces of what I remember." He added, "What I do know is that there was an incident that sent a shockwave through our family, and that incident was that I was abused at a … well I was abused."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Maria Menounos gives brain tumor update — and reveals the longevity habits she swears by</h4>
+                <p>Becoming a CEO doesn’t require an MBA or years of executive leadership experience — at least, not according to Maria Menounos. After surviving a series of serious medical crises— including a pancreatic cancer scare and a brain tumor, Menounos realized she couldn’t be a passive patient. “When you become the CEO of your health, you have a little bit more ownership over what’s happening with your body,” she told The Post. “You feel a little less helpless. You feel more proactive. You feel more in charge.” Today, the 48-year-old treats her physical and mental well-being like a Fortune 500 company, setting long-term strategy, overseeing operations and reporting directly to her board of directors (in this case, her medical team).</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Soap star faces 27 charges including rape and torture after domestic violence investigation</h4>
+                <p>The 'Days of Our Lives' actor experienced alarming symptoms before his wife found him unresponsive, police report reveals. (This video contains AI-assisted content.) Dan Ewing, known for starring in the Australian soap "Home and Away," has been charged with 27 offenses, including charges of rape, torture and sexual assault, following an investigation into domestic violence matters.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>'The Vow’ couple Jace and Sierra nearly blew six-month secret engagement at Dairy Queen drive-thru</h4>
+                <p>Jace Cates and Sierra Wood told Fox News Digital that a visit to the Dairy Queen drive-thru left an employee looking at them sideways and their secret almost exposed. "Chris Harrison's: The Vow" stars Jace Cates and Sierra Wood are free to go public with their engagement now that the show is over, admitting they almost let the secret slip before the finale aired.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/amazondronereadyfortakeoff.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Amazon's drone delivery service offers relief to last-minute shoppers in select areas</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>mazon is expanding its drone delivery operation across the country, giving shoppers another way to get last-minute gifts and everyday essentials delivered in minutes. HOUSTON, Texas – With Christmas fast approaching, Amazon is betting its drone delivery service could help take some of the stress out of last-minute holiday shopping. The company says its drones can deliver packages in as little as 14 minutes, giving shoppers another option for picking up gifts and everyday essentials without making a trip to the store. At Amazon's air hub in Houston, drones take off and land throughout the day, operating largely on their own. When they return from deliveries, crews replace their batteries, load another package and send them back into the air within minutes. "Just last week, we did a delivery in 14 minutes in Dallas. It was a kid's digital camera," an Amazon representative said. "And imagine getting a gift in 14 minutes from when you order it." The drones can carry packages about the size of a shoebox weighing less than five pounds. While that may seem limiting, Amazon says more than 60% of the products inside the fulfillment center next to its Houston air hub are small enough to be delivered by drone. That includes a mix of everyday essentials and last-minute gift ideas, such as skincare products, children's toys, cold medicine and AirPods. An employee scans packages from the fulfillment center before they are shipped by drone. (Pete Cuddihy) "We all know what the run-up [is] like to the holidays. You're stressed out. You're strapped for time. This is the best way to avoid a trip to the store," an Amazon representative said. Amazon launched its first drone delivery hub in Phoenix in 2024. Over the past year, the company has tripled its U.S. footprint, expanding operations to 12 states. "The demand has been off the charts. So as soon as we offer up delivery spots on our service, they're being filled almost instantaneously," an Amazon representative said. Amazon expects 2027 to be an even bigger year for drone deliveries, with the ultimate goal of making the service available in all 50 states.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Theranos founder Elizabeth Holmes files motion to vacate conviction</h4>
+                <p>Holmes’s legal team accused the U.S. government of suppressing data during her trial.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Streaming is more expensive than ever. Here’s how to pay less.</h4>
+                <p>It’s increasingly hard to avoid the sting of higher prices for streaming services, but there are a few strategies to cut down on costs.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>What you pass down to your family could attract scammers</h4>
+                <p>Artificial intelligence is rapidly accelerating elder fraud schemes across the U.S., targeting older Americans who hold a significant share of household wealth. ScamSkeptic founder Matt Sanner joins 'America's Newsroom' to highlight how fraudsters utilize AI to mimic voices and create deepfakes. Sanner provides key strategies for families to identify these scams and protect their vulnerable loved ones.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
