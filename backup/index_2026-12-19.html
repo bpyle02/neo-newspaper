@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SATURDAY, DECEMBER 19, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fmichael-kors-feature.png" alt="Lead Story Image" class="news-photo">
+                <h3>Luxe last-minute gift: Incredible deal on this ‘beautiful and classy’ Michael Kors watch</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>till searching for a last-minute gift that looks far more expensive than it costs? The Michael Kors Bryant Chronograph Women’s Watch deserves a spot at the top of your list. Finding a present that feels luxurious, thoughtful and stylish without spending a fortune can be tricky, but this Michael Kors timepiece checks all the right boxes. With its elegant design and designer appeal, it’s the showstopping gift that can make a big impression without requiring a luxury-sized budget. And, with Amazon’s Super Saturday debuting on Dec. 19 — with up to 50% off the retailer’s last-minute gifts assortment — there hasn’t been a better time (pun intended) to snag this accessory. The Bryant Chronograph brings a polished, sophisticated look to your wrist. Its stainless steel construction and sparkling pavé crystal accents give it an eye-catching finish, while the classic bracelet-style design keeps things timeless. It’s a beautiful balance of glamour and practicality, with enough shine to dress up an outfit and enough versatility to wear day after day. This is that watch that looks right at home with a little black dress, office attire or a casual weekend outfit. Whether you’re shopping for your mom, sister, partner or best friend, it’s a gift that feels personal without the guesswork of choosing clothing sizes or getting someone’s style completely wrong. If you’re down to the wire with holiday shopping, this watch is worth a closer look. Rather than settling for another predictable gift card or generic present, you can give someone a gorgeous accessory they’ll wear everyday. With its chic chain detailing and compact silhouette, this Michael Kors pouchette is an effortlessly polished accessory for evenings out or everyday outings. The Michael Kors Ruthie Small Satchel brings timeless sophistication to any look, with a structured shape that feels equally at home at the office or over the weekend. Carry your daily essentials in style with the Charlie Medium Tote, which pairs a roomy design with a handy zip case for keeping smaller items organized. For over 200 years, the New York Post has been America’s go-to source for bold news, engaging stories, in-depth reporting, and now, insightful shopping guidance. We’re not just thorough reporters – we sift through mountains of information, test and compare products, and consult experts on any topics we aren’t already schooled specialists in to deliver useful, realistic product recommendations based on our extensive and hands-on analysis. Here at The Post, we’re known for being brutally honest – we clearly label partnership content, and whether we receive anything from affiliate links, so you always know where we stand. We routinely update content to reflect current research and expert advice, provide context (and wit) and ensure our links work. Please note that deals can expire, and all prices are subject to change.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Trump officials approve $6B arms sale to Israel over Democratic objections</h4>
+                <p>The military sales were approved despite Democratic efforts to pause them over concerns about Israel’s military operations in Gaza and elsewhere.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Traveling armed this holiday season? What every responsible gun owner should know</h4>
+                <p>You’ve checked the gun laws at home and at Grandma’s house. Did you check every state in between? Matt Osborne explains why that question could save you considerable grief. Suppose you’re driving the kids from Pennsylvania to West Virginia to spend Christmas with their grandparents. You’ve checked the gun laws in both states. You know you can legally carry your handgun at home and at Grandma’s house. Most of us carry a firearm because we want to protect the people we love. At Christmas, some of those people will be sleeping just down the hall. On Interstate 81, you’ll drive just over 12 miles through the Old Line State. The state doesn’t recognize concealed carry permits issued by any other state.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div>
+            <div class="story-minor">
+                <h4>The GOP’s Looming Trump Problem in 2028</h4>
+                <p>Getting distance from the incumbent is tough in the best of circumstances — and this isn’t the best of circumstances. Vice President JD Vance speaks with Secretary of State Marco Rubio in the Oval Office, September 9, 2025. The two people who should be most alarmed by President Trump’s Epstein bill veto — nearly unanimously overridden by Congress — are JD Vance and Marco Rubio. The two leading potential Republican presidential candidates in 2028 are going to be tied to Trump’s every act, and this is one that, regardless of the merits, will inevitably be unpopular. National Review Institute is a non-profit, 501(c)(3), journalistic think tank that preserves and promotes William F. Buckley Jr.’s legacy, supports the National Review mission, and advances the principles of a free society through educational and outreach programs. All contributions to it are deductible for income, gift, and estate tax purposes.</p>
+                <p class="source-credit">— National Review</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/bts-tonight-show-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>K-pop superstars BTS mourn slain NYC chef as outrage over subway beating goes global</h3>
+                <p class="lead-summary"><strong class="drop-cap">J</strong>acky Liang is laid to rest as family and community members gather for his funeral in New York City as shown on 'Outnumbered.' A day after hundreds mourned him in Brooklyn, global K-pop superstars BTS paid tribute to slain chef Jie Cai "Jacky" Liang, condemning the "senseless violence" that ended his life. The South Korean boy band's message came via an Instagram story on its official account Saturday morning, yet another sign of how far the grief over Liang’s death has traveled. "We extend our heartfelt condolences to all those who have lost a loved one. No life should ever be taken by senseless violence. We stand with all those who are grieving," the group wrote in English below the same message in Korean. Each of the group's seven members — RM, Jin, Suga, J-Hope, Jimin, V and Jungkook — also shared the message on their personal social media accounts. Frontman RM added the words "Rest In Peace Jacky" to his Instagram story. FILE - All seven members of K-pop group BTS — J-Hope, Suga, Jin, Jimin, RM, V, and Jung Kook — posted a statement on Instagram.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>With little progress breaking U.S. blockade, Iran escalates attacks</h4>
+                <p>Iran has broadened the scope and intensity of strikes on vessels in the Strait of Hormuz and around the Persian Gulf, as talks to end the war have stalled.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>When the lights go out: How Finland trains its citizens to survive days without power</h4>
+                <p>Finnish official Annukka Ylivaara breaks down the trust, training and 72-hour preparedness plan keeping the happiest country ready for a crisis without relying on government alone. As Americans confronted a wave of cyber threats in November, one NATO ally already has a successful blueprint for preparedness, and it's why 80% of its civilian population says they would be ready to take up arms and defend their nation in case of an attack.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Japan approves record defense budget after U.S. urges it to ‘pull its weight’</h4>
+                <p>Japan, which is bolstering its military footing amid territorial tensions with China and Russia, raised its defense spending by more than 50 percent.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2FAthletesStory-1.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>The worst sports parents are getting exposed with their own ‘unhinged’ emails</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he systemwide director of athletics for Pinecrest Academy of Nevada in Las Vegas has taken to X in recent weeks to share some of the most outlandish emails parents have sent to coaches and athletic administrators across the country — and it’s been getting quite the reaction. Payne told The Post that the idea came after a friend forwarded him a nearly 60-paragraph email from the parent of a fifth-grade athlete who didn’t make a team. “And as I scrolled, I felt like the scroll is never going to stop,” Payne said. “And it just kept going and going and going.” Payne then got the idea of posting the anonymous emails to his tens of thousands of followers on X. His first post in November told the story of a father who, in an email, questioned the expertise of a coach who, according to Payne, had won 14 state championships. In one of the most eye-opening emails Payne has seen, a high school soccer coach reportedly missed a practice or two while undergoing cancer treatment. UNHINGED PARENT EMAIL: 1st Ballot HOF UNHINGED: (disclaimer, these are sent to me from coaches & admins) A HS soccer coach was unfortunately diagnosed w/ cancer. He worked with his oncologist and was able to have treatments and appointments scheduled in a manner that allowed… In another instance, a mother blamed two schools after her daughter was allegedly caught stealing a pair of shoes from an opposing basketball team.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Fanatics Sportsbook promo code NYPOST26: Get up to $1,000 matched in FanCash for Iowa vs. Tennessee</h4>
+                <p>The Fanatics Sportsbook promo code NYPOST26 allows bettors to get up to $1,000 matched in FanCash for Saturday’s College Football Playoff tilt between Iowa and Tennessee. Iowa enters on a five-game winning streak, while the Vols have won four straight of their own. Tennessee is favored by 4.5 points as they host the Hawkeyes in Knoxville, with a spot in the Cotton Bowl against Notre Dame on the line. New users can enter Fanatics Sportsbook promo code NYPOST26 at sign-up to get up to $1,000 matched in FanCash, which can be used for the CFP Playoffs, NFL Week 15, or any other market listed on this busy sports weekend.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>BYU, Big 12 taunt Indiana coach Curt Cignetti after epic CFP win: ‘Google it’</h4>
+                <p>No. 9 Indiana’s quest for a national championship ended last night in a first-round road loss to No. 8 BYU and the Cougars plus the Big 12 Conference used the occasion to dunk on Indiana’s coach on social media for prior comments, including his shot at the league. The BYU football and school accounts both made plenty of references to Cignetti’s famous line from his 2023 introduction when he said: “It’s pretty simple. I win. Google me.” The Cougars’ team account posted a photo of a BYU player standing over an Indiana player with the final score of 31-21 and the caption: “No Google needed.” The Utah-based school’s athletic department got in on the fun with a series of Google-themed posts.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Paige Spiranac out to become ‘more than just a set of boobs’</h4>
+                <p>Paige Spiranac revealed some of the narratives she has battled since being in the spotlight over the years. During a Q&A with her 4 million Instagram followers on Tuesday, the former pro golfer was asked what is the biggest misconception she finds herself explaining over and over again. In a blunt response, Spiranac said being seen “as more than just a set of boobs.” “I used to be consumed with disproving misconceptions about myself until I realized people have those ideas based off the content I’m providing,” she wrote. “If I want people to see me as more than just a set of boobs then I need to show that and if I don’t then I have no right to be upset.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/jim.caviezel.herod_.zeroad.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>‘Zero A.D.’ proves Hollywood missed the ‘hungry audience’ for Mel Gibson-style faith epics: expert</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he actor describes the spiritual thriller focusing on Mary and Joseph’s struggle to protect the infant Jesus Christ as the most pro-life movie ever. A biblical underdog beat "The Hunger Games" at the box office, showing that Hollywood left a "hungry audience" out in the cold. The Christian drama "Zero A.D.: The Birth of Christ" unseated "The Hunger Games: Sunrise on the Reaping" atop the box office last weekend, ending the dystopian prequel’s three-week reign as the No. 1 movie. Directed by "Sound of Freedom" filmmaker Alejandro Monteverde, "Zero A.D.: The Birth of Christ" offered a darker, thriller-tinged retelling of the Nativity story. The movie starred Jim Caviezel, Jamie Ward and Deva Cassel. The Gospel of Matthew-derived biblical tale drew in $14 million in its opening weekend, according to studio estimates. "Zero A.D." starring Jim Caviezel bumped "The Hunger Games: Sunrise on the Reaping" from the No. 1 spot at the box office. (D Dipasupil/Getty Images) "This signals that there is a wide and hungry audience for faith-based content that is true to the source material and visually arresting," Fox News contributor Raymond Arroyo, who hosts "Arroyo Grande with Raymond Arroyo," said.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Pioneering LA rock band founder behind smash Marvel movie hit dead at 85</h4>
+                <p>Pat Vegas, co-founder of the pioneering Los Angeles rock band behind the smash hit “Come and Get Your Love,” has died at 85. The Redbone bassist passed away at his LA home from natural causes early Thursday morning, TMZ reported. The band’s 1974 smash hit gained new life after being featured in two of Marvel’s “Guardians of the Galaxy” films. A family spokesperson told TMZ that Vegas died around 4 a.m. Thursday surrounded by his children and family, after suffering a stroke about a week earlier and entering hospice care. “Unfortunately, we lost the love of our life, the head of our family, the matriarch [sic],” the spokesperson told TMZ.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Hayden Panettiere's Alleged Drug Dealer Could Be Arrested Soon</h4>
+                <p>The dealer who sold drugs to Hayden Panettiere could be off the streets in the near future ... 'cause the feds are closing in on them ... TMZ has learned. Hayden died from an accidental drug overdose in August, but no arrests have been made to this point ... and sources with direct knowledge of the death investigation say the delay is largely due to the slow-moving nature of federal drug investigations, particularly those involving overdose cases.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Ella Langley admits she was terrified of speaking about Jesus in country music industry</h4>
+                <p>Fresh off winning Entertainer, Album, and Female Vocalist of the Year, the "Choosin’ Texas" hitmaker reflects on her career-defining night backstage at Bridgestone Arena. Ella Langley kept her faith quiet out of fear – until a terrifying panic attack and an unforgettable Uber ride changed everything.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/1-Bionic-arm-lets-man-feel-his-wifes-hand-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Star Wars-inspired 'LUKE Arm' with nerve interface lets amputee feel his wife's hand</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>urt 'CyberGuy' Knutsson discusses Elon Musk's Neuralink Blindsight device, which aims to restore visual perception to people who are blind. He explains how the technology works and what regulatory hurdles remain. Seventeen years after losing his left hand in an accident, Avi Davidson can now feel his wife’s hand in his through an experimental bionic arm. The 33-year-old therapist from Tampa, Florida, is the first person to take home a nerve-connected version of a Star Wars-inspired robotic arm as part of a University of Utah clinical trial. While Davidson has tried other robotic prosthetics over the years, none allowed him to experience something most of us rarely give a second thought to. He can actually feel how tightly he’s holding someone’s hand. Davidson said in a University of Utah Health announcement, "The ability to recognize how much pressure I’m putting on my wife’s hand and to feel hers back in mine is a wild idea to internalize." For Davidson, who was left-handed, it’s a sensation he thought he’d lost forever at just 16 years old. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Avi Davidson, 33, can feel his wife's hand through an experimental bionic arm 17 years after losing his left hand in an accident. (Kurt "CyberGuy" Knutsson) Back in 2009, Davidson was a teenager with a passion for photography. One day, he climbed a utility pole to take pictures of the sunset. However, as he climbed down, he lost his footing and grabbed a live electrical wire. Davidson suffered an electric shock and fell 35 feet. The accident left him paralyzed from the waist down, and doctors had to amputate his left arm below the elbow. He never expected to experience any sensation in that hand again.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Amazon tests delivery robots that climb your front steps</h4>
+                <p>A robot was spotted rolling out of an Amazon delivery truck and dropping off a small package on the porch of a home in an Austin, Texas, test Dec. 8. (Nolan Gore via Storyful) Amazon is testing four-legged delivery robots in Austin, Texas, that can roll up your driveway and climb your front steps to deliver a package. Just in time for the busy holiday shopping season, Amazon says it's exploring ways to make deliveries safer for the people who bring packages to our homes.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Fox News AI Newsletter: Residents told to stock up on key supplies</h4>
+                <p>An individual prepares emergency supplies, including a first aid kit, canned food and medication. (Getty Images) - The supplies countries are telling residents to stock up on amid concerns over digital outages 'JUST NOT FAIR': In a blockbuster Thursday hearing, Commerce Secretary Howard Lutnick complained about being singled out for leaks of advanced Nvidia chips to China. Under questioning from lawmakers in the Senate Banking Committee, he said the decisions about which companies to blacklist were made "as a team" with other parts of President Donald Trump's administration.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>4 holiday scams you need to warn your family about</h4>
+                <p>Kurt 'CyberGuy' Knutsson joins 'Fox & Friends First' to warn about fake holiday party invitations stealing email logins and security codes. Knutsson also breaks down new survey findings on rising scams. A Christmas party invitation from someone you know could give a scammer access to your email account. What's even more alarming is that the next person to receive that same fraudulent invitation could get it directly from you. The Federal Trade Commission (FTC) has warned about fake party invitations that arrive by text or email. Some look like they came from popular invitation services such as Evite or Paperless Post. Others even list a friend or family member as the host. That's just one of several holiday scams I'd warn my own family about this year.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
