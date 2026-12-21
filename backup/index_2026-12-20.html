@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SUNDAY, DECEMBER 20, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.nationalreview.com/images/scms/yu68q2re/production/49daa0de80a000534ecbec73fc1014999d9307e9-2057x1200.jpg?w=600" alt="Lead Story Image" class="news-photo">
+                <h3>Before the Charges Against Cosby, His Show Was Great for NBC — and American Culture</h3>
+                <p class="lead-summary"><strong class="drop-cap">B</strong>ill Cosby on the set where the new opening sequence for The Cosby Show’s seventh season, Kaufman-Astoria Studios in New York in August, 1990. Earlier this month, NBC celebrated its 100th anniversary with a three-hour extravaganza. The network brought together many of its brightest stars, past and present, to toast its most memorable shows, from Your Show of Shows to ER, I Dream of Jeannie to The Office, Saturday Night Live to Today. I even spotted a clip from the oft-forgotten ‘80s sitcom Silver Spoons! There was, however, one glaring absence: Bill Cosby, the comedian whose eponymous sitcom spearheaded the network’s revival in the 1980s. Not only was he not in attendance, but the few clips and pictures from The Cosby Show omitted him. Cosby was as welcome as a Jell-O Pudding Pop at a Weight Watchers meeting. Christopher J. Scalia is a senior fellow at the American Enterprise Institute and the author of 13 Novels Conservatives Will Love (but Probably Haven’t Read). On “Before the Charges Against Cosby, His Show Was Great for NBC — and American Culture” National Review Institute is a non-profit, 501(c)(3), journalistic think tank that preserves and promotes William F. Buckley Jr.’s legacy, supports the National Review mission, and advances the principles of a free society through educational and outreach programs. All contributions to it are deductible for income, gift, and estate tax purposes. EIN# 13-3649537 Conservative journalism worth paying for. $4 a month for your first six months, then $10 a month. Ends Monday, Dec 21. Earlier this month, NBC celebrated its 100th anniversary with a three-hour extravaganza. The network brought together many of its brightest stars, past and present, to toast its most memorable shows, from Your Show of Shows to ER, I Dream of Jeannie to The Office, Saturday Night Live to Today. I even spotted a clip from the oft-forgotten ‘80s sitcom Silver Spoons! There was, however, one glaring absence: Bill Cosby, the comedian whose eponymous sitcom spearheaded the network’s revival in the 1980s. Not only was he not in attendance, but the few clips and pictures from The Cosby Show omitted him. Cosby was as welcome as a Jell-O Pudding Pop at a Weight Watchers meeting. Christopher J. Scalia is a senior fellow at the American Enterprise Institute and the author of 13 Novels Conservatives Will Love (but Probably Haven’t Read).</p>
+                <p class="source-credit">— National Review</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Timothée Chalamet drops F-bomb on ‘SNL’ with ominous AI warning: ‘We don’t all want to f–king die’</h4>
+                <p>Timothée Chalamet went off-script during his “Saturday Night Live” sign-off, dropping an F-bomb as he shared a chilling warning about artificial intelligence. The “Dune” star used the final moments of Saturday night’s episode of the NBC sketch comedy show to call for stricter AI regulations. After thanking musical guest Charli XCX and his co-stars Anya Taylor-Joy and Jason Momoa for joining him on the show, the actor said he wanted to take advantage of having such a large audience. Chalamet, 30, admitted he didn’t know much about AI but pointed out that even experts were calling for more regulations.</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </div>
+            <div class="story-minor">
+                <h4>Trump’s own party delivers a ‘danger sign’ before Democrats even get their hands on Congress</h4>
+                <p>An ‘All-Star’ panel discusses Commerce Secretary Howard Lutnick’s testimony before the U.S. Senate and Congress’ overriding of a Trump veto of an Epstein files bill on ‘Special Report.’ President Donald Trump suffered a congressional defeat Thursday not seen since Jimmy Carter's presidency, as Republican lawmakers overwhelmingly voted to override his veto just weeks before Democrats take control of Congress.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Senators pass rule barring sexual relationships with staffers</h4>
+                <p>The House has had a more limited prohibition since 2018.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2024/11/931/523/mike-huckabee-donald-trump.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Huckabee predicts ‘fruitful’ Trump-Eisenkot ties, touts US-Israel alliance, highlights Holy Land Christians</h3>
+                <p class="lead-summary"><strong class="drop-cap">U</strong>.S. Ambassador to Israel Mike Huckabee discusses U.S.-Israeli military cooperation, the two-state solution, Israel-Lebanon talks, Christianity in the Holy Land, & more. (Video: Eitan Shalem/TPS-IL for Fox News Digital.) JERUSALEM, Israel: As Christians in the Middle East prepare to celebrate Christmas, U.S. Ambassador to Israel Mike Huckabee told Fox News Digital that Israel is the only country in the region where the Christian community continues to expand, having grown sixfold since the founding of the Jewish state. In an interview at his official residence in Jerusalem, Huckabee covered a number of important and timely topics as the Jewish state's new prime minister is set to visit the U.S. next week and have his first face-to-face meeting with President Donald Trump. "Most people may be surprised to find out that there are actually more Christians in Israel now than there were in 1948. There were 34,000 in 1948. There are almost 200,000 now," the envoy said. "It is a very significant and growing population here in Israel. And it’s the only place in the region where the number of Christians is actually growing," he added.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Trump wants a Venezuela gold rush, but armed groups control the mining regions</h4>
+                <p>Widespread illegal mining by militants could challenge the administration’s vision for Venezuela’s gold, maps and satellite imagery show.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Violent clashes rock Tel Aviv as thousands rally against Israel's new government</h4>
+                <p>Thousands of protesters gathered in Tel Aviv after former Israeli Prime Minister Benjamin Netanyahu called for demonstrations against the new government, with police deploying water cannons and tear gas to disperse the crowd (Credit: Reuters). Violent protests erupted in Tel Aviv on Saturday as thousands of supporters of former Israeli Prime Minister Benjamin Netanyahu took to the streets, clashing with police, lighting fires and blocking a major highway in opposition to the country's recently formed government.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>France deploys 70,000 police to stanch protests over high costs</h4>
+                <p>An estimated 73,000 protestors participated nationwide and about 650 people were arrested, but no major incidents of violence were reported.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-eibkoa9sg-1797377746831.jpg?quality%3D90%26strip%3Dall%261797359821" alt="Lead Story Image" class="news-photo">
+                <h3>Betr promo code NYPBONUS: Get up to a $100 bonus match, plus a mystery free entry for Dolphins vs. Packers</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he NFL features a 12-game schedule on Sunday and the Betr promo code NYPBONUS allows new users to get up to a $100 bonus match, plus a mystery free entry for Dolphins vs. Packers. Jordan Love and the Packers’ playoff hopes are thinning by the week, as they enter this Week 15 matchup as 13.5-point favorites in must-win territory. The Dolphins have hit a rough patch, losing seven straight games, but ex-Packer Malik Willis is expected to return under center. The Betr Picks promo code NYPBONUS can be applied when signing up for Betr Picks, whether you’re entering to play NFL Week 15, or any other market on the platform. The Betr Picks Promo Code NYPBONUS is available in the following states: Alabama, Alaska, Arizona, Arkansas, California, Florida, District of Columbia, Georgia, Illinois, Indiana, Kansas, Kentucky, Massachusetts, Minnesota, Nebraska, New Hampshire, New Mexico, North Carolina, North Dakota, Oklahoma, Oregon, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, West Virginia, Wisconsin, Wyoming. Green Bay will need some luck to clinch a postseason berth, as they are mathematically eliminated from winning the NFC North after last week’s pivotal loss to Buffalo. In the five games Kyle McCord has started at quarterback, the Dolphins have averaged a lowly 15.2 points, but they covered a 17.5-point spread, losing by only six points to the Bears in Week 14.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Here’s where to watch Browns vs. Giants for free: Time, livestream</h4>
+                <p>Prior to the 2026 season, NFL Analytics gave the New York Giants an 11% chance of making the playoffs behind star quarterback Jaxson Dart. Now, 15 weeks into the campaign, the clubs are in the thick of the postseason hunt with backup quarterbacks — JJ McCarthy and Shedeur Sanders, respectively — at the helm and meeting in a high-stakes game at MetLife Stadium with major playoff implications. Ahead of today’s matchup, 8-5 Cleveland is riding a two-game win streak. The victories, behind Sanders, were both convincing triumphs where they won by more than 10 points. “I think [Browns head coach] Todd Monken deserves to be coach of the year,” former NFL safety Justin Simmons said on the NFL on CBS.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>bet365 bonus code: bet $10, get $200 in bonus bets for Giants vs. Browns</h4>
+                <p>Giants vs. Browns bettors can use the bet365 bonus code to wager $10 for $200 in bonus bets on NFL Sunday. The Giants will look to arrest their two-game skid against a resurgent Browns team that has won consecutive games under Shedeur Sanders to remain firmly in the AFC playoff picture. Despite suffering a 38-10 drubbing in Seattle last week, Big Blue is laying three points at MetLife Stadium on Sunday, with the total set down at 39.5 via bet365. New users can enter the bet365 bonus code when signing up on the sportsbook for all NFL Sunday Week 15 games. After you make a qualifying deposit and place a $10 wager, you’ll receive $200 in bonus bets, whether your first bet wins or loses.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Bengals vs. Panthers prediction, best bets: Expect a Week 15 shootout</h4>
+                <p>Sports betting writer Dylan Svoboda is in his third season in the Post’s NFL Bettor’s Guide. The Panthers and Bengals will both look to bolster their playoff chances in Carolina on Sunday. Bryce Young and Co. are coming off one of the best offensive performances in Panthers history, having dropped a franchise-record tying 52 points on the Saints last Sunday to move to 7-6 and put themselves two games up in the NFC South. Thanks to Chuba Hubbard’s breakout, Carolina’s run-game has been dominant all season, but now, Young and the passing attack are improving after a turnover-heavy start, averaging 290.3 yards through the air with eight touchdowns and zero interceptions over his last three games.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/1200/675/Prince-William-Kate-Middleton-Red-Dress.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Kate Middleton calls the shots behind palace doors as Prince William rejects parents’ mistakes: experts</h3>
+                <p class="lead-summary"><strong class="drop-cap">M</strong>ajesty magazine editor Ingrid Seward, also the author of "Catherine & Diana," unpacks Kate Middleton’s immense influence, comparing her strength to American women and highlighting her athletic dominance. Prince William may be the future king, but Kate Middleton calls the shots behind palace doors, according to royal experts who say her husband is more than happy to let her take charge. Several royal experts told Fox News Digital that the Princess of Wales has quietly become a powerful force in her marriage, with the heir to the British throne relying on her judgment both at home and behind the scenes. The experts said the future monarch isn't threatened by his wife's influence or popularity. Instead, he embraces it after learning painful lessons from his parents' troubled marriage. "I think that Catherine runs the roost," Ingrid Seward, editor-in-chief of Majesty magazine and author of "Catherine & Diana," told Fox News Digital. She noted that William "lets her get on with it." Prince William, Prince of Wales and Catherine, Princess of Wales visit the Chanakya School of Craft in Mumbai to learn how traditional textile and craft techniques are being combined with modern design and sustainable practices on Nov. 18, 2026, in Mumbai, India.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Spencer Pratt wages war on ‘commies’ in barnburner speech at Turning Point USA’s AmericaFest</h4>
+                <p>Former reality television star and entrepreneur Spencer Pratt delivered a barnburner speech Saturday wowing the conservative attendees at Turning Point USA’s AmericaFest, vowing to wage war against the “commies” while fueling speculation of his future ambitions on the national stage. “We are increasingly surrounded by godless communists who hate our country, and if we allow this mind virus to continue to spread, there is no coming back,” Pratt warned. Pratt became an unexpected political figure after launching a longshot mayoral bid in Los Angeles with his viral campaign ads that generated chatter among conservatives nationwide. Pratt was narrowly defeated in California’s jungle primary by Democratic socialist Nithya Raman, who was sworn in as mayor this month after defeating Democratic incumbent Karen Bass.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Heather Locklear says she hid in a closet to avoid being caught lying to Tom Cruise</h4>
+                <p>While at the Chiller Theatre Expo, Lorenzo Lamas told Fox News Digital that he never imagined finding lasting happiness with Heather Locklear more than four decades after their early connection. Heather Locklear once hid in a closet to avoid hanging out with a future Academy Award-nominated actor after lying to him, early in both of their careers.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>A lost treasure trove of Beatles memorabilia was headed for the trash — now it’s revealing the band’s secrets</h4>
+                <p>It was January 1963 and Britain was in the midst of the “Big Freeze,” one of its chilliest winters on record. Mal Evans, a 27-year-old bouncer at Liverpool’s legendary Cavern Club, was filling in for a friend to help out the Beatles, who were just then breaking into the British charts. Mal’s task was to drive John, Paul, George and Ringo the two hundred miles from Liverpool to London and back as they plugged their second single, “Please Please Me.” On the way home, disaster struck: Between the heater blasting in the van and the freezing cold outside, the windshield shattered, leaving Mal unable to see the road.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/phone-number-security.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Major energy company data breach exposes personal information</h3>
+                <p class="lead-summary"><strong class="drop-cap">E</strong>nergy giant NRG Energy has disclosed a data breach involving personal information belonging to current and prospective customers. Based on its preliminary investigation, the company believes other highly sensitive personal information and financial data remain secure. NRG also says the incident has not disrupted customer service. The company provides energy and smart home services to approximately eight million residential customers across the U.S. and Canada. However, NRG has yet to disclose how many people the breach affects. Here's what we know so far and what you can do to protect your personal information. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. NRG Energy says the data breach has not affected its power generation facilities or its ability to serve customers. (AP Images) In a December 4, 2026, filing with the U.S. Securities and Exchange Commission (SEC), NRG disclosed that an unauthorized third party had obtained company data, including customer information. After discovering the incident, NRG activated its cybersecurity response protocols and launched an investigation with outside experts. The company also took additional steps to protect its systems. NRG has reported the incident to law enforcement and regulatory authorities. However, it has yet to disclose how hackers gained access or when the breach occurred. The company also has not identified when it first discovered the incident. According to NRG's preliminary investigation, the exposed data appears to consist primarily of limited personal information belonging to current and prospective customers, including: NRG believes other highly sensitive personal information and financial data remain secure. However, the company continues to investigate the full scope of the breach. Even if you never became an NRG customer, your information could be among the exposed data if the company previously collected it.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Most Americans fear AI will cause a major crisis in the next year, poll finds</h4>
+                <p>Liberals, low-income people and women were among the most likely to be “very worried” about artificial intelligence causing a serious problem.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>That harmless-looking alert could be a sign of identity theft</h4>
+                <p>Kurt 'CyberGuy' Knutsson joins 'Fox & Friends First' to warn about fake holiday party invitations stealing email logins and security codes. Knutsson also breaks down new survey findings on rising scams. The message is easy to miss: "Your contact information has been updated." No money appears to be missing. You can still access your account. So, you put your phone down and get back to what you were doing.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>The trillion-dollar gamble on America’s economic future is looking more uncertain</h4>
+                <p>Delayed data centers, rising debt and disappointing sales suggest trouble ahead for the tech industry that could spread into the wider economy.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
