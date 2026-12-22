@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>MONDAY, DECEMBER 21, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.theblaze.com/media-library/image.jpg?id=68974583&width=980" alt="Lead Story Image" class="news-photo">
+                <h3>JD Vance is NOT pushing socialism — Liz Wheeler breaks down what he actually said</h3>
+                <p class="lead-summary"><strong class="drop-cap">L</strong>iz Wheeler argues Vance isn't selling socialism but defending the moral foundations of a country where young Americans can afford homes, build families, and pursue the American dream. Vice President JD Vance has a message for Republicans: record economic growth means little if ordinary Americans are still struggling to build a good life. And apparently, that message was enough to send establishment Republicans into a frenzy. BlazeTV host Liz Wheeler breaks down the remarks that sparked the backlash, particularly Vance's warning about wealth inequality and the growing divide between older and younger generations. “On the Republican side, we have an opportunity to lay the groundwork for a better future, but only if we refuse to rationalize or distract from the truth about what Americans just told us about a month ago,” Vance said in a Dec. 1 speech at Samford University in Alabama. “We got to ask ourselves, how is it that the best economic growth numbers we've seen in a very, very long time? How do those really high economic growth numbers coexist with a feeling of despair among so many Americans?” he asked. “Think about this. It doesn’t totally make sense. We have the highest GDP growth numbers in years, but so many Americans are telling us they’re falling behind. Now, part of the story is that economic growth takes time to be felt,” he said. Vance went on to point out that while the pie may be large, not “everyone has a slice.” “And right now there are two groups of Americans who feel particularly left behind. The first is a roughly half of our country whose debts are greater than their assets. They don’t care much about the stock market because they don’t own any stocks,” he explained. “When interest rates move higher, their creditors get richer while they get poorer. And the second group, of course, is you all. It’s the young. In the 1960s, about half of 30-year-olds were both married and also owned a home. Today, that number is 12%,” he continued. “The basic foundation of a good life, love, a decent home, a community to raise your family in, they have become scarce for your generation. Wealth inequality, whether between rich and poor or between the young of today and the young of previous generations, it is a real problem and it is a problem that Republicans can no longer ignore,” he added. “Ultimately, our nation was made for a moral people,” she explains. “Our founding fathers articulated this very clearly and that entails acknowledgment of natural law and there are some Republicans who hate that. That type of Republican of course should never lead our party, should never initiate policy, should never be the driving force in our country.</p>
+                <p class="source-credit">— The Blaze</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>The Chaos in Phoenix</h4>
+                <p>Vice President JD Vance speaks during Turning Point USA’s AmericaFest at the Phoenix Convention Center in Phoenix, Ariz., December 19, 2026. As you might have heard by now, Turning Point USA (Charlie Kirk’s organization, which has long claimed a significant influence over the Republican-leaning youth vote) held its yearly “AmericaFest” over the weekend — a four-day gathering of the like-minded in its headquarter city of Phoenix. AmFest was guaranteed to be a mess, and not just because TPUSA has been ideologically adrift and under siege from cynical entryists since Kirk’s assassination. Rather, because all such ideologically oriented political conventions invariably become pig circuses: showcases for the feeble-minded, desperate, delusional, and provocatively extreme trying to raise their Q ratings above their peers’ in the GOP’s grifter elite. (And all this after an electoral horsewhipping that has left the Republican Party a functionally leaderless minority; when high tide hits, all sorts of exotic trash inevitably washes ashore.)</p>
+                <p class="source-credit">— National Review</p>
+            </div>
+            <div class="story-minor">
+                <h4>CBS Praises Olivia Rodrigo For Spreading Lies About Women’s ‘Right’ To ‘Enjoy’ Abortions</h4>
+                <p>Contrary to both Rodrigo and Wertheim’s claims abortions are more readily available and prolific now than they were during Roe v. Wade. Olivia Rodrigo feels gypped. The 23-year-old is an accomplished singer, songwriter, and actress with three Grammys and at least seven more opportunities to win more in 2027. But that’s not enough for Rodrigo, who, during her Sunday night sit-down on CBS’ “60 Minutes,” complained that her mom “had more rights than I get to enjoy today in America.” “Women had more autonomy and rights over their bodies in America in Lilith Fair in the ’90s,” Rodrigo lamented. That declaration is provably false. Yet, the young pop star didn’t elucidate. Even worse, 60 Minutes Correspondent L. Jon Wertheim didn’t demand it. In classic corporate media fashion, Wertheim solicited and repeated more inaccurate abortion claims by asking Rodrigo “what someone your age makes of that.</p>
+                <p class="source-credit">— The Federalist</p>
+            </div>
+            <div class="story-minor">
+                <h4>Charlotte Rampling says her agent urged her to get plastic surgery at age 18: ‘I had attitude’</h4>
+                <p>The “Dune” actress recently sat down with the Sunday Times to discuss her decades-long career, and shared why she’s always steered clear of plastic surgery. When Rampling was 18 years old, an agent suggested she undergo an eyelift (or blepharoplasty) in order to resemble wide-eyed ’60s icons like Jean Shrimpton and Twiggy, according to the publication. “Dirk [Bogarde] wrote a beautiful article calling me ‘The Look’, like Lauren Bacall. I had attitude, or cran, as they say in French,” she recalled. While the blepharoplasty has since become commonplace in Hollywood, Rampling is “baffled” by the procedure’s popularity.</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/berlin-christmas-market-roten-rathaus-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Man in contact with Islamist network who visited Berlin Christmas market is arrested</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ox News' Greg Palkot reports on security concerns in Europe as British officials warn that Christmas markets and festive events could be targets for terrorist attacks. Berlin police deployed specialized counterterrorism units early Saturday to arrest a 23-year-old linked to Islamist networks after he allegedly entered a Christmas market in violation of a personal ban, authorities confirmed. The man, a German citizen with Syrian roots, is being held in preventive custody through the end of the day Friday, Dec. 25, after a judge confirmed the measure Saturday afternoon, a Berlin police spokesperson told Fox News Digital. "The person is a known contact to suspicious Islamist networks in Berlin and Germany," the spokesperson said in a statement. People carrying umbrellas visit the "Berliner Weihnachtszeit am Roten Rathaus" Christmas market, decorated with festive lights and an illuminated Christmas tree, as rain falls in Berlin, Germany, Dec.10, 2026. (Reuters/Nadja Wohlleben) According to counterterrorism investigators, the man was reportedly seen entering Christmas market venues in Germany, including in Berlin-Spandau. Police said they intervened after determining the behavior constituted "a direct breach of a personal prohibition order" barring him from entering Christmas market venues in Berlin.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Poland arrests four in alleged Russian plot to torch Ukrainian warehouse</h4>
+                <p>Officials have warned of Russia’s growing reliance on low-level operatives recruited locally to carry out sabotage that avoids any direct connection to Moscow.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Netanyahu tells Knesset that new regime spiked 'massive strike on Iran' before Eisenkot-Trump meeting</h4>
+                <p>Fox News chief congressional correspondent Chad Pergram reports on Democrats blocking the defense bill in the Senate. Sen. Eric Schmitt, R-Mo., joins ‘The Faulkner Focus’ to discuss the stalled defense bill and delayed troop pay raises. Former Israeli Prime Minister Benjamin Netanyahu accused his successor Monday of abruptly scrapping preparations for a major military strike on Iran, setting off a fierce war of words in Jerusalem just hours before Prime Minister Gadi Eisenkot is set to meet Tuesday with President Donald Trump at Mar-a-Lago.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Singapore appoints inspector as Megaspeed investigation widens</h4>
+                <p>A cabinet minister said the inspector “will have full powers to go in and look at records, talk to everyone” after allegations that the firm diverted Nvidia AI chips to China.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-aekx0qyui-1797874405193.jpg?quality%3D90%26strip%3Dall%261797856427" alt="Lead Story Image" class="news-photo">
+                <h3>California football coach’s false racism accusation takes disturbing twist</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>here has been a new twist in the case regarding former Bullard High School head football coach Don Arax’s defamation trial against Fresno Unified School District and former board member Keshia Thomas. In an August statement, Albert Alford Jr. acknowledged that he falsely told his mother in 2013 that he had heard Arax use a racial slur after deciding he no longer wanted to play football at Bullard. More than a year later, in September 2023, Arax was relieved of his duties as head coach after becoming the winningest football coach in Bullard history. While Arax was relieved of his coaching duties, he retained his teaching position at the school. Then Thomas acknowledged that her son’s allegation was false earlier this year, prompting Arax to pursue a defamation lawsuit against Thomas and the school district. The lawsuit is currently underway. And the Fresno Bee reported that Corey Jackson, a Black businessman, former player of Arax’s, and longtime supporter, testified that the false accusation damaged both his and Arax’s reputations. Jackson was allegedly called derogatory and racist names after the allegations against Arax because he was defending his former head coach. These names seemingly occurred when Jackson would sometimes meet with students and their parents about becoming part of the Bullard High School football team. The trial resumes on Dec. 28. Arax was hired as Central Valley Christian’s head football coach in April 2024, where he is still head coach.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Klint Kubiak offers cryptic 3-words on surprising Brock Bowers usage against Broncos</h4>
+                <p>Just don’t expect Klint Kubiak to explain the thinking behind it. In fact, when the first-year head coach was asked if Bowers was used differently than in previous weeks, Kubiak offered a cryptic response. A week after drawing seven targets and catching three passes for 55 yards against the Chargers, Bowers caught nine of his 10 targets for 110 yards in the Raiders’ 31-30 loss to Denver. really nice strong win on an outbreaker by Brock Bowers against Pat Surtain II on 3rd down. Fernando Mendoza pops it out with proper timing and it's a first down. pic.twitter.com/odSORUkTPv The production mattered. So did the different ways he delivered it, working alongside the offensive line as a traditional tight end and splitting out wide to attack the defense as a receiver.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Laura Rutledge reveals details of controversial T.J. Watt interview</h4>
+                <p>The ESPN host and sideline reporter took to X on Monday following comments made by T.J. Watt, who seemed surprised and upset that his chat with Rutledge about Mike McCarthy was shared on “Monday Night Countdown” last week. Following Sunday’s 13-13 tie against the Ravens, the Steelers star told reporters he thought his comments about Mike McCarthy’s relationship with the defense were a part of a “more private” conversation. “Hey Heidi, this was not an off the record conversation. It was set up by Steelers PR with a member of PR on the phone with us during the conversation,” Rutledge wrote in response to Nevada-based podcast host Heidi Harris, who claimed “no one will ever trust her again.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Luka Doncic reveals first 35 winners of grant giveaway of up to $5 million</h4>
+                <p>The Luka Doncic Foundation announced Monday a three-year global grant program aimed at reducing financial barriers for young athletes. Thirty-five young athletes across 10 countries — the United States, United Kingdom, France, Spain, Italy, Germany, Greece, Slovenia, Croatia and Serbia — will receive a flexible grant of up to $25,000 over the next year to support anything from coaching and training to equipment and tournament travel fees as part of the first class of the $5 million initiative. “Basketball gave me everything: confidence, friendships, and a way to see the world,” Luka Doncic said in a statement. “I think about the kids who never get that chance, not because they aren’t good enough, but because the cost got in their way. That’s why we built Stay in Play. I recognize the love these kids have for their sports, and I want to make sure that love doesn’t end because of something they can’t control.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/1200/675/TOVA-FELDSHUH-FOX-NEWS-3.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>'Nobody Wants This' actress Feldshuh takes on Hollywood's anti-Israel rhetoric and 'three greatest myths'</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>ctress Tovah Feldshuh attends the "Tuner" New York premiere at AMC Lincoln Square 13 on May 20, 2026, in New York City. (Jamie McCarthy/Getty Images) Actress Tovah Feldshuh, one of the stars of Netflix’s "Nobody Wants This," is far from shy when it comes to speaking up for Israel amid condemnation from a large portion of Hollywood figures, based on what she calls "the three greatest myths" being spread about the Jewish state. Feldshuh said she believes a lot of the anti-Israel sentiment comes from people parroting rhetoric without bothering to learn the truth. "The question is, what is the danger of a blunt mind? What is the danger of ignorance? What is the danger of a lack of curiosity? We have learned since Oct. 7, to not be curious, to ferret out the truth, to get to a baseline based on fact and research, is a very dangerous thing, and I believe personally that's what's happening," Feldshuh said in a Thursday interview with Fox News Digital. "I think to take the victim of a horrendous Nakba," she said, borrowing the Arabic term for "catastrophe" that Palestinians use to describe Israel’s establishment in 1948, "it's the Jewish Nakba if I may be so bold to quote, and make the victim the perpetrator… it is right out of Hitler's playbook. And that is what's happened along with groupspeak and getting your facts off of TikTok or X or wherever. There are no limits on the stories one can weave, and the three greatest myths are of course, the worst being genocide in Gaza."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>What do the cheapest tickets cost to see Earth Wind and Fire live in 2027?</h4>
+                <p>Neither rain, nor sleet, nor snow can keep Earth Wind and Fire away from the stage. The R&B legends recently announced they’re striking out on a North American tour that will send them to arenas, theaters, performing arts centers, auditoriums, amphitheaters, pavilions, ballrooms, resorts, parks and festivals from December 2026 through September (of course) 2027. That includes three stops in New York.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>'Aliens' Actor Lance Henriksen Dead at 86</h4>
+                <p>Actor Lance Henriksen — best known for his roles in "Aliens" and "The X Files" has died. His family posted a message on X, saying Lance passed away on December 17, though his cause of death was not disclosed. Lance had several major highlights in his long Hollywood career, landing the role of the android Bishop in the 1986 James Cameron film "Aliens." He also played Charles Hishop Weyland in two of the franchise's subsequent movies, "Alien 3" and "Alien vs. Predator."</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>‘Artificial’ review: Sam Altman AI biopic is a great time — but no ‘Social Network’</h4>
+                <p>There is a telling line in “Artificial,” the energetic new movie about Sam Altman and the dawn of artificial intelligence. As Chat GPT is about to launch — perhaps prematurely — proponents on the Open AI team carefully describe it to the board as “a research tool to deepen public understanding of AI.” A kind-of California roll intro, if you will. Yet that gentle explanation also expresses the No. 1 challenge faced by “Challengers” director Luca Guadagnino and screenwriter Simon Rich’s very entertaining biopic: The public still doesn’t really understand AI. Comparisons to David Fincher’s “The Social Network” are inevitable and mostly accurate. This is another smart, well-acted, sexy, zippy, ripped-from-the-headlines story about nerdy underdogs building something on a computer that would forever change human life.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/07/1200/675/android-phone-photo-2.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>How to turn holiday photos into a movie in minutes</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>urt 'CyberGuy' Knutsson joins 'Fox & Friends First' to warn about fake holiday party invitations stealing email logins and security codes. Knutsson also breaks down new survey findings on rising scams. Google just introduced a new video maker in Google Photos that lets you turn holiday photos into a movie in minutes. It automatically edits your favorite pictures and video clips together and syncs them to the beat of a song you choose. With Christmas right around the corner, the timing couldn't be better. If you're anything like me, you'll probably take dozens of photos over the holidays. You might even shoot a few videos that everyone in the family will want a copy of. Then comes the inevitable text the next morning. "Can you send me all those pictures you took last night?" Well, this year, you might want to surprise everyone with a little holiday movie. You can make one right on your Android phone or iPhone without any video editing experience. Let me show you how it works and how to create your own holiday movie in just a few minutes. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. Google Photos lets you customize your movie from your photos by rearranging clips and choosing a soundtrack that fits the mood. (Angel Garcia/Bloomberg via Getty Images) Google announced the new video maker on Dec. 1 as part of its December Android update. The company says the feature is now available globally. Google also offers video maker on the iPhone through its Google Photos app. One feature I particularly like is the ability to describe the video you want to make. Google Photos will search your library for matching pictures and clips. For example, you could type "Christmas morning" or "decorating the Christmas tree" and see what comes up.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Americans voted to stop data centers. See what’s happening instead.</h4>
+                <p>Immense spending on the projects will culminate next year with a record crop of energy-guzzling behemoths scheduled to start operating.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Top Democrats warn Nvidia’s $13 billion deal could cement its AI dominance</h4>
+                <p>Sens. Chuck Schumer (New York) and Elizabeth Warren (Massachusetts) called on the Justice Department to consider blocking a major acquisition by the chipmaker.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Inside Trump’s rush to invest billions of taxpayer dollars in private companies</h4>
+                <p>As top aides who came from Wall Street push the unconventional strategy, eight of the 42 firms in the Post analysis have ties to current or former administration  officials, advisers or their family members.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
