@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>TUESDAY, DECEMBER 22, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://twt-thumbs.washtimes.com/media/image/2025/11/19/Congress_Epstein_73280_s1440x960.jpg?f72536d07237fdd262042ae8f5e6e6de3b865f3c" alt="Lead Story Image" class="news-photo">
+                <h3>Rep. Boebert resigns on last voting day of Congress to save taxpayers money</h3>
+                <p class="lead-summary"><strong class="drop-cap">C</strong>olorado GOP Rep. Lauren Boebert resigned from the House on Monday after casting her last vote, saying it will save taxpayers about $5,000.</p>
+                <p class="source-credit">— Washington Times</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Kylie Jenner doubles up on Hermes bags worth more than a quarter of a million dollars</h4>
+                <p>Kylie Jenner spent the past week in NYC with boyfriend Timothée Chalamet ahead of his “SNL” hosting gig, and dressed like a true New Yorker in a series of all-black outfits. For one evening outing, she paired an archival shearling coat from Roberto Cavalli with a set of cutout Alaïa boots; for another, she clutched not one, but two of her many Hermès bags. In Jenner’s left hand was a black crocodile Haut à Courroies (HAC) carryall — the French fashion house’s most spacious offering — which can fetch anywhere from $200,000 to $300,000 on the luxury resale market. In her right hand, Jenner carried a rare Birkin Cargo in black canvas, which can resell for close to $80,000.</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </div>
+            <div class="story-minor">
+                <h4>‘A target on my children’s back’: ICE agents reveal how threats follow them home</h4>
+                <p>An ICE officer, who requested anonymity out of safety concerns, told Fox News Digital during a ride-along that agents are being followed home, fearing for their children's safety and how wearing masks is a necessity to protect their families. EXCLUSIVE: Doxxing, stalking and threats against the children of Immigration and Customs Enforcement (ICE) agents are just a few examples of the blowback faced by federal officers tasked with rounding up criminal illegal aliens for deportation.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Trump moves to plant a permanent MAGA foothold steps from the White House</h4>
+                <p>Trump's library foundation struck a deal that could keep him in DC long past his presidency. President Donald Trump's library foundation may soon own a full city block steps from the White House. The General Services Administration agreed Monday to sell the national headquarters of the American Red Cross to the foundation for $25 million, according to the Washington Post. The sale is expected to close within 90 days. Trump told the Post last week that the three-building campus could become an expansion of the West Wing or a "Trump library museum," arguing that the Red Cross "barely uses" it. The foundation, whose trustees include Eric Trump, made an unsolicited offer for the property on July 8. After over a century of producing no revenue for taxpayers, the campus would bring in "$25 million for the American people," GSA spokesman Michael Tammero said in a statement, according to the Post.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/lisnard-milei-split-2.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Conservative French mayor likened to Milei shakes up race to succeed Macron</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong> little-known French Riviera mayor, compared by some to Argentina's firebrand President Javier Milei, is hoping to pull off a David-versus-Goliath upset in the race to succeed term-limited French President Emmanuel Macron in next year's presidential election. The city of Cannes is better known for its glitzy celebrity events than its politics, but conservative Mayor David Lisnard, leader of the right-wing Nouvelle Énergie (New Energy) party, drew thousands of supporters to his first major presidential campaign rally outside Lyon on Dec. 13. The rally came amid a dramatic rise in the polls that has placed him as high as second in some scenarios, challenging right-wing nationalist frontrunner Marine Le Pen and her extreme leftist rival Jean-Luc Mélenchon. "They didn't see me coming because they don't see you," Lisnard told the Lyon crowd, promising a "streamlined, 'commando-style' government" if he wins next spring’s two-round election. Cannes Mayor David Lisnard, left, speaks during a televised interview in Paris on Dec. 10, 2026. Argentine President Javier Milei, right, attends the Ibero-American Summit in Madrid on Nov. 5, 2026.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>The longest night ends at Stonehenge, with drums, druids and a biker king</h4>
+                <p>Thousands get up close and personal with these ancient standing stones each year at solstice, sending off the year's longest night with chants, drums and selfies.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Eisenkot in Catch-22 on use of force, beholden to Arab minority to stay in power, pro-Israel leader says</h4>
+                <p>Zionist Organization of America President Morton Klein says Prime Minister Gadi Eisenkot is beholden to Arab coalition parties ahead of his Mar-a-Lago meeting with President Donald Trump. Israeli Prime Minister Gadi Eisenkot heads into a pivotal meeting Tuesday with President Donald Trump at Mar-a-Lago with his and Defense Minister Avigdor Lieberman's hands tied on Iran, according to one pro-Israel observer, leaving Washington with the prospect of having to confront Tehran's nuclear and ballistic weapons ambitions on its own.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>China reports first MERS virus cases in over a decade</h4>
+                <p>The severe respiratory disease is mainly transmitted by camels, but none of the three people reported any contact, the World Health Organization said. One person has died.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-2busar29s-1797949662995.jpg?quality%3D90%26strip%3Dall%261797931685" alt="Lead Story Image" class="news-photo">
+                <h3>Lakers’ defensive stopper shows doing homework pays; LA on statistical road to a title</h3>
+                <p class="lead-summary"><strong class="drop-cap">J</strong>ake LaRavia drew a compliment from Austin Reaves when the Lakers star called the fifth-year forward “one of the best film players” he’s seen. So the natural question after LaRavia’s game-sealing defensive plays in Saturday’s road win over the Nuggets and Monday’s home win over the Pacers was how much of those came down to the scouting he did before those moments? Against the Pacers, with the Lakers leading 109-108 with 5.7 seconds left, LaRavia switched onto a sprinting Andrew Nembhard, who was looking to score the game-winning bucket for his team. LaRavia absorbed the contact from Nembhard on his drive toward the basket as he got enough of his left hand on the ball to poke it free and force it out of Nembhard’s control. Ziaire Williams dove on the ball to prevent the Pacers from getting a shot off before the final game clock went off. “The one thing I know about Nembhard is he loves that bump and he’s really good at using his body to create space,” LaRavia said. “So when I was guarding [Pascal] Siakam in that pick and roll, I figured he was just going to come off full head of steam and just try and again bump me. “So, I just did my best to absorb his body and just was able to stick my hand in there and get a hand on the ball.” With the Lakers leading 109-106 with just under 20 seconds left, LaRavia switched onto Jamal Murray, who tried getting into LaRavia’s body on a drive but the 6-foot-7 forward poked the ball loose for a game-sealing steal.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Congress has OK’d crucial reforms to college sports — here’s who pushed them through against all odds</h4>
+                <p>College sports, against all odds, is about to change for the better – and you can partly thank the dogged perseverance of a top Big Apple business leader for making it happen, On The Money has learned. This column has closely followed the progress of the Protect College Sports Act, the bipartisan legislation designed to address a five-year-old court ruling that has unwittingly turned college football and basketball into a perverse money grab that has raided university coffers – siphoning away resources for other sports and even academics. Despite some truly bizarre opposition from Democratic lawmakers and some foot-dragging from Republicans, it is now slated to become law as it awaits President Trump’s signature. And while the president deserves credit for quarterbacking this through, he couldn’t have done it without his go-to guy in getting it over that finishing line: Yankees President Randy Levine.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Rangers reward emerging Tye Kartye with $18 million contract</h4>
+                <p>The rise of Tye Kartye from mid-season waiver claim to a piece of the Rangers’ future has been solidified. Kartye, a restricted free agent at the end of the year, and the Blueshirts agreed to a four-year extension with a $4.5 million average annual value. The Rangers view the winger as a core member moving forward, according to The Post’s Mollie Walker. The 25-year-old, now signed through the 2030-31 campaign, has collected 10 goals and 18 points this season entering the Rangers’ match against the Devils on Tuesday at the Garden. The Kraken moved on from him at the end of February after two-plus seasons, and Rangers general manager Chris Drury claimed him for the final stretch of a lost year.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Aileen Hnatiuk announces she’s leaving Tampa sports TV job with future uncertain</h4>
+                <p>The sports anchor and reporter for NBC affiliate WFLA News Channel 8 announced Monday she is leaving her role in Tampa Bay after covering the Buccaneers, Rays and more. “Thank you, Tampa Bay ♥️ it’s been an honor working in my home market for the tv station I grew up watching — I am truly forever grateful for this chapter. Tampa will always have my heart and it will always be home ♥️” Hnatiuk wrote in the Instagram caption. “I always figured she was meant for bigger things. I kind of hope it’s ESPN, could be Fox Sports. ESPN is in desperate need of new talent,” another added. “congrats girl! I never got to Tampa and my dream station!! you beat me to it!” she wrote.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-hzmr2ia7n-1797950269703.jpg?quality%3D90%26strip%3Dall%261797932350" alt="Lead Story Image" class="news-photo">
+                <h3>New Prime Video streaming deals are here — Save up to 82% on BritBox, Starz, more</h3>
+                <p class="lead-summary"><strong class="drop-cap">I</strong>t’s the most wonderful time of the year — and it’s not just because of the holidays. As we head into the final weeks of 2026, Prime Video is helping you stream and save with a brand new slate of discounted Prime Video add-ons available to subscribe to right now. These add-ons allow Amazon Prime subscribers to subscribe to additional streaming services inside of Prime Video. Instead of having tons of apps for every service you subscribe to, the content for all of your Prime Video Channel add-ons will be available right inside of Prime Video. Start the new year as you intend to go on: discovering new movies and shows and expanding your streaming horizons. Stream hit original series like “The Institute” and movies straight from theaters like “Project Hail Mary,” “Your Mother Your Mother Your Mother” and “Verity” and save 75% on two months. With the STARZ add-on, stream hit movies like “Michael” and catch the final season of “P-Valley.” Even more British TV is on sale for the holidays. “You’re Killing Me” and “This is Not a Murder Mystery” are some of the can’t-miss titles on Acorn TV. Just in time to stream the three-part Christmas special of “The Other Bennet Sister,” get a full year of BritBox Premium on sale. Stream “The Vow,” “Martin Scorsese Presents: The Saints” and more FOX Nation originals with this deeply discounted subscription. Classics of horror and some of the best new indie titles are all part of Shudder’s catalog.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>JFK secretly tried to stop press from exposing Marilyn Monroe affair after birthday performance: book</h4>
+                <p>Melissa Stevens, granddaughter of late photographer Sam Shaw, discusses the new book, "Dear Marilyn: The Unseen Letters and Photographs." After Marilyn Monroe’s sultry rendition of "Happy Birthday" left everyone at Madison Square Garden breathless in 1962, President John F. Kennedy knew he was in trouble.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>The best TV shows of 2026: ‘Widow’s Bay,’ ‘East of Eden’ and more</h4>
+                <p>As 2026 approaches its season finale, it’s time to look back at the year in TV. As usual, the small screen was populated by big movie stars, like Florence Pugh. But, this year’s shows still gave plenty of space to mint up-and-coming new stars, too, like Ella Rubin. Created by “Parks and Recreation” alum Katie Dippold, the Apple series swept the Emmys and became a phenomenon for good reason. Simultaneously cozy and scary, “Widow’s Bay” balanced the disparate genres of horror and comedy with razor-sharp precision. Starring a cast of talented character actors — including Matthew Rhys, Stephen Root, and Kate O’Flynn — the show was set in a fictional, cursed New England island town, as mayor Tom Loftis (Rhys) desperately tried to make it a tourist destination.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Ashton Kutcher pivots from Hollywood scandal, sitcom to $7.5B AI power player</h4>
+                <p>The 'Journal Editorial Review' panel discusses Anthropic's record-setting IPO and the fallout from Jensen Huang's NVIDIA exit. Panelists analyze AI market optimism and potential risks. Ashton Kutcher spent years as a sitcom punchline and a tabloid fixture, but after a massive payday from AI giant Anthropic, public relations experts say he may have cracked the code on out-earning a Hollywood scandal.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/voxel-home-robot-plants-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Lost your wallet? A $20,000 robot could help with that</h3>
+                <p class="lead-summary"><strong class="drop-cap">V</strong>oxel could take over the job of watering your houseplants, even when you're away from home. (Tuesday Labs) A New York City robotics company has opened reservations for a robot butler designed to help you find your missing wallet and even pick up after you. Ironically, you might have a lot less money in that wallet once you buy one. The Voxel home robot comes with an estimated $20,000 price tag. Now, I don't know about you, but for that kind of money, I'd expect him to do a whole lot more than point me toward the couch cushions. Tuesday Labs calls its new Voxel Series-1 a "gentleman in training." The company wants its two-legged robot to learn your household routines and keep your home the way you like it. While Voxel is still a development prototype, the company plans to begin shipping its first robots in 2028. However, before you reach for your credit card, there's something in the fine print you'll want to know. Missed CyberGuy LIVE? Watch the replay and discover 5 ways to travel smarter and save money. Our free CyberGuy LIVE class, 5 Ways to Travel Smarter and Save Money, has ended, but you can still watch the full replay. Kurt "CyberGuy" Knutsson walks you through five practical ways to protect your phone and personal information, avoid common travel scams, find better deals, save money on bookings and use technology to make your travels easier and less stressful. No technical experience is needed. One of Voxel's most interesting features is something Tuesday Labs calls Home Reset. The idea is that the robot learns where things belong in your home and puts them back when you leave them lying around. For example, if your living room looks considerably different after the grandkids leave, Voxel could help put it back in order. Anyone who has ever stepped on a stray Lego in bare feet can probably appreciate that. Then there's a feature called Find. If you misplace your phone or wallet, you could ask Voxel where he last saw it. Of course, that depends on whether the robot actually saw the item in the first place. You could also ask Voxel to bring you a drink or retrieve a book. Meanwhile, your houseplants could benefit from having someone around who actually remembers to water them.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Huang tells of deep regret in end-of-year letter to Nvidia employees</h4>
+                <p>The Nvidia chief executive promised employees stronger protections for the company's technology, as he pledged to earn back trust and be a better leader.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>818 fake banking websites target more than 170 US banks</h4>
+                <p>Amazon scams are rising this holiday season. Kurt Knutsson shares critical tips to help you avoid online fraud. 'Fox & Friends' co-hosts Ainsley Earhardt, Brian Kilmeade and Lawrence Jones ask about how consumers can navigate online marketplaces safely and securely.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Musk axed his D.C. staff. Now, he’s assembling a policy army.</h4>
+                <p>This shift comes as Musk faces increased scrutiny from Democrats and regulatory challenges.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
