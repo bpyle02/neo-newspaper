@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>THURSDAY, DECEMBER 24, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://media.townhall.com/cdn/hodl/2025/15/5dd6e923-be5d-4b6d-9b91-26e3c21bbbb6.jpg" alt="Lead Story Image" class="news-photo">
+                <h3>These Two Trump Officials Reportedly Got Into a Nasty Fight at Mar-A-Lago</h3>
+                <p class="lead-summary"><strong class="drop-cap">I</strong>t’s sort of an oddball duel: the CIA director and the Federal Housing Director got into a spat at Mar-a-Lago? Yes, apparently. Politico added that the CIA’s John Ratcliffe threatened to “destroy” Federal Housing Director Bill Pulte over security clearances (via Politico): CIA Director John Ratcliffe confronted Bill Pulte, the Federal Housing director and former acting director of national intelligence, in an explosive encounter at President Donald Trump’s Mar-a-Lago club, five people familiar with the incident told POLITICO. The confrontation occurred Tuesday evening in a room with about 30 people, according to two people with firsthand knowledge and three who heard about it later who were granted anonymity to discuss a sensitive incident involving two senior members of the Trump administration. Pulte was speaking with Palm Beach County Administrator Joseph Abruzzo when Ratcliffe “stormed in” to the room where high-level Cabinet officials, military officials and Mar-a-Lago members were gathered, according to one of the people with firsthand knowledge. The two people described the moment as so loud it could be heard around the room. Ratcliffe approached Pulte while he was still speaking with Abruzzo, according to the two people, and poked Pulte in the chest with his finger multiple times. Ratcliffe asked Pulte why he was telling people that Ratcliffe pulled his security clearance, to which Pulte replied, “I said the CIA pulled it.” A person familiar with Ratcliffe’s thinking said the CIA director confronted Pulte after hearing that Pulte had been “lying to the White House about the CIA stripping his security clearance.” The brief but explosive encounter ended with Ratcliffe telling Pulte, “I will destroy you” at least twice before he walked out of the room. Not sure this rises to the level of Watergate or even to Elon Musk and Treasury Secretary Scott Bessent’s frosty relationship, but I guess when one of our top intelligence officials threatens to destroy people, it’s going to get covered. It’s the usual D.C. games here, sprinkled with institutional heartburn and other aspects that come with access to the president. Editor's Note: Do you enjoy Townhall's conservative reporting that takes on the radical Left and woke media? Support our work so that we can continue to bring you the truth.</p>
+                <p class="source-credit">— Townhall</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>WATCH: Alleged porch pirate 'grinch' with 30-plus arrests lands on naughty list thanks to someone who knows her all too well</h4>
+                <p>A Florida woman with over 30 prior arrests was identified as an alleged porch pirate by someone very familiar with her. A Florida woman with over 30 arrests across multiple states is behind bars again. Authorities said the "porch pirate" and "grinch" landed on the naughty list after someone familiar with the suspect helped police identify her. The Flagler County Sheriff’s Office said in a statement that deputies responded to a report of larceny at a home in Palm Coast on Dec. 13. 'This porch pirate's quick arrest should send a message to any of her fellow grinch freebooters who think they can target our residents and get away with it that we won’t tolerate their pillaging.'</p>
+                <p class="source-credit">— The Blaze</p>
+            </div>
+            <div class="story-minor">
+                <h4>Former Oakland Mayor Convicted In Latest California Corruption Scandal</h4>
+                <p>Former Oakland Mayor Sheng Thao was convicted in federal court on a long list of corruption charges this week, along with “her longtime romantic partner,” Andre Jones, and the two local businessmen who bribed her. The behavior that led to those criminal charges was almost too shabby to describe: Andy and David Duong owned a recycling company and a company that manufactured modular homes, and they paid Jones $95,000 for a no-show job at the housing company. They also paid $75,000 for a campaign mailer during Thao’s mayoral campaign. Bought cheap, Thao hooked the Duongs to the city’s cash funnel: “The evidence at trial established that Thao promised to commit the City of Oakland to purchase housing units from the Duongs’ housing company, extend the City’s contract with the Duongs’ recycling company, and appoint city officials selected by the Duongs.</p>
+                <p class="source-credit">— The Federalist</p>
+            </div>
+            <div class="story-minor">
+                <h4>Italian authorities say U.S. farm bill allows food identity theft</h4>
+                <p>Italy’s largest agricultural body blasted the law, which allows U.S. producers to label their food as mortadella, parmesan and other regional names in Europe.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/sants-jerusalem.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Huckabee delivers Christmas message of faith and hope from the Holy Land</h3>
+                <p class="lead-summary"><strong class="drop-cap">U</strong>.S. Ambassador to Israel Mike Huckabee and his wife, Janet, released a Christmas video from Haifa. Haifa is home to the largest concentration of Christians in Israel. (Video: US Embassy/Jerusalem.) U.S. Ambassador to Israel Mike Huckabee delivered a Christmas message from Haifa, the port city on the Mediterranean Sea, wishing Christians around the world a joyful holiday season. "It’s a special privilege to celebrate Christmas here in the land where the story of Jesus began alongside the Christian communities of the Holy Land that have walked in the light of Christ for some 2,000 years," Huckabee said. In an interview with Fox News Digital earlier this week, the ambassador noted, "Most people may be surprised to find out that there are actually more Christians in Israel now than there were in 1948." The modern state of Israel proclaimed independence in 1948. "It is a very significant and growing population here in Israel. And it’s the only place in the region where the number of Christians is actually growing," he added. Huckabee’s assessment of population growth coincided with a report from TPS-IL, an Israeli news agency, on the state of Israel's Christians.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>U.S. and Brazil end diplomatic standoff with deal on ambassador visas</h4>
+                <p>The agreement ends a lingering dispute that had strained relations between the hemisphere’s two largest countries.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Zelenskyy reports ‘violations by the Russian side’ as Trump-brokered Ukraine ceasefire goes into effect</h4>
+                <p>At least seven people were killed in a Russian attack on the southeastern city of Zaporizhzhia, Ukraine, a report said. (Credit: State Emergency Service of Ukraine via APTN) Ukrainian President Volodymyr Zelenskyy declared Thursday that "violations by the Russian side" are being recorded as a Trump-brokered Russia-Ukraine ceasefire went into effect.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Hours into holiday ceasefire, Ukraine and Russia allege violations</h4>
+                <p>As a Christmas pause took hold, fighting diminished and Russia appeared to refrain from missile attacks, but each side accused the other of numerous violations.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-2cbpkx0yb-1798123666127.jpg?quality%3D90%26strip%3Dall%261798105718" alt="Lead Story Image" class="news-photo">
+                <h3>Bill Belichick would consider returning to NFL to coach Cowboys — under this condition</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>s rumors swirl about Cowboys’ coach Brian Schottenheimer’s future and whether Bill Belichick will return to the NFL next season, it seems the longtime Patriots coach and current North Carolina leader is willing to at least hear out Dallas’ owner — but under one condition. “A source close to Belichick believes he would consider the job, if Dallas reached out,” The Atlantic reported in a lengthy feature on the 74-year-old coach. Before you go making generated images of Belichick in Cowboys gear, there would still be hurdles to clear before this potential union. Schottenheimer is still under contract for two more years, although Jones kept referring to him as a “risk” during his weekly radio spot this week. “When we made our agreement with him two years ago, we certainly didn’t anticipate, billed in, that we would be making a change and after the second year,” Jones said on 105.3 The Fan in Texas. “That was not anticipated, but you gotta look at a lot of things we knew for sure there would be not much rope. It wouldn’t be much patience with a coach that has not head coached before. “I think I said when he came in, this was a risky move because of not having head-coach experience. … Nobody was oblivious to the fact that we were taking that type of risk. Now what you have to look at is where we are totally as a team, where we are with our personnel, where we are with what we’ve done, and I assure that’s being done with as much effort as you can imagine.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Jets legend Jerome Barkum dead at 76</h4>
+                <p>The Jets drafted Barkum with the ninth overall pick in the first round of the 1972 NFL Draft. He played 12 seasons for the team, bridging the Joe Namath and Richard Todd eras of the team. Barkum was a Pro Bowler in 1973 and still is among the top 10 in several Jets receiving categories. He went on to star at Jackson State as a wide receiver. He was selected to the 1971 Little All-America Team. Barkum’s best seasons came in 1973 (44 catches, 810 yards, 6 touchdowns), 1974 (41, 524, 3) and 1975 (36, 549, 5). He eventually transitioned from wide receiver to tight end with the Jets and remained a key offensive player into the early 1980s with Todd at quarterback.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Inside the NFL education of Giants GM’s son — as QB is carving his own path to football stardom</h4>
+                <p>The burgeoning Don Bosco Prep junior quarterback gets to walk into the Giants facility — where his dad, Joe Schoen, helps run the current NFC East leaders — and get a glimpse of what NFL preparation looks like. Early in the summer of 2025, that was Jaxson Dart working with a fellow rookie receiver. “They’re just doing note cards,” Carson recalled to The Post. “So just kind of seeing that and what it takes to get to that level… ‘Oh, he’s doing this, so maybe I should do that to get to that spot.'” Being the son of an NFL exec comes with a transient upbringing, as Joe has risen through the ranks from Carolina to Miami to Buffalo.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Heat dancer ‘awake and alert’ after collapsing mid-routine in scary ‘medical emergency’</h4>
+                <p>The Heat dancer who suffered a medical emergency during a halftime performance Wednesday is “awake and alert,” according to the team. “During tonight’s halftime performance, a Miami Heat Dancer had a medical emergency. She is awake and alert and is under evaluation,” the team posted to X at 10:11 p.m. ET on Wednesday. “Our thoughts are with her and we’re thankful to Miami Fire Rescue for taking quick action to assist.” During a Christmas-themed halftime show during the Heat’s 143-110 home loss to the Bulls, one dancer became out of sync with the others while “Santa Claus is Coming to Town” played.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2FGary-Gulman.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Gary Gulman just released the comedy special of the year. He told us what’s next</h3>
+                <p class="lead-summary"><strong class="drop-cap">I</strong>n 1976, the U.S. celebrated the Bicentennial, the Boston Celtics won their 13th NBA Championship and first grader Gary Gulman was held back from advancing to the second grade. 50 short years later, the “Last Comic Standing” alum has turned that unfortunate inconvenience into the inspiration for this year’s brainiest stand-up special, “Grandiloquent.” Over 70 breezy minutes, Gulman zags from dissecting the classic “Sesame Street” children’s book “The Monster at the End of This Book” to reminiscing about “7/11 being his childhood Studio 54” to reckoning with a second year of first grade. When all is said and done, the 56-year-old Boston native builds to one of the most satisfying special finales ever captured on film — we’d call it “a virtuosic, emotionally-satisfying climax” — where he transcends comedy and approaches magic. It’s funny, cathartic, awe-inducing and, as Gulman told The Post in an exclusive interview “a lot more challenging to do stand-up this way. I had to get to an emotional place every night for 40 nights.” His hard work was more than worth the effort. Since the Dec. 18 release of “Grandiloquent” on HBO, reviews from fans on social media have been rapturous. “A journey through Gen X childhood so many of us can understand,” one Threads user wrote. “I’ve never felt so seen, despite a lifetime of exhausting effort. I’ll be thinking about ‘Grandiloquent’ for a long time, thankful it exists and pissed I didn’t write it,” another added.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Clint Eastwood’s daughter says she’ll always remember her father for his ‘tender heart’</h4>
+                <p>Fox News contributor Joe Concha remembers the life and legacy of Oscar-winning actor Clint Eastwood after his death at age 96. On Wednesday morning, Alison took to Instagram and shared a single photo of her dad and acknowledged the "beautiful outpouring of love and kindness" from fans and friends in response to the sad news.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>How much are tickets to see JAY-Z and Beyoncé at the 2027 Super Bowl?</h4>
+                <p>Months after JAŸ-Z unofficially announced himself as the 2027 Super Bowl halftime performer, Entertainment Weekly shared through an unnamed source that his wife Beyoncé will be joining him at SoFi Stadium on Sunday, Feb. 14. And, if you’d like to join the world’s most decorated musical couple, you can snag Super Bowl 61 tickets as early as today. At the time of publication, the lowest price we could find on seats was $6,641 including fees on Vivid Seats. 100-level seats start at $10,542 including fees for fans hoping to get closer to the action. In addition to Beyoncé, Page Six reports that Alicia Keys and John Legend are also rumored to join the “99 Problems” rapper at the big game.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Robert Carradine's Family Reaches Settlement With UCLA in Wrongful Death Lawsuit</h4>
+                <p>Robert Carradine's family has reached a deal in their wrongful death lawsuit against the University of California ... 10 months after the actor died following a suicide attempt while under psychiatric care. According to court documents filed Tuesday, the two sides have reached a conditional settlement to resolve the entire case ... though the agreement still needs approval from the university's governing board on March 25 ... and the terms have not been disclosed. PEOPLE was the first to report on the settlement.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/2-Inside-a-_2.6-million-RV-that-expands-when-you-park.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Inside a $2.6 million RV that expands when you park</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>ravel expert Colleen Kelly joins 'Fox & Friends First' to share tips for surviving the Christmas and New Year's travel rush as AAA projects over 121 million Americans will travel. Kelly highlights tips for faster airport security, recommendations for packing a 24-hour carry-on survival kit and explains the best days to avoid weekend traffic. How much would you pay to avoid sleeping on your in-laws' pull-out couch this Christmas? For $2.6 million, you could pull into their driveway with your own king-size bed and heated floors. You could even get a massage on the way there, provided someone else does the driving. Now, I realize most of us don't have that kind of money sitting around. However, the idea of bringing the comforts of home along for the holidays seems to be catching on. An estimated 11.2 million Americans plan to travel by RV this Christmas, according to the RV Industry Association. That's an expected 60% jump over last year. Of course, there's traveling by RV, and then there's traveling in a luxury motorcoach that practically doubles in size when you park it. So, what exactly do you get when you spend more on an RV than many people spend on their homes? NEW! Free live CyberGuy class: Is Your New Tech Spying on You? 5 Ways to Fight Back Did you unwrap a new gadget over the holidays? Whether it’s a new phone, smart TV or fitness tracker, your favorite tech could be watching, listening and tracking more than you think. Join Kurt "CyberGuy" Knutsson Saturday, January 16, at 11 AM ET / 8 AM PT as he walks you through five easy ways to take back your privacy. No tech skills required! You’ll also get a free printable privacy checklist and access to the class recording. The 2027 LOKI Coach H3-45 is a $2.6 million luxury RV equipped with heated floors, a king-size bed and smart home technology. (Kurt "CyberGuy" Knutsson) Anyone who has priced a flight home for the holidays lately knows how quickly the costs can add up. Throw in a few nights at a hotel and suddenly hosting Christmas yourself starts sounding pretty appealing. Bradley Twait, founder of The Motorcoach Store, says rising travel costs have put traditional holiday trips out of reach for many families. Meanwhile, advances in RV technology give people more flexibility over when they leave and how long they stay.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>They’re top AI researchers. Their favorite AI no longer wants to help.</h4>
+                <p>Anthropic added restrictions on how helpful its chatbot Claude will be to users working on AI research, triggering backlash from researchers and entrepreneurs.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>A liberal coalition pledges to make 2028 candidates commit to AI regulation</h4>
+                <p>Unions and a conservation group are among the organizations that will press political contenders to back AI restrictions.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Insurance giant confirms data breach; is your info at risk?</h4>
+                <p>MetLife confirmed a data breach involving its U.S. group benefits portals but has yet to reveal how many people it affected. (Getty Images) One of the largest insurance companies in the country has confirmed a data breach, and you could have coverage through the company without even realizing it.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
