@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>FRIDAY, DECEMBER 25, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.nationalreview.com/images/scms/yu68q2re/production/e18bf384c743c63dbd836f989ce02897a81fb986-2057x1200.jpg?w=600" alt="Lead Story Image" class="news-photo">
+                <h3>God with Us</h3>
+                <p class="lead-summary"><strong class="drop-cap">O</strong> come, O come, Emmanuel,and ransom captive Israelthat mourns in lonely exile hereuntil the Son of God appear. The name “Emmanuel” — which comes down to us from the Hebrew and means God with Us — ought to shock us. It ought to stop us in our tracks. No idea, no concept, no ideology, no political program or philosophical worldview has done more to shape our world than the breathtaking thunderbolt, the astonishing power of the Incarnation. For 2,000 years, Christians have believed that at that first Christmas Day, “the Word was made flesh, and dwelt among us.” That this thing happened, here, on this fallen earth, in the little town of Bethlehem, in what was then a backwater of the Roman Empire, and that the Lord and creator of the universe was born to a young woman, wrapped in swaddling clothes, and then laid in a manger is of profound, inexpressible significance. The Scriptures teach us that these things happened in our own history, in the time of Caesar Augustus, while Quirinius was governor of Syria, and that the great events were witnessed by men and women indistinguishable from us. O come, O Branch of Jesse’s stem,unto your own and rescue them!From depths of hell your people save,and give them victory o’er the grave. That Christmas — Christ’s Mass, the celebration of the Nativity of Our Lord — has become all too secularized and far too treacly need not distract us from its true meaning: Why ought men believe that not only their brothers, and children, and friends, but their enemies have immense dignity, created in the very image of God? Why ought we to love those enemies and pray for those who persecute us? Why should we hope for peace on Earth and goodwill towards men rather than material gain or worldly domination? It is because God Himself came down from the heavens and shared our earthly bodies, our earthly sufferings. And He did this because He loved us — all of us. This reason — love — is why Christmas is more than sentimentality. It is more than the postcards, the gifts, and the stockings hung from the mantelpiece. Christmas is more than time with family or a break from work or the three NFL games scheduled for a Friday in December. Christmas is the hinge of our fate; it is the turning point of history; it is the moment of our emancipation from the chains of sin and the grave. O come, O Bright and Morning Star,and bring us comfort from afar!Dispel the shadows of the nightand turn our darkness into light.</p>
+                <p class="source-credit">— National Review</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Beloved supermarket Pathmark stages comeback with returns to 12 locations in 3 states — including NJ</h4>
+                <p>Pathmark is staging a comeback more than a decade after the beloved supermarket chain disappeared from much of the Northeast in the bankruptcy collapse of its parent company. A dozen former Save A Lot supermarkets across New Jersey, Pennsylvania and Delaware are being converted into Pathmark Daily stores — scaled-down versions of the sprawling grocery outlets that generations of bargain hunters frequented. The expansion comes just months after Pathmark returned to Long Island with the opening of its first smaller-format supermarket in East Meadow. Allegiance Retail Services, the New Jersey-based cooperative that owns the rights to the Pathmark name, announced the expansion Wednesday following a deal with Shawn and Susan Rinnier, the husband-and-wife team behind independent grocery operator Save Philly.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Check Your Stocking: Trump Imposes '100% Tariff' on This Type of Coal</h4>
+                <p>Children on Santa’s naughty list may be getting American-produced coal in their stocking Christmas morning, as President Donald Trump announced he would put a 100 percent tariff on “anthracite coal imports.” “I have just signed documents imposing a 100% Tariff on Anthracite Coal Imports that will make our coal mines BOOM, while at the same time providing additional National Security,” the president wrote on Truth Social on Thursday night. The announcement brought attention to a proclamation the president made on Monday, which said that the recommendation was made by Commerce Secretary Howard Lutnick.</p>
+                <p class="source-credit">— Townhall</p>
+            </div>
+            <div class="story-minor">
+                <h4>Trump’s Education Freedom Tax Credit Is The Greatest Evangelism Opportunity Of Our Lifetime</h4>
+                <p>America’s public schools are failing too many children academically and morally. President Trump’s new tax credit opens the door for Christian education to reach millions more families. For generations, Christians prayed for an opportunity to rescue children from the public education system, which is increasingly hostile to their faith and failing to provide the education they deserve. The opportunity is finally here in the form of President Donald Trump’s new Education Freedom Tax Credit, which will fundamentally change how American families educate their children starting in 2027. For millions of students trapped in failing public schools, it offers hope for a better education, a brighter future, and, even more important, the opportunity to encounter the Gospel.</p>
+                <p class="source-credit">— The Federalist</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/russian-tanks-kyiv.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Russia, Ukraine trade blame over drone strikes violating Christmas ceasefire</h3>
+                <p class="lead-summary"><strong class="drop-cap">R</strong>ussia and Ukraine trade accusations over violating a Christmas ceasefire as President Donald Trump pushes for a truce. The Heritage Foundation's Victoria Coates analyzes the conflict on 'Fox News Live.' The fragile holiday ceasefire in Ukraine appeared to unravel Friday after officials from both Russia and Ukraine reported front-line attacks that killed and wounded civilians. The first U.S.-brokered ceasefire is set to last from 11:01 p.m. Wednesday to 11:01 p.m. Friday, Christmas Day. Two more 48-hour pauses are scheduled for the New Year's holiday, from Dec. 31 to Jan. 2, and Orthodox Christmas, from Jan. 6 to Jan. 8. Children in traditional Ukrainian costumes, some wearing angel wings and carrying Christmas stars, gather outside St. Michael's Golden-Domed Monastery during Christmas celebrations in Kyiv, Ukraine, on Dec. 25, 2026. (AP Photo/Efrem Lukatsky) Ukrainian President Volodymyr Zelenskyy said Thursday that Russia used drones, artillery and firearms "along the line of contact and in front-line communities," but said Moscow held off on using long-range strikes.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Finland says it downed a suspected Russian cruise missile carrying explosives</h4>
+                <p>President Alexander Stubb blamed “Russia’s war of aggression against Ukraine” for spilling over into his country but said there was no indication it was a targeted attack on Finland.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>UAE investors exit Trump family crypto venture as congressional scrutiny looms</h4>
+                <p>The CyberGuy Kurt Knutsson joined 'Fox & Friends' to discuss his take on the Trump family getting involved in cryptocurrency and Apple getting the green light from the FDA to turn airpods into hearing aids. Emirati investors backed by UAE national security adviser Sheikh Tahnoon bin Zayed Al Nahyan have fully exited the Trump family's crypto venture, relinquishing two separate 49% stakes in its main crypto company and separate holding company, according to reports.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Celebrating Christmas in the Holy Land, in a church scarred by arson</h4>
+                <p>Taybeh, a Christian town in the Israeli-occupied West Bank, has become a target of intensifying violence by Jewish settlers. Residents say they live in fear.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fertz-sirianni.jpg?quality%3D90%26strip%3Dall%261798192804" alt="Lead Story Image" class="news-photo">
+                <h3>Furious Tony Gonzalez blasts Eagles over ‘disrespectful’ Zach Ertz snub: ‘Wife’s up in the stands’</h3>
+                <p class="lead-summary"><strong class="drop-cap">Z</strong>ach Ertz is set to become the Eagles’ all-time leader in receptions — one week too late. The 36-year-old tight end entered Thursday night needing one reception to pass Hall of Famer Harold Carmichael for the most receptions (589) in franchise history, but Ertz — who has played 10 of his 14 NFL seasons for the Eagles — strangely wasn’t given the opportunity to break the record in what was likely his final home game in Philadelphia. In a 17-13 loss to the Texans, Ertz recorded no catches, no targets and played just four snaps, prompting outrage from legendary tight end — and Amazon analyst — Tony Gonzalez.“On a Christmas [Eve] night, his wife’s up in the stands, we’re highlighting everything, and you can’t even throw him a simple, damn tight end screen pass in the first quarter?” Gonzalez said. “It makes no sense. It’s disrespectful to him, what he’s done for this organization, this whole city.” Tony Gonzalez shares his thoughts on Zach Ertz still being one reception away from breaking the Eagles’ all-time receptions record. #TNFonPrime pic.twitter.com/mF9uFpgL1E Ertz, who spent his first nine seasons in Philadelphia and was a key member of the franchise’s first Super Bowl win, hasn’t played a significant role in the offense since returning to the Eagles this season, making just 10 catches for 64 yards.Eagles coach Nick Sirianni made a point to get Ertz closer to the record two weeks ago, when the three-time Pro Bowler made five catches on the final drive of a 27-0 loss to the Colts. Ertz also had two receptions last week against the Seahawks.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Karl-Anthony Towns’ wife Jordyn celebrates $220M Knicks contract on one-year anniversary of their engagement</h4>
+                <p>Last Christmas Eve, Karl-Anthony Towns got down on one knee and asked Jordyn Woods to marry him. Woods took to Instagram to shout out her husband after the All-Star agreed to a four-year, $220 million contract extension with the Knicks. “Last Christmas Eve we got engaged!! This Christmas Eve he got another 4!!! So proud of him No one more deserving,” she wrote on her Instagram Story. Towns, 31, and Woods, 29, began dating in 2020 and got married in mid-August in Malibu, two months after Towns helped lead the Knicks to their first NBA championship in 53 years. Many of Towns’ teammates were in attendance at the star-studded affair along with celebs like Ben Stiller and Christine Taylor, Timothée Chalamet and Kylie Jenner, Justin and Hailey Bieber and Michael B. Jordan, among others.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Polymarket promo code NYPMAX1: Deposit $10, get $70 for Bills vs. Broncos</h4>
+                <p>The Post’s readers can use the Polymarket promo code NYPMAX1 to deposit $10 and get a $70 trading bonus for Christmas Day NFL action. The AFC’s top seed is up for grabs on Christmas Day when the Bills visit the Broncos in a rematch of last season’s divisional-round thrill. Buffalo is laying 3.5 points against a Denver team that has won and covered all six of its home games this season. Enter the Polymarket promo code NYPMAX1 when you sign up and deposit $10 to receive a $70 trading bonus. New users can use their $70 bonus to trade on Bills vs. Broncos or any NFL Week 16 action this week.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Packers vs. Bears prediction, props: Kyle Monangai stars in NFL Christmas showdown</h4>
+                <p>The Bears will welcome the Packers to Soldier Field in a massive Christmas Day rivalry game. If Green Bay wants any chance at taking down Chicago and staying in the NFC playoff race, it’s going to need to slow down the Bears’ run game, which is something they’ve had little success with as of late. The Packers have surrendered 167.2 rushing yards per game over their last five contests, including 241 rushing yards to the Rams and 246 to the Saints in consecutive games. The Bears rank sixth in the NFL with 135 rushing yards per game behind the two-headed attack of D’Andre Swift and Kyle Monangai.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fharry.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Yes, HBO’s controversial ‘Harry Potter’ TV show is an unnecessary cash grab: review</h3>
+                <p class="lead-summary"><strong class="drop-cap">H</strong>BO’s “Harry Potter” series is finally here — and it’s an unnecessary cash grab. The movies are beloved, and it’s too soon for a reboot (the eight films were released from 2001 to 2011). Everything about the show’s existence makes you wonder, “Why?” and the internet hasn’t been shy about shouting that. Unfortunately for the haters, it would be a lie to say that HBO’s “Harry Potter” is bad. It comes with more baggage than a 747, but the show is well-crafted, and frequently magical. Helmed by Francesca Gardiner (“Succession”) and reportedly marked with a $200 million price tag, the eight-episode first season is called “Harry Potter and the Philosopher’s Stone.” HBO has said the plan is one book per season; it’s already been renewed for Season 2. In case you’ve spent decades living in a cave: the plot follows British orphan, Harry Potter (Dominic McLaughlin). When he turns 11, Harry learns that he’s a wizard, attends Hogwarts School of Witchcraft and Wizardry, befriends Ron Weasley (Alastair Stout) and Hermione Granger (Arabella Stanton), and gets into an astounding number of deadly situations, for a school that supposedly has adult supervision. Some of it does feel repetitive from the films – and, that’s where the cynicism of this endeavor jumps out. The show doesn’t try anything new with the Great Hall aesthetic. They can’t, when there’s Potter merch and Broadway tickets to be sold!</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Clint Eastwood's son breaks silence following legendary actor's death</h4>
+                <p>Hollywood mourns Clint Eastwood as Gary Sinise honors the legendary actor and director who passed away at age 96. Speaking on 'Fox & Friends,' Sinise highlights Eastwood's historic cinematic contributions, including classic westerns and Oscar-winning films like 'Million Dollar Baby,' alongside his extensive advocacy work for American military veterans and families.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Pregnant 'Selling the City' star Jade Chan loses vision in left eye after NYC bleach attack, prosecutors say</h4>
+                <p>New York City Councilwoman Vickie Paladino joins 'Fox News Live' to react to a new FBI task force targeting violent subway crime after the fatal beating of Jacky Liang. She calls for changes to New York's youth offender laws and accuses Mayor Zohran Mamdani and Gov. Kathy Hochul of rejecting federal help.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>‘Cherry Pie’ star Bobbie Jean Brown says people were ‘repulsed’ after she traded Hollywood excess for Jesus</h4>
+                <p>Former video vixen Bobbie Jean Brown credits Jesus with breaking her addiction in ‘From Broken to Chosen,’ saying some people were repulsed by her faith. Bobbie Jean Brown has traded Hollywood excess for a newfound devotion to Jesus, a "180-degree turn" she says has left some people from her past flat-out "repulsed."</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/02/1200/675/meta-lawsuit-photo-1.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Android phones can now share photos with a simple tap</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>urt 'CyberGuy' Knutsson joins 'Fox & Friends Weekend' to discuss why 'dumb phones' and alternative devices may be a smarter choice for children. He reviews other smartphone alternatives designed to limit screen time. Google just made it easier to get those holiday photos before everyone heads home. With Android Tap to Share, you can now open a picture in Google Photos and touch two compatible phones together to start sharing it. You know how it goes. Someone takes a family photo you actually like and promises to send it to you. A week later, you're still waiting. Meanwhile, the one with your eyes closed made it into the family group chat before dessert. I'd happily take a shortcut to get the picture I want. But what if I have a private photo open when someone else's phone touches mine? NEW! Free live CyberGuy class: Is Your New Tech Spying on You? 5 Ways to Fight Back Did you unwrap a new gadget over the holidays? Whether it’s a new phone, smart TV or fitness tracker, your favorite tech could be watching, listening and tracking more than you think. Join Kurt "CyberGuy" Knutsson Saturday, January 16, at 11 AM ET / 8 AM PT as he walks you through five easy ways to take back your privacy. No tech skills required! You’ll also get a free printable privacy checklist and access to the class recording. Google's new Tap to Share feature lets you share pictures directly from Google Photos on compatible Android phones. (Photo by Marcus Brandt/picture alliance via Getty Images) As part of its December Android update, Google added a shortcut to Google Photos. Instead of searching for the other person's phone in a list, you can bring the two phones together. Quick Share handles the transfer once the other person accepts. You can also send a video or share a website link. And if you're exchanging phone numbers, you can choose which details to share from your contact card. An accidental bump won't give someone access to your photo library. However, if both Android phones are unlocked and you have a picture open in Google Photos, overlapping the phones could start a sharing request.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>The pros and cons of the four most popular web browsers</h4>
+                <p>Taking another look at the most popular browser options — Chrome, Edge, Safari and Firefox — might reveal useful features you’ve been missing.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Fox News AI Newsletter: Tech leaders' doomsday retreats</h4>
+                <p>DOOMSDAY PREP: Even as they race to sell the world into an AI-powered utopia, Silicon Valley's top leaders are quietly pouring millions of dollars into elaborate doomsday retreats and extraordinarily remote, off-the-grid estates. SMART MOVE? Kurt "CyberGuy" Knutsson raises privacy concerns over Amazon’s AI-powered smart glasses for delivery drivers and explains how Bank of America is using artificial intelligence to combat holiday shopping scams.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Holiday gifts that could quietly track you and your family</h4>
+                <p>Kurt "CyberGuy" Knutsson warned of worrying privacy clauses in smart devices in a recent episode of the "Beyond Connected" podcast. Maybe you're hoping to find a smart ring under the tree this year to help you get a better night's sleep. Or perhaps you're buying your spouse a smartwatch that can call for help after a fall. You might even be treating the whole family to a big-screen smart TV so everyone can enjoy their favorite movies at home. All thoughtful gifts. But some of the most popular tech gifts this holiday season can also reveal surprisingly personal details about your daily life.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
