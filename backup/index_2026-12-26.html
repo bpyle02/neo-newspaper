@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SATURDAY, DECEMBER 26, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/04/931/523/brown-jackson.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Japanese wallet theft, voting rights and gun bans: Justice Jackson's year of Supreme Court showdowns</h3>
+                <p class="lead-summary"><strong class="drop-cap">J</strong>ustice Ketanji Brown Jackson traded arguments with an RNC lawyer over an Arizona law mandating that voters prove their citizenship. The Supreme Court’s most junior justice appears to be fitting right in with her peers, spending much of 2026 irritating her ideological opponents with arguments they find ridiculous. Certain lines of interrogation and written opinions from Justice Ketanji Brown Jackson have drawn particular ire from conservative critics — just as those from Justices Samuel Alito and Clarence Thomas do from the left. Over the course of 2026, she levied arguments and asked questions in cases concerning the Trump administration’s attempt to restrict birthright citizenship, Arizona laws seeking to prevent noncitizen voting and constitutional challenges to restrictions on firearm ownership. During December oral arguments over Arizona’s documentary proof of citizenship requirements for voter registration, Jackson questioned whether the burden imposed on prospective voters could run afoul of federal law, given that some people may have difficulty producing the necessary documents. "What if a lot of people find it difficult to produce a single paper, that single paper is a passport or a birth certificate, what about that?" Jackson asked Principal Deputy U.S. Solicitor General Hashim Mooppan, who was defending the law. Ketanji Brown Jackson speaks on stage during the "Ketanji Brown Jackson on Lovely One: A Memoir" panel for The Atlantic Festival 2024 on Sept. 20, 2024. (Tasos Katopodis/Getty Images for The Atlantic) "In that context, it serves a very significant purpose," Mooppan said, referring to the document submission requirement in Arizona. "It’s saying something more than just ‘I say so,’ in that context, the burden on them doesn’t obviate the necessity of it." Justice Neil Gorsuch then chimed in, presenting Mooppan with a possible way to evaluate Arizona’s law. "I mean, to get a job in this country, you have to provide documentary proof, an I-9 form, could that be a potential standard against which we could measure these things?" the justice asked.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Hegseth touted a recruiting boom. Paying everyone is proving difficult.</h4>
+                <p>The cost of the Iran war and renewed interest in joining the military have taxed the Pentagon’s budget and fueled Democrats’ accusations of mismanagement.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Emma Watson celebrates major career milestone away from Hollywood</h4>
+                <p>Actress Emma Watson has added another degree to her résumé, celebrating her master’s in creative writing from the University of Oxford on Friday. Watson took to Instagram to share a photo of herself that was snapped for Impact magazine The Shift on the day she graduated. In the picture, she wore jeans and a white T-shirt, while holding a daisy as she posed in the field of grass. “Getting to come home, do this master’s and just be a student was a dream for me,” Watson wrote in the caption of her post. “Thank you to @theshiftison and everyone who made it possible, especially the students and teachers who so kindly and thoughtfully let me go about my business like everyone else. I appreciate you,” she continued.</p>
+                <p class="source-credit">— Https://pagesix</p>
+            </div>
+            <div class="story-minor">
+                <h4>New Jersey has some advice for America on how to keep costs down</h4>
+                <p>The average New Jersey property tax bill hit $10,570 last year. William Holmes wonders what possessed Gov. Mikie Sherrill to offer Congress lessons in affordability. New Jersey Governor Mikie Sherrill wants to cap your child care bill at 7% of your household income. She wants you to qualify for Medicare at 55. Sherrill inherited much of this mess. She chose to advertise New Jersey as a model for the rest of us. Less than a year into her first term, Sherrill sent New Jersey’s incoming congressional delegation a three-page memo in November urging Democrats in Washington to adopt what she calls “The New Jersey Model.” Before Congress takes her advice on affordability, it should take a look at a few bills from the Garden State.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/us-warship-cuba.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>US Navy warship spotted off Cuba on Christmas Eve as invasion fears mount</h3>
+                <p class="lead-summary"><strong class="drop-cap">R</strong>euters-verified video taken from a nearby boat captures the USS Hershel "Woody" Williams, a maritime staging and support ship, operating near Cuba. (Credit: Scott Sanfilippo/Reuters) A U.S. Navy warship was spotted off the coast of Cuba on Christmas Eve in a social media video verified by Reuters, fueling fears that the U.S. could soon launch a military incursion against the communist-led island. A passenger on a cruise ship recorded a video of the USS Hershel "Woody" Williams, an expeditionary mobile base that serves as a staging platform for helicopters and maritime security missions, passing by the coast of Cuba near Playa Covarrubias. The vessel was first spotted by cruise passenger Scott Sanfilippo and appeared to be carrying at least four MH-60 attack helicopters. The USS Hershel "Woody" Williams off the coast of Cuba on Dec. 24, 2026. (Scott Sanfilippo) TRUMP WEIGHS IN ON IRAN, CUBA DURING CHRISTMAS EVE REMARKS AFTER NORAD CALLS, WARNS TEHRAN 'BETTER BEHAVE' The Navy and U.S. Southern Command (SOUTHCOM) did not immediately respond to Fox News Digital's request for comment.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>A hobbyist says he has unlocked the mysteries of Russia’s ‘Doomsday Radio’</h4>
+                <p>For nearly 50 years, transmissions from frequency UVB-76 have fascinated radio enthusiasts. Now one hobbyist believes he has figured its purpose with the help of AI.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Finland says it downed a suspected Russian cruise missile carrying explosives</h4>
+                <p>President Alexander Stubb blamed “Russia’s war of aggression against Ukraine” for spilling over into his country but said there was no indication it was a targeted attack on Finland.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Russia launches deadly ballistic missile attack on Ukraine immediately after Christmas ceasefire ends</h4>
+                <p>First responders in Kyiv, Ukraine, survey damage from an attack that Russia launched immediately following the conclusion of a Christmas ceasefire. (Credit: APTN) The mayor of Ukraine's capital city of Kyiv reported Saturday a deadly "ballistic missile attack" by Russia around an hour after the conclusion of a Trump-brokered Christmas ceasefire.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fcrop-42840204.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Polymarket promo code NYPMAX1: Deposit $10, get up to $70 for Minnesota vs. UCF</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>irst-time prediction market users can apply the Polymarket promo code NYPMAX1 at sign-up and deposit $10 to get a $70 trading bonus. That promotion is perfect for college football fans looking to get the most out of bowl season. Saturday’s Cactus Bowl features a 6-6 Minnesota team facing a 6-6 UCF team, but the market has moved in one direction ahead of kickoff at Mountain America Stadium in Tempe. Polymarket users give UCF a 60 percent chance to emerge victorious but are split on the 3.5-point spread. Enter the Polymarket promo code NYPMAX1 when you sign up and deposit $10 to receive a $70 trading bonus. New users can use their $70 bonus to trade on Saturday’s bowl games or any other market on the day’s sports schedule during a busy time on the calendar. You can gain instant access to the Polymarket mobile app by using the Polymarket promo code NYPMAX1: The Polymarket promo is available to eligible new users who reside in Alaska, Alabama, Arkansas, California, Colorado, Connecticut, District of Columbia, Delaware, Florida, Georgia, Hawaii, Iowa, Idaho, Indiana, Kansas, Kentucky, Louisiana, Maine, Minnesota, Missouri, Mississippi, North Carolina, North Dakota, Nebraska, New Hampshire, New Jersey, New Mexico, New York, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Virginia, Vermont, Wisconsin, West Virginia, and Wyoming. Minnesota knocked off a Washington team that finished the season ranked 22nd in the country and an Iowa team that will be playing in the CFP quarterfinal against Notre Dame on New Year’s Day.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Onyx Odds promo code NYPOST: Spend $10, get $100 in bonus picks for James Madison vs. Pittsburgh</h4>
+                <p>The Onyx Odds promo code NYPOST allows new users to spend $10 and instantly get $100 in bonus picks, and it’s perfect for football fans who want to monetize their love for college football. Saturday’s slate is packed with five games and the Wasabi Fenway Bowl in Boston features James Madison and Pittsburgh going head-to-head at Fenway Park. Once new users have downloaded the app, they can create an account and use the Onyx Odds bonus code NYPOST, which gives first-time players the chance to spend $10 and get $100 in bonus picks instantly. Onyx Odds is an up-and-coming social sportsbook and prediction market space looking to grab the attention from the behemoths in the industry.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Rams’ Trent McDuffie shoulders blame for Christmas Day loss to Seahawks: ‘I let Rams Nation down’</h4>
+                <p>SEATTLE — Trent McDuffie was supposed to be the antidote to Jaxon Smith-Njigba. On Christmas night, even $124 million couldn’t buy the Los Angeles Rams a cure. After Smith-Njigba torched the Rams for 27 receptions, 354 yards and two touchdowns across three meetings last season, Los Angeles acquired McDuffie from the Kansas City Chiefs and rewarded him with a four-year, $124 million contract extension. For most of this season, McDuffie was worth every penny, establishing himself statistically as one of the NFL’s three best cornerbacks. But with the Rams’ season on the line Friday night at Lumen Field, the All-Pro cornerback looked decidedly mortal.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Fanatics Sportsbook promo code NYPOST26: Get up to $1,000 matched in FanCash for Marshall vs. Cental Michigan</h4>
+                <p>Using the Fanatics Sportsbook promo code NYPOST26 for the 68 Ventures Bowl allows college football bettors to get up to $1,000 matched in FanCash. Marshall will face Central Michigan at Hancock Whitney Stadium in Mobile, Ala., as each side looks to cap off its respective season with a win. New users can enter Fanatics Sportsbook promo code NYPOST26 at sign-up to get up to $1,000 matched in FanCash. This offer is available in the following states: Arkansas, Arizona, Colorado, Connecticut, District of Columbia, Iowa, Illinois, Indiana, Kansas, Kentucky, Louisiana, Massachusetts, Maryland, Michigan, Missouri, North Carolina, New Jersey, New York, Ohio, Pennsylvania, Tennessee, Virginia, Vermont, West Virginia, Wyoming.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/judi-dench-sparkle.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Judi Dench thought Clint Eastwood's phone call was a prank and nearly hung up on him</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>lison Eastwood says her father, Clint Eastwood, 96, is enjoying downtime in Carmel with family, though his kids still remind the Hollywood icon to relax. In the pages of her new memoir, "Is it too Late to Make a Run for it?" the 91-year-old actress shared stories from her childhood and early days in the industry as well as some funny moments with other Hollywood icons. From being told she would never make it as an actress, to a major role in the James Bond franchise, an Academy Award win and everything in between, Dench does not hold back in the memoir. The legendary actress detailed her decades-long career in her new memoir. (David M. Benett/Jed Cullen/Dave Benett/WireImage) Written in collaboration with her close friend, actor and director Brendan O'Hea, the book features conversations between the two, with O'Hea asking her questions and asking her to elaborate on her experiences. Dench almost missed out on working with Eastwood on "J. Edgar," after initially thinking his phone call was a prank. (Riccardo S. Savi/Getty Images) While discussing her experience directing plays for the Renaissance Theatre Company, Dench explained she doesn't think she is "cut out for it," unlike other actor/directors, such as Kenneth Branagh, John Neville and Clint Eastwood, all of whom she has worked with.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>‘The View’ has a liberal problem — 95% of 2026 political guests lefties, including El-Sayed, Mamdani and Talarico: study</h4>
+                <p>A jaw-dropping 95% of political guests on ABC’s Trump-hating yakfest “The View” this year were lefties, a new analysis found. Of the 103 guests who chatted politics during the critical midterm election year with “The View’s”  Whoopi Goldberg, Sunny Hostin and the rest of the lefty panel, 98 were liberals and a mere five were conservatives, according to a Media Research Center study provided exclusively to The Post. “Ninety-eight liberals to five conservatives in a midterm election year — even North Korean state television books a better debate,” said Media Research Center President David Bozell.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Former Nickelodeon star quit acting to 'do drugs freely': 'Is there an adult anywhere?'</h4>
+                <p>The ‘Kenan & Kel’ and ‘All That’ actor, who is starring in the holiday film 'All I Didn't Want for Christmas,' details his journey in becoming a youth pastor. Speaking with fellow child star Jay Anthony Franke on her podcast, "We're Still Here, Babe," the "The Secret World of Alex Mack" alum revealed why she left acting behind.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Knicks win it all, America parties for 250th, Taylor and Travis get hitched, and more: The best photos of 2026</h4>
+                <p>It was a year of champions, conflict and one very famous wedding. The Knicks won their first NBA title in 53 years, the World Cup came to the USA, and Taylor Swift married Travis Kelce at Madison Square Garden. Venezuelan leader Nicolas Maduro was captured by American forces, war broke out with Iran, Zohran Mamdani was inaugurated as mayor, and NASA made its historic return to the moon. These are the photos that captured 2026.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/1-BMW-design-team-helps-develop-stair-climbing-AI-wheelchair.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>BMW design team helps develop stair-climbing AI wheelchair</h3>
+                <p class="lead-summary"><strong class="drop-cap">K</strong>urt 'CyberGuy' Knutsson discusses Elon Musk's Neuralink Blindsight device, which aims to restore visual perception to people who are blind. He explains how the technology works and what regulatory hurdles remain. The same design studio behind some of BMW's vehicles is helping develop an AI wheelchair that could climb stairs and navigate uneven ground. An Arizona startup called PixelWerks recently unveiled plans for the PixelWerks One, an electric wheelchair that borrows some pretty clever engineering from the automotive world. If you've ever had to check whether a restaurant has a wheelchair-accessible entrance before making a reservation, you know how much freedom something like this could offer. What caught my attention, though, was the personal story behind it and what engineers have figured out how to do with the wheels. NEW! Free live CyberGuy class: Is Your New Tech Spying on You? 5 Ways to Fight Back Did you unwrap a new gadget over the holidays? Whether it’s a new phone, smart TV or fitness tracker, your favorite tech could be watching, listening and tracking more than you think. Join Kurt "CyberGuy" Knutsson Saturday, January 16, at 11 AM ET / 8 AM PT as he walks you through five easy ways to take back your privacy. No tech skills required! You’ll also get a free printable privacy checklist and access to the class recording. Arizona startup PixelWerks is developing an AI-powered electric wheelchair designed to climb stairs and navigate uneven terrain. (Kurt "CyberGuy" Knutsson) In October 2023, a motorcycle accident left Jeff Rice's nephew, Matt, paralyzed. As Rice spent more time with Matt and others who relied on mobility devices, he began questioning why wheelchairs hadn't kept pace with advances in automotive technology. That experience led Rice to co-found PixelWerks. Today, he's working with Designworks, BMW Group's design studio, to rethink what an electric wheelchair can do. Professional race car driver Robert Wickens has also joined the project as an ambassador. A 2018 IndyCar crash left Wickens with a spinal cord injury. He eventually returned to competitive racing using hand controls and even won a championship in 2023.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>She sold her likeness to an AI firm — then watched her bot go viral</h4>
+                <p>California dancer and actress Courtney Goffney on what it’s like to be the face of “Emma,” a viral AI avatar by Nuance Labs.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>The identity thief may be after your 401(k), not your credit card</h4>
+                <p>An AI-driven cyberattack targets state unemployment systems across Maryland, Missouri and Kansas, exposing sensitive personal data of thousands of applicants. Fox News co-host Charlie Hurt breaks down the massive holiday security breach and the threat to social security and banking information. Former executive director of CISA Bridget Bean explains who is protecting taxpayer data and how to defend against advanced threats.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.</h4>
+                <p>After years of breathless previews, ambitious corporate pronouncements and frustrating delays, Tesla is aiming to transform trucking. Will it work?</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
