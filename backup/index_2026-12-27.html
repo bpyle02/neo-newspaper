@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>SUNDAY, DECEMBER 27, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://www.theblaze.com/media-library/how-a-christmas-song-can-make-you-homesick-in-your-own-living-room.jpg?id=69022149&width=980" alt="Lead Story Image" class="news-photo">
+                <h3>How a Christmas song can make you homesick in your own living room</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>t the piano, Peter Rosenberger can control the tempo, the key, and the volume of a Christmas song. Where it takes the person listening is another story. There’s a warmth to those chords, a softness that seems to wrap itself around you. Yet tucked into that warmth is a certain wistfulness. Some of us grieve the Christmases we once had. Others grieve the Christmases we never had. Listen to the opening measures of “The Christmas Song,” written by Mel Tormé and Robert Wells, and you’ll hear what I mean. I suspect some of that wistfulness has less to do with the chords than with the memories they awaken. For some, it returns us to a childhood we’d give almost anything to revisit for just one afternoon. For others, to a childhood we spent years wishing had been different. Some of us grieve the Christmases we once had. Others grieve the Christmases we never had. And somewhere along the way, we discover we can be homesick at Christmas while sitting in our own living room. Those of us who serve as family caregivers may find ourselves missing someone who’s sitting in that very room with us. Ask the husband whose wife of 50 years no longer recognizes him. Ask the daughter preparing Christmas dinner from her mother’s handwritten recipes because the hands that wrote them can no longer prepare the meal. Here in our little Montana town, there’s a woman who tears up every time I play “I’ll Be Home for Christmas.” Her husband died many years ago. A few measures of a familiar song can span those years in a matter of seconds. I’ve learned over the years that I can control the tempo, the key, and the volume. I have no control over where a song takes someone. We have little idea what memories a familiar melody may have just kindled in the person standing in line ahead of us. If the person ahead of me needs an extra minute at the register, I can spare it. One of my wife Gracie’s favorite visitors is the exterminator. She hates bugs and mice with a passion. Sitting at the piano, throwing in a few of those wonderful Christmas chords, I watched his face as this woman who has sung for presidents sang just for him. It was an emotional moment for him. I have no idea where that song took him. You know you’ve left the bright lights of Nashville and adapted to rural Montana when you’ll happily perform for pest control. Last year, I think he killed a few extra mice after Gracie sang, just to show his appreciation.</p>
+                <p class="source-credit">— The Blaze</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Hamas Commander’s Memoir Wrecks Anti-Israel Lies About October 7 And Gaza</h4>
+                <p>For three years, Hamas’ cheering section on the campus quad and the activist Left has fed the world a fairy tale: October 7 was a military operation that got messy, the slaughter of civilians was a mishap, and every ruined home in Gaza is Israel’s doing. Now, a Hamas commander has shredded that script in a 400-plus-page book. His own bosses published it. The author is Hussein Fayyad, alias Abu Hamza, chief of Hamas’ Beit Hanoun Battalion. Israel announced his death in May 2024, only to admit eight months later that he was still breathing. His memoir, released December 14 by the terror group’s armed wing, was meant as a victory lap.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>Remember That Snitch Line Concord Set Up? Well...</h4>
+                <p>It’s creepy. It’s un-American. It’s what you’d expect from uber-liberal New England. Concord, Massachusetts wanted to establish a snitch line that would’ve been every neighborhood ‘Karen’s’ dream, but the plan is on hold after the inevitable blowback (via WGBH): Concord is hitting the brakes on plans to launch an anonymous bias and hate reporting form that has sparked community concerns and online pushback. The town’s Select Board voted Monday to pause implementation planning for the form, effectively reversing plans that the board approved on Nov. 30. The Select Board will meet again in January to discuss potential paths forward.</p>
+                <p class="source-credit">— Townhall</p>
+            </div>
+            <div class="story-minor">
+                <h4>‘Emily in Paris’ star reveals wellness trend caused mortifying poop emergency mid-performance</h4>
+                <p>“Emily in Paris” star Ashley Park recently shared an onstage mishap after partaking in a wellness trend from a decade ago. Playing a game of “Where’s the Lie” in a social media video for Elle Magazine, the 32-year-old shared three stories with her co-stars Lucien Laviscount and Lucas Bravo, two of which were false and one was true. The actress — who plays Mindy Chen on the Netflix series — told a story about calling out of a Broadway show because of what she dubbed “a coconut oil overdose.” “My Broadway debut was ‘Mamma Mia,’ and all the women were really into coconut pulling,” Park explained, discussing the trend of swishing oil for a healthier mouth and better breath.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2025/12/1200/675/taiwan-binoculars-china.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Why Taiwan matters to America's national security as experts weigh threats from China</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ormer Deputy National Security Advisor Victoria Coates joins ‘Sunday Morning Futures’ to discuss China’s military exercises in Taiwan, broader threats to U.S. national security and more. KAOHSIUNG, Taiwan: Some senior U.S. officials have pointed to 2027 as a potentially pivotal year for Taiwan’s security. The U.S. Intelligence Community’s 2026 Annual Threat Assessment, however, assessed that China had no plan to invade next year and no fixed timeline for doing so. The threat of a Chinese invasion nevertheless remains real. Following his meeting with China’s Xi Jinping during December’s G20 summit in Florida, President Donald Trump told Reuters that the two leaders spent little time discussing Taiwan. Analysts told Fox News Digital that the security of independently ruled Taiwan is essential to American interests because of the island’s semiconductor industry, strategic location and democratic system of government. Whether those interests justify sending Americans to war remains a harder question. Chinese President Xi Jinping and President Donald Trump arrive for dinner at the end of the G20 Leaders' Summit at Trump National Doral Miami on Dec. 15, 2026, in Doral, Florida.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Refusing to accept election defeat, Netanyahu stokes anti-Arab protests</h4>
+                <p>Benjamin Netanyahu has pledged to topple Israel’s new government led by Gadi Eisenkot. Critics say the former prime minister risks pushing the nation toward “civil war.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Thousands answer Netanyahu’s call to protest Israel’s new government</h4>
+                <p>At least 13 police officers were injured in clashes with protesters.  Some officials have raised alarm about Netanyahu’s refusal to accept the election results.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Zelenskyy accuses Russia of deadly overnight strikes on energy and residential targets, looks to 'response'</h4>
+                <p>Ukrainian President Volodymyr Zelenskyy reported Russian missile attacks in Kyiv and the frontline city of Zaporizhzhia just after the Trump admin’s brokered Christmas truce with Russia ended. Russia claimed it intercepted over 80 Ukrainian drones after the ceasefire’s end.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fcrop-42782443.jpg?quality%3D90%26strip%3Dall" alt="Lead Story Image" class="news-photo">
+                <h3>Fanatics Sportsbook promo code NYPOST26: Get up to $1,000 matched in FanCash for Patriots vs. Jets</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he Fanatics Sportsbook promo code NYPOST26 for Patriots vs. Jets in Week 16 allows NFL bettors to get up to $1,000 matched in FanCash! The Patriots are coming off a huge win on the road in Kansas City and will look to replicate their success at MetLife Stadium against the Jets. Oddsmakers have the Jets, also coming off a win last week, listed as two-point favorites at home against the Pats. New users can enter Fanatics Sportsbook promo code NYPOST26 at sign-up to get up to $1,000 matched in FanCash! This offer is available in the following states: Arkansas, Arizona, Colorado, Connecticut, District of Columbia, Iowa, Illinois, Indiana, Kansas, Kentucky, Louisiana, Massachusetts, Maryland, Michigan, Missouri, North Carolina, New Jersey, New York, Ohio, Pennsylvania, Tennessee, Virginia, Vermont, West Virginia, Wyoming. The Patriots have soldiered on through injuries all season and their game-winning drive against the Chiefs was massive for their chances of making the playoffs. With the win, the Pats put themselves in position to make the playoffs, moving up to the No. 7 seed entering Week 16. New customers in AR, AZ, CO, CT, DC, IA, IL, IN, KS, KY, LA, MA, MD, MI, MO, NC, NJ, NY, OH, PA, TN, VA, VT, WV, WY. Apply promotion in bet slip and place a $1+ cash wager (min odds -200) daily for 10 consecutive days starting day of account creation. FanCash rewards will equal the qualifying wager amount (max $100 FanCash/day). FanCash issued under this promotion expires at 11:59 p.m. ET 7 days from issuance. Terms, incl. FanCash terms, apply—see Fanatics Sportsbook app.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Novig promo code NYPOST: Deposit $10, get $50 in trade credits for Browns vs. Ravens</h4>
+                <p>New prediction market traders can apply the Novig promo code NYPOST at sign-up and deposit $10 to get $50 in trade credits for a huge Sunday NFL slate. The Cleveland Browns find themselves outside of the NFL playoff picture and head to Baltimore to face the Ravens in a huge AFC North clash. New traders will unlock $50 in trade credits by entering the Novig promo code NYPOST during sign-up. This trading value is eligible for any sporting events on the schedule, including NBA, NFL, college football, college hoops and whatever else is happening in the sports world. Novig is available in the following locations: Alaska, Arkansas, Florida, Georgia, Hawaii, Illinois, Indiana, Iowa, Kansas, Kentucky, Maine, Massachusetts, Minnesota, Missouri, Nebraska, New Hampshire, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, South Carolina, South Dakota, Texas, Vermont, Virginia, Washington, D.C., Wisconsin and Wyoming.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Betr Picks promo code NYPBONUS: Get up to a $100 deposit match, plus a bonus entry for Panthers vs. Steelers</h4>
+                <p>The NFL Week 16 slate will have serious postseason implications and the Betr promo code NYPBONUS allows users to get up to a $100 bonus match and bonus entry up to $50 for a loaded day of football action. The Steelers host the Panthers in a must-win game for a Pittsburgh team that hasn’t won in back-to-back weeks and is in jeopardy of falling out of the playoff picture. The Betr Picks promo code NYPBONUS can be applied when signing up for Betr Picks, whether you’re entering to play college football bowl games, College Football Playoff games, NFL Week 16 matchups or any other market on the platform.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Polymarket promo code NYPMAX1: Deposit $10, get $70 for Buccaneers vs. Falcons</h4>
+                <p>NFL traders can use the Polymarket promo code NYPMAX1 to deposit $10 and get a $70 trading bonus for Buccaneers vs. Falcons. New prediction market users can place trades on game lines, player props and plenty more for this NFC South contest. Enter the Polymarket promo code NYPMAX1 when you sign up and deposit $10 to receive a $70 trading bonus. New users can use their $70 bonus to trade on Bucs vs. Falcons or any other football game on this week’s schedule. You can gain instant access to the Polymarket mobile app by using the Polymarket promo code NYPMAX1: The Polymarket promo is available to eligible new users who reside in Alaska, Alabama, Arkansas, California, Colorado, Connecticut, District of Columbia, Delaware, Florida, Georgia, Hawaii, Iowa, Idaho, Indiana, Kansas, Kentucky, Louisiana, Maine, Minnesota, Missouri, Mississippi, North Carolina, North Dakota, Nebraska, New Hampshire, New Jersey, New Mexico, New York, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Virginia, Vermont, Wisconsin, West Virginia, and Wyoming.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/ben-napier-erin-napier-farm.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>HGTV star Ben Napier says two habits help him maintain nearly 100-pound weight loss</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he HGTV star joked it’s hard to maintain his weight loss with a wife who cooks delicious suppers for the family. HGTV star Ben Napier is sharing how he maintains his weight loss, three years after starting the journey. During a recent interview with Fox News Digital, the 43-year-old reality star and his wife, Erin Napier, discussed the upcoming new episodes of their hit show, "Home Town," as well as Ben's journey with his weight. "I had shoulder surgery, and it was a pride situation because when you're a really big guy, as long as you have like big shoulders and big arms and all, it's all right. You're like, I'm big, but I'm big everywhere," he shared about why he started losing weight in the first place. Ben explained that after his 2023 surgery, he was told he couldn't lift weights or carry anything over his head. He said this led him to "start noticing, like, man, my shirts are getting loose in the shoulders," but that they were also getting "tight in other places," noting that he "didn't like that balance." Ben shared how he has managed to maintain his weight loss.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>How an author built a kid-lit empire with harrowing historical tales</h4>
+                <p>You wouldn’t expect tales of the Great Molasses Flood of 1919 or the destruction of Pompeii to make for the sort of reading material that tweens — the age group said to be obsessed with Sephora and TikTok — can’t get enough of. But the “I Survived” books, each of which tells the fictionalized story of a kid facing a real historical event, might as well be right up there with squishy toys when it comes to the younger reading set. Twenty-six “I Survived” titles, from the original chapter books to graphic novel adaptations, have been published to date. There are 62 million of the books in print and they’ve been translated into a dozen languages.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Riley Green has a blunt message for anti-hunting critics leaving nasty comments on his posts</h4>
+                <p>Carly Pearce called Riley Green ‘a great storyteller’ and said he was ‘the only person' for the song, 'If I Don't Leave I'm Gonna Stay.' During an appearance on Bert Kreischer's podcast, "Bertcast," the country singer opened up about the backlash he receives for recreational hunting and had a blunt message for the people leaving nasty comments on his social media posts.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Sex, murder and madness: Why ‘I, Claudius’ remains the ultimate tale of ancient Rome</h4>
+                <p>Lord Byron is remembered less for his innovations in verse than for his devotion to debauchery. T.S. Eliot’s estate is no waste land after his posthumous gig as lyricist for Andrew Lloyd Webber’s “Cats.” And Robert Graves, fine poet that he was, will be remembered for his 1929 autobiography, “Goodbye To All That” and a pair of swords ’n’ sandals novels from the mid-1930s, “I, Claudius” and “Claudius the God,” recently reissued in a beautiful set by Everyman Modern Classics. Graves’s Claudius is one of the great fictional creations, though Graves, who scraped the Roman histories for every detail, insisted it was all true, apart from the bits he made up.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/iPhone-Photo-1_001.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Your iPhone just got smarter with 5 new Siri tricks</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>martwatch technology triggers new privacy concerns as Apple introduces its AI-powered 'Live Rewind' feature. Tech expert Kurt Knutsson, 'The CyberGuy', explains how the tool transcribes the last 15 seconds of spoken audio on demand. Knutsson addresses fears of constant background recording and highlights what users need to know about their data security. Apple just gave Siri the ability to tackle some of those tedious tasks you probably keep putting off. With the release of iOS 27.3 on December 14, you can now ask Siri to organize an entire vacation's worth of photos. You can even have it move up to 1,000 emails at once. Personally, I'd love to know how many hours of my life I've spent sorting through emails I could have handled with one voice command. Apparently, Apple has been thinking along those same lines. The latest update also gives Siri greater access to information inside your favorite Apple apps. That includes the ability to help you reschedule a meeting or find out how well you've been sleeping. However, there's a catch. Even if your iPhone can download iOS 27.3, you may miss out on these new Siri tricks. NEW! Free live CyberGuy class: Is Your New Tech Spying on You? 5 Ways to Fight Back Did you unwrap a new gadget over the holidays? Whether it’s a new phone, smart TV or fitness tracker, your favorite tech could be watching, listening and tracking more than you think. Join Kurt "CyberGuy" Knutsson Saturday, January 16, at 11 AM ET / 8 AM PT as he walks you through five easy ways to take back your privacy. No tech skills required! You’ll also get a free printable privacy checklist and access to the class recording. Apple's iOS 27.3 update expands Siri's capabilities, allowing users with compatible iPhones to organize photos, manage emails and access health data. (Marcin Golba/NurPhoto via Getty Images) Apple requires an iPhone that supports Apple Intelligence to take advantage of the new Siri AI capabilities. Here are the models that qualify. Unfortunately, if you own a standard iPhone 15 or iPhone 15 Plus, you'll miss out on these AI features. Apple also continues to label Siri AI as a beta feature, so you may occasionally encounter mistakes. Also, Apple places daily usage limits on some Siri AI features, although certain iCloud+ plans offer expanded access.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Reorient how you handle all of the tabs open in your browser</h4>
+                <p>Apple's Safari is the latest browser to offer the option of stacking your tabs vertically on the left.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Blood test giant's data breach exposes 2.45 million patients</h4>
+                <p>The 'CyberGuy' Kurt Knutsson warns travelers of a major third-party data breach targeting Booking.com customers that potentially exposes sensitive passport and ID information. While Booking.com states its internal systems remain safe and secure, the breach highlights ongoing cybersecurity risks for online travel agencies.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
