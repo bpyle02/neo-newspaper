@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>MONDAY, DECEMBER 28, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/marco-rubio-donald-trump-jd-vance-outside.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Vance misses second major Trump military briefing in a year after Cuba strikes while Rubio flanks Trump</h3>
+                <p class="lead-summary"><strong class="drop-cap">P</strong>resident Donald Trump tells Fox News that U.S. stealth fighter jets dropped 32 precision guided bombs on weapons production facilities across Cuba without facing fire. Meanwhile, Secretary of State Marco Rubio is holding direct talks with Cuban leadership to contain the situation as the U.S. military remains on alert. #FoxNews #Cuba #Trump Vice President JD Vance was noticeably absent from the spotlight during and after President Donald Trump’s targeted strike on a military facility in Havana Harbor, Cuba, on Monday. Vance and Secretary of State Marco Rubio — who stood beside Trump at Mar-a-Lago around 10 a.m. ET — are both seen as top contenders to lead the GOP in 2028. Vance is more skeptical of foreign intervention than the more hawkish Rubio, and Monday marked the second time in a year he missed the announcement of a major U.S. military operation. A source familiar with the situation said Vance was kept fully apprised of the strikes and the preparations for them, while adding that Cuba has not been an arena where Vance has been particularly involved. Cuba's President Miguel Diaz-Canel waves a national flag during celebrations marking the victory on the 65th anniversary of the Bay of Pigs invasion in Havana on April 16, 2026. (Adalberto Roque/AFP via Getty Images) Instead, Vance has spent much of 2026 focused on other high-profile portfolios, including leading diplomatic outreach to Iran and overseeing the administration’s task force targeting fraud in Democratic-led states. The vice president does not have any issues with the strikes, given their extremely limited nature, the source told Fox News Digital. Vance’s absence at Mar-a-Lago can also be attributed to the fact that his departure from Ohio would have been a last-minute recorded movement that could have compromised the security and secrecy of the operation, the source said. The White House and Vice President JD Vance’s office did not immediately respond to Fox News Digital’s request for comment. Vance is expected to join Trump in Palm Beach later Monday, and Air Force Two was reported on flight radar applications departing Hebron, Kentucky — across the river from Vance’s home state of Ohio — and heading southward on Monday morning.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Delta Flight Dodges Midair Collision As Private Jet Drops Into Its Path</h4>
+                <p>A Delta flight carrying 111 people narrowly avoided a disaster over the weekend after a private jet flew into its airspace without permission from air traffic controllers. Delta Flight 2970 was an Airbus A220 headed to Dallas-Fort Worth from Minneapolis on Sunday when a private Cessna Citation CJ3 cruising 1,000 feet above it suddenly encroached on the plane. The Delta flight was traveling southwest above Kansas at around 38,000 feet, with the private jet at 39,000 feet around the same time, the Daily Mail reported. According to flight tracking data, the private jet descended toward the Delta jet’s altitude in under two minutes. The Delta flight then quickly climbed to more than 38,800 feet before eventually returning to 38,000 feet. An analysis of the data showed the two planes were separated vertically by around 700 feet and horizontally by roughly a mile and a half, the outlet reported.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>Democrats press Lutnick on TikTok money shifted to Trump projects</h4>
+                <p>Democratic senators say Commerce Secretary Howard Lutnick must explain how money from TikTok’s settlement with the U.S. was shifted to the president’s construction projects.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Apple gave iPhone users a huge Christmas gift — here's what's inside</h4>
+                <p>Christmas came with plenty of new iPhones and Apple Watches stacked under the tree with care. As you admire your shiny new iPhone and power it on for the first time, you’ll find a sweet surprise waiting inside — a host of new features ushered in with the latest versions of iOS. Plus, there's likely more to love on the horizon for Apple Watch. Apple gave users one big gift in the 12 days before Christmas. The company released a significant update for its mobile operating systems, bumping the official version number up to 27.3. The iOS update was especially packed with goodies. Apple Health got a big upgrade in iOS 27.3, ushering in the app’s first major redesign since iOS 13 in 2019. Technically, the new Health app was supposed to arrive in iOS 27.2, but Apple needed a couple more months to tighten things up, and I personally think the wait was worth it.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/08/1200/675/trump-rubio-maduro-fox-news.png?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>US launches military operation in Cuba after months of Trump pressure on communist regime</h3>
+                <p class="lead-summary"><strong class="drop-cap">P</strong>resident Donald Trump tells Fox News that U.S. stealth fighter jets dropped 32 precision guided bombs on weapons production facilities across Cuba without facing fire. President Donald Trump ordered a U.S. military operation against Cuba Monday morning, following months of escalating economic and diplomatic pressure aimed at forcing fundamental change on the communist-run island just 90 miles from Florida. "At my direction, the United States Military and the United States Southern Command have launched a precision strike against Cuba to eliminate its offensive drone and missile program, which program is significant," Trump wrote on Truth Social. "We have destroyed the Military Facility and Naval Shipyard in the Port of Havana, which is where the Cuban Regime has been building, assembling, and testing various attack drones, both amphibious and aerial, that could directly threaten the United States." Trump told Fox News that 32 bombs hit Cuban targets and Secretary of State Marco Rubio was speaking with Cuban officials following the strike. "They have serious weapons on that island which are now deleted from the world," Trump said of Havana’s military arsenal. "They had a lot of torpedoes and big ones."Every bomb hit its target ... we flew right over the island," he added.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Pope Leo XIV welcomes a fluffy white dog to the papal court. Meet Max.</h4>
+                <p>The Vatican confirmed the dog’s arrival and said he is being cared for by nuns who live at the papal apartments.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Christmas Day travelers stranded hundreds of miles from destination after airport curfew derails flight</h4>
+                <p>Fox News correspondent Natalie Chuck discusses massive post-Christmas travel disruptions as winter storms trigger flight delays and cancellations. Chuck interviews frustrated passengers dealing with lost luggage and rescheduled plans. A Christmas Day flight was moments away from landing in Sydney, Australia, when a strict airport curfew forced the plane carrying 180 people to turn around and fly hundreds of miles in the opposite direction.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>At 98, he set a world record by doing 25 push-ups</h4>
+                <p>Bill Kober said the first 20 push-ups were easy. The last five? Not so much.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-ffuujrqoo-1798484014188.jpg?quality%3D90%26strip%3Dall%261798466029" alt="Lead Story Image" class="news-photo">
+                <h3>Warriors call out Timberwolves’ bizarre defensive tactic: ‘What is this?’</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he Warriors got the victory over the Timberwolves Sunday, but Minnesota might have won the most viral moment from the matchup. LaMelo Ball and Jaden McDaniels were seen holding hands on the sides of the lane while the Warriors shot a free throw. The maneuver raised questions about its legality, as NBA rules prohibit players from extending their arms to impede an opponent’s progress. The unorthodox technique was comical to many fans, while others felt the tactic was unnecessary. Nevertheless, Golden State got the last laugh with a 105-104 win Sunday night. Ball specifically was criticized after the matchup for his performance in the closing moments of a narrow game. The young Minnesota star, who was traded to Minnesota in a stunning offseason deal, drew criticism for his questionable shot selection and undisciplined defense down the stretch. Sunday’s matchup also marked Jonathan Kuminga’s first return to Chase Center since being traded by Golden State. Warriors rookie Yaxel Lendeborg, who also went viral for mocking Kuminga over an apparent flop, ultimately got the last laugh against Minnesota. He lifted the Warriors to a win after being down four points with less than a minute remaining. Lendeborg hit a clutch three, blocked a shot from Ball, and made two free throws to give Golden State the lead. Our community is about connecting people through open and thoughtful conversations. We want our readers to share their views and exchange ideas in a safe space.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Rams dealt another injury blow before must-win Buccaneers showdown</h4>
+                <p>The Los Angeles Rams received a much-needed Christmas gift on Saturday after they got nothing but a stocking full of coal in Seattle. Unfortunately for the Rams, it doesn’t appear that wide receiver Davante Adams will be healthy enough to help them capitalize on that gift. Rams’ head coach Sean McVay revealed on Monday morning that Adams is unlikely to play against the Tampa Bay Buccaneers on Sunday even as Los Angeles clings to improbable playoff hopes. “Probably not quite there yet, based on how last week had gone. But we’ll see,” McVay said. “I think it’s less likely, than likely he’ll be available.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>USC in danger of losing $2M defensive star after breakout season</h4>
+                <p>The USC Trojans could be without the crown jewel of their historic 2026 recruiting class when they take the field on New Year’s Eve against Ole Miss in the Las Vegas Bowl. Star freshman defensive end Luke Wafle is reportedly not with the Trojans’ team and is considering transferring to a different school, despite being under contract, per ESPN’s Pete Thamel. According to Thamel, Wafle signed a two-year contract that includes a provision giving USC the option of whether to place him in the NCAA transfer portal, similar to the contract the University of Washington employed with quarterback Demond Williams last year.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Polymarket promo code NYPMAX1: Deposit $10, get $70 for Giants vs. Lions on ‘Monday Night Football’</h4>
+                <p>New prediction market traders can use the Polymarket promo code NYPMAX1 and deposit $10 to get a $70 trading bonus for “Monday Night Football” to close out a wild NFL Week 16 schedule. The Lions have been one of the best teams in the NFL after a slow start and they’ll get a strong test from the Giants who are seeking to take the NFC East title for the first time since 2011. Enter the Polymarket promo code NYPMAX1 when you sign up and deposit $10 to receive a $70 trading bonus. New users can use their $70 bonus to trade on NFL games or any other market on tonight’s sports schedule, which includes numerous NBA, NHL and college hoops offerings.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/dave-keuning-emilie-keuning.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>The Killers’ Dave Keuning’s wife says home invasion left her 'completely wheelchair-bound' for eight weeks</h3>
+                <p class="lead-summary"><strong class="drop-cap">F</strong>ox News correspondent Christina Coleman reports on a home invasion at the Los Angeles residence of 'The Killers' guitarist Dave Keuning, where his wife suffered fractures in her knee and both feet after jumping from a second-story window with their 3-month-old baby. Emilie Keuning, wife of The Killers' guitarist Dave Keuning, is speaking out about what she calls the "hardest year" of her life following a terrifying home invasion that left her "completely wheelchair-bound" while caring for her newborn daughter. "From Odette’s arrival at just 29 weeks via a crash C-section and two months in the NICU, the loss of my grandmother, to Dave’s stroke and a home invasion that left me completely wheelchair-bound for eight weeks with a newborn. All in the span of 3 months," Emilie wrote on Instagram last week alongside a series of photos. "Life tested us in ways we never could have imagined." She added that the couple is closing out 2026 with Dave "undergoing heart surgery next week to close two holes in his heart, hopefully protecting him from any future strokes."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>From ex-Prince Andrew’s arrest to Harry and Meghan’s ‘royal cosplay’: The biggest royal shockers of 2026</h4>
+                <p>Andrew Lownie, author of "Entitled," argues Andrew Mountbatten-Windsor worsened his own crisis and believes new Epstein-related details could still emerge. Between a historic royal arrest, a surprise U.K. encore from the Sussexes, and the Princess of Wales conquering both three mountains and ratings, the British monarchy spent the year dodging plot twists.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>'Making the Band' star dead at 50</h4>
+                <p>Sieradzan said his wife of 17 years died "very peacefully, pain-free and, I believe, in acceptance," after a six-year battle with cancer. She was a backup singer for Justin Timberlake, Rihanna, Robbie Williams, Alicia Keys, Drake, Aaliyah and Demi Lovato, according to her website.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/tensor-robocar-self-driving.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Self-driving car with disappearing steering wheel enters production</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he National Highway Traffic Safety Administration (NHTSA) is scrutinizing robotaxi safety, documenting multiple instances of autonomous vehicles driving into active emergency scenes and blocking first responders. NHTSA states an AV that cannot safely interact with first responders poses a danger to the public. They will meet with robotaxi developers this month to discuss solutions. A self-driving car with a disappearing steering wheel has officially entered production. The electric vehicle can even tuck away its accelerator and brake pedals, giving you more room to stretch out while it handles the driving. When I first told you about the Tensor Robocar in 2025, the Silicon Valley startup had just unveiled its plans to sell a self-driving car you could actually own. A little more than 15 months after its unveiling, the first production models have rolled off the assembly line. Tensor partnered with Vietnamese automaker VinFast to manufacture the vehicles at its factory in Hai Phong, Vietnam. Production began Nov. 28, 2026. Tensor told CyberGuy it expects the first U.S. deliveries in early 2028. Oh, and when you're done using your car for the day, it could eventually go out and earn you some money. NEW! Free live CyberGuy class: Is Your New Tech Spying on You? 5 Ways to Fight Back Did you unwrap a new gadget over the holidays? Whether it’s a new phone, smart TV or fitness tracker, your favorite tech could be watching, listening and tracking more than you think. Join Kurt "CyberGuy" Knutsson Saturday, January 16, at 11 AM ET / 8 AM PT as he walks you through five easy ways to take back your privacy. No tech skills required! You’ll also get a free printable privacy checklist and access to the class recording. The Tensor Robocar can drive itself in approved areas while its steering wheel and pedals fold out of sight. (Tensor) Most of us have gotten used to adjusting our steering wheels. How about making one disappear altogether? Tensor worked with automotive safety company Autoliv to develop a steering wheel that folds into the dashboard. The accelerator and brake pedals also retract, opening up the space in front of the driver's seat.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Returning a gift? One wrong call could cost you thousands</h4>
+                <p>FOX Business contributor Lou Basenese discusses the post-Christmas return rush. Basenese also breaks down a financial initiative by Brad Gerstner, who is pledging up to $1 million in child Trump accounts to help invest in young Americans. Now that Christmas is behind us, have you gotten around to returning those gifts you don't want? Or are they still sitting in the back seat of your car, waiting for you to make that trip to the store? Maybe you've already dropped off a few returns and keep checking your credit card account to see if your money has made its way back. I always find it interesting how a purchase can show up on my credit card almost immediately, yet getting my money back can take days.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
