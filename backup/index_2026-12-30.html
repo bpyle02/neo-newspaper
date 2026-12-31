@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>WEDNESDAY, DECEMBER 30, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://media.townhall.com/cdn/hodl/2025/304/1f16fb0e-ed34-40b5-8259-7bafb20aa0cf.jpg" alt="Lead Story Image" class="news-photo">
+                <h3>Why Cuba, Venezuela, Iran, Panama, Greenland? This Navy Captain Says It's All About China.</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>lmost immediately after the Trump administration carried out precision strikes against the Cuban regime, questions and criticism began pouring in. Some of that was to be expected from the Left, but increasingly, even voices on the Right have begun questioning President Trump's peace-through-strength foreign policy, falling back on the kind of isolationist thinking long associated with the libertarian Right: the idea that the United States has no business confronting foreign adversaries unless it is directly attacked first. But this all misses the bigger picture. The confrontations with Cuba, Iran, Venezuela, and other hostile regimes are not just about dealing with each country's individual threat to American interests. They are part of a much larger effort to reshape the geopolitical landscape and weaken the influence of the one country that poses the greatest long-term challenge to the United States. According to Morgan Murphy, a Navy Reserve captain and former national security adviser to Sen. Tommy Tuberville (R-AL), these efforts are ultimately about confronting America's greatest adversary: China. Why Cuba? Why Panama, Venezuela, Iran, Greenland? It's all about China. Clear the board, choke the fuel, and win a war before it begins. This is no farrago of forever wars. It's peace through strength. https://t.co/ACAr0Vpn2g "Why Cuba? Why Panama? Venezuela? Iran? Greenland? To the untrained eye, these conflicts might not seem connected, but they are," Murphy said in a video posted on social media. Start with Cuba. China gained a foothold there during the Biden administration and has intelligence sites on the island, 90 miles from Florida. The president is eliminating the closest threat to the American homeland. Panama. The Chinese ran ports at both ends of the canal. In January, under American pressure, Panama's Supreme Court threw out its concession and ended that threat. Venezuela. In January, Trump captured Maduro and ended China's oil discount from his socialist regime. The world's largest oil reserves are now under American control. Iran. China bought roughly 90% of the oil Iran exported, often $8 to $10 a barrel below market. Today, a US naval blockade has cut Iran's seaborne crude exports to zero. Greenland. In September, America, Denmark, and Greenland signed a deal letting the US expand its bases and block outside powers from military footholds and sensitive investment. Put it together and we deter war with China altogether.</p>
+                <p class="source-credit">— Townhall</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Report: Smuggling, Identity Theft, And Fraud Are Routine For Illegal Aliens</h4>
+                <p>With the current effort to prosecute ICE officer Jesus Ochoa for shooting armed agitator Alex Pretti in self-defense, it is clear that curtailing deportation efforts will be at the top of the Democrats’ agenda when they take office next month. By convicting Ochoa of second-degree murder, Democrats hope to make an example of him and send a message to other ICE officers caught in difficult situations. If he is convicted, it would discourage other officers from taking action against illegal immigrants who resist deportation or activists obstructing operations. Part of the plan will also include repeating the popular narrative among leftists that “No Human Being Is Illegal” and that illegal immigration is a victimless crime. They will paint a picture of the struggling mother or hardworking father who is escaping the absolute misery of their home country by innocently crossing the border, finding work that Americans won’t do, and making a home for their children in the U.S.</p>
+                <p class="source-credit">— The Federalist</p>
+            </div>
+            <div class="story-minor">
+                <h4>Date Set For America’s Top AI Leaders To Face Democrat Grilling In New Congress</h4>
+                <p>“The American people want Congress to establish rules of the road for AI, and we are ready to deliver strong, enforceable guardrails.” The heads of five of the country’s biggest technology companies are set to appear before Congress in February, giving Democrats an early opportunity to press the artificial intelligence industry on safety, competition, and the need for federal regulation. Elon Musk of xAI, Sam Altman of OpenAI, Dario Amodei of Anthropic, Sundar Pichai of Google, and Mark Zuckerberg of Meta have agreed to testify before the House Energy and Commerce Committee on February 9, incoming committee Chairman Frank Pallone Jr. (D-NJ) announced Tuesday.</p>
+                <p class="source-credit">— Daily Wire</p>
+            </div>
+            <div class="story-minor">
+                <h4>Trump speaks with Putin as Russia and Ukraine begin massive New Year prisoner swap</h4>
+                <p>Ukrainian President Volodymyr Zelenskyy reported Russian missile attacks in Kyiv and the frontline city of Zaporizhzhia just after the Trump admin’s brokered Christmas truce with Russia ended. Russia claimed it intercepted over 80 Ukrainian drones after the ceasefire’s end.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/08/1200/675/kim-jong-un-sinuiju-greenhouse-farm.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Trump’s Cuba strikes fuel Kim Jong Un’s case for expanding North Korea’s nuclear arsenal</h3>
+                <p class="lead-summary"><strong class="drop-cap">U</strong>.S. military strikes against Cuba's drone and missile program trigger diplomatic fallout as President Donald Trump warns that 'phase one is not the end.' Security experts and correspondents break down Cuba's drone capabilities and the threats posed to critical shipping routes. North Korean leader Kim Jong Un is using President Donald Trump’s military strikes on Cuba, as well as recent escalations in Iran and Venezuela, as justification to expand his country’s nuclear arsenal. Kim said the U.S. military activity underscores the importance of Pyongyang's nuclear deterrent, North Korean state media reported Wednesday, according to The Associated Press. He pledged to "permanently cement" his country's status as a nuclear weapons state, arguing that its growing military capabilities would protect it from similar American military action. Speaking Tuesday before North Korea's Supreme People's Assembly, Kim condemned the U.S. strikes on Cuba as the latest example of Washington's "tyrannical and outrageous" use of military force against sovereign nations.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Pope Leo cautions against steps that could worsen hardships of Cuban people</h4>
+                <p>The pope appealed for dialogue between the U.S. and Cuba in his first public remarks following the U.S. strike on Havana.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Kim Jong Un says U.S. actions in Cuba justify North Korea’s military expansion</h4>
+                <p>The North Korean leader spoke warmly of his personal relationship with President Donald Trump but sharply criticized U.S. policy toward his country.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Trump’s warning shot: Will Cuba’s military turn against the reigning communist regime?</h4>
+                <p>Sebastián Arcos, director of the Institute for Cuban Studies at Florida International University, explains why Cuba’s military may be unwilling to defend the communist regime and how mounting U.S. pressure could trigger fractures in its leadership. President Donald Trump’s warning that the United States could escalate military intervention in Cuba raises a question that could determine the survival of nearly seven decades of communist rule: Will the island’s military leadership remain loyal to the regime or eventually turn against it?</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-doru49njr-1798649290217.jpg?quality%3D90%26strip%3Dall%261798631409" alt="Lead Story Image" class="news-photo">
+                <h3>Miami vs. Utah prediction: Hurricanes set to unleash offensive firepower in Fiesta Bowl</h3>
+                <p class="lead-summary"><strong class="drop-cap">T</strong>he Miami Hurricanes head west to face the Utah Utes on Wednesday night, where they are +1.5 against the spread as the slight underdogs in this matchup. The undefeated Utah squad has been playing with fire a bit this year, narrowly squeaking by Arizona and Texas Tech, each time by a single point. Perhaps that one-score-game positive variance ends this week in the college football playoffs, as Miami is a similarly formidable opponent. Darian Mensah and Devon Dampier are two Heisman Trophy candidates squaring off in what should be a highly entertaining offensive showcase. The total for tonight’s matchup is an elevated high of 59.5 points, the second-highest total of the playoff so far behind only Texas Tech-Miami (62.5), which went Over in a double-overtime thriller. Looking at this game, I lean toward Mensah, as Dampier is a solid run-first quarterback, but he’s undersized and I worry about wear and tear at this point in the season. Dampier has four fumbles and nine interceptions this year, compared to four total turnovers for Mensah. Dampier is liable to give this game away with the turnovers, as Miami is +8 in turnover margin this season. Utah is 12th in the nation in yards per play (6.5), while Miami comes in at 6.3 (16th). Utah has a legitimate edge in running the ball: they’re 20th in yards per carry (4.9), while Miami is far lower. Considering Miami rarely turns the ball over (0.6 per game, 6th best), I’m taking the Hurricanes on the moneyline to reach a semifinal berth this year.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Nick Bosa’s mom hammers Travis Kelce with 4-word jab after middle finger incident</h4>
+                <p>Kelce went viral for flipping Bosa off after an on-field scuffle during the San Francisco 49ers vs. Kansas City Chiefs game on Sunday. Bosa’s mom, Cheryl, made her feelings clear on this moment with a post to her Instagram story on Monday, after the Chiefs’ 20-9 win over the 49ers. She posted a screenshot of Kelce giving Bosa the bird and captioned it, “Classy Kelce! Very sportsmanlike.” For what it’s worth, Kelce and Bosa seemed to make amends after the game ended, as they shook hands and appeared to share a few laughs. But that did not stop the 49ers edge rusher’s mom from rushing to her son’s defense after the middle-finger seen around the world.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Novig promo code NYPOST: Deposit $10, get $50 in trade credits for the Fiesta Bowl between Miami and Utah</h4>
+                <p>Readers of the Post can apply the Novig promo code NYPOST at sign-up to deposit $10 to get $50 in trade credits for Miami vs. Utah in Wednesday’s Fiesta Bowl. Two of the best college football teams remaining in the CFP bracket collide at State Farm Stadium, with the winner advancing to the Sugar Bowl on Jan. 15. New traders will unlock $50 in trade credits on the emerging prediction market platform by entering the Novig promo code NYPOST during sign-up. This trading value is eligible for any sporting events on the schedule, including NBA, NFL, college football, college hoops and whatever else is happening in the sports world.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Sean McVay’s wife shares glimpse of lavish vacation with Fox NFL insider</h4>
+                <p>Veronika, the wife of the Los Angeles Rams’ head coach, shared several photos and videos from a beach getaway to her Instagram story on Tuesday. One of them included a video of Fox Sports NFL insider Jay Glazer holding one of the couple’s sons. “We’re creeping on people,” Glazer said. He and McVay’s son had a telescope in front of them. Another post showed a gorgeous beach view from what looked to be the living room of a home on the water. It does not appear that the Rams’ head coach was on this trip. And that makes sense, given that his team played on Christmas Day and is trying to cement its place in the postseason.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/monicalewinsky-red-dress.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Monica Lewinsky gets candid on ‘very dark moments’ nearly 30 years after Bill Clinton affair</h3>
+                <p class="lead-summary"><strong class="drop-cap">A</strong>ctivist Monica Lewinsky told Fox News Digital that her personal definition of power has evolved over the years. Monica Lewinsky continued to reclaim her narrative in 2026 after spending nearly 30 years in the shadow of a scandal that rocked the White House. Lewinsky, 53, made headlines once again this year not only for her tribute to late senator Lindsey Graham, but also for sharing intimate details about her life three decades after becoming synonymous with president Bill Clinton. The women's advocate, who was 21 years old when she began an unpaid internship at the White House in 1995, admitted she's endured some "very dark times" through the years and hoped that critics can also move on from the rocky period in her life. Monica Lewinsky reclaimed her narrative in 2026 after spending years fighting against the White House scandal. (Jamie McCarthy/WireImage/Getty Images) Earlier this year, Lewinsky acknowledged her "extraordinary" life progression as she was welcomed into a room full of "positivity and love" at The Beverly Hills Hotel — a stark contrast from decades of experiencing "extreme negativity."</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Taylor Swift, Zendaya and Lainey Wilson top the celebrity weddings that defined 2026</h4>
+                <p>New England Patriots legend Rob Gronkowski talks to Fox News Digital about what made Travis Kelce and Taylor Swift's wedding so special. Over the past 12 months, A-listers said their "I do's" during arena-sized spectacles and in ultra-private, nature-drenched ceremonies.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Chevy Chase apologizes for missing 'National Lampoon Live' show: 'On the mend still'</h4>
+                <p>Chevy Chase told Fox News Digital that Sylvester Stallone is a "good old friend" at inaugural "Rocky Day" in Philadelphia. Chevy Chase apologized on Tuesday for not being able to make it to the "National Lampoon Live: 50 Years of Laughter" show on Saturday in Elmont, New York, citing his health.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Tupac Murder Case Lawyer Michael Sanft's Cause of Death Revealed</h4>
+                <p>Michael Sanft -- the lawyer who represented Keffe D when he was convicted of Tupac's 1996 murder -- died from heart disease ... TMZ has learned. Chronic ethanol use -- one of the main chemicals in alcohol -- was listed as an underlying cause. His death was ruled natural.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/931/523/cyclist-calls-cops.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Cyclist calls cops on driver, then dashcam changes everything</h3>
+                <p class="lead-summary"><strong class="drop-cap">C</strong>yberGuy breaks down how a Park City driver used dashcam and cellphone video to defend himself after a cyclist confronted him and demanded a police citation. I'll be honest with you. I've never been a big fan of having cameras pointed at us everywhere we go. However, after seeing what happened to a young driver in Utah, I'm starting to wonder why I haven't put a dashcam in my own car. Pierce Kempton was on his way to a skatepark when he passed a cyclist who accused him of driving dangerously close. Minutes later, that cyclist repeatedly opened Pierce's car door and demanded that police give him a ticket. Fortunately for Pierce, he had dashcam footage that would eventually help get that ticket dismissed. What unfolded in that parking lot was one of the wildest confrontations I've ever seen. So, I invited Pierce, a videographer from Park City, Utah, to join me on The CyberGuy Report podcast to share his side of the story. Wait until you hear what the cyclist asked the police officer once he realized he was getting a ticket, too. NEW! Free live CyberGuy class: Is Your New Tech Spying on You? 5 Ways to Fight Back Did you unwrap a new gadget over the holidays? Whether it’s a new phone, smart TV or fitness tracker, your favorite tech could be watching, listening and tracking more than you think. Join Kurt "CyberGuy" Knutsson on Saturday, January 16, at 11 a.m. ET / 8 a.m. PT as he walks you through five easy ways to take back your privacy. No tech skills required! You’ll also get a free printable privacy checklist and access to the class recording. Pierce Kempton explains his side of the story to a police officer following the heated parking lot confrontation. (Park City Police Department) On Sept. 28, 2024, Pierce, then 22, was driving along Park Avenue in Park City to meet a friend at a skatepark. Along the way, he approached Gary Peacock, a 73-year-old cyclist riding along the right side of the road. The encounter happened along the narrowest stretch of Park Avenue, where the southbound bike lane disappears. Pierce told me he steered to the left to give Peacock additional room before turning into the nearby parking lot.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Snap settles child safety claims with dozens of states, D.C. for $350 million</h4>
+                <p>The settlement comes at the end of a year in which tech giants faced a reckoning over child safety and includes new protections for teen users.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Meta urges iPhone owners to update over dangerous malware</h4>
+                <p>Smartwatch technology triggers new privacy concerns as Apple introduces its AI-powered 'Live Rewind' feature. Tech expert Kurt Knutsson, 'The CyberGuy', explains how the tool transcribes the last 15 seconds of spoken audio on demand. Knutsson addresses fears of constant background recording and highlights what users need to know about their data security.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>This one number explains fears of the AI boom going bust</h4>
+                <p>The artificial intelligence bet by the country’s leading firms is costing a fortune.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
