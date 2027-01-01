@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neo News</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=UnifrakturMaguntia&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --ink: #1a1a1a;
+            --paper: #f4ebd0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        @page {
+            margin: 0;
+        }
+
+        body {
+            background-color: #c8c0a8;
+            color: var(--ink);
+            font-family: 'PT Serif', Georgia, serif;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newspaper-container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--paper);
+            padding: 20px 28px 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+        }
+        .masthead {
+            font-family: 'UnifrakturMaguntia', cursive, serif;
+            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            line-height: 1;
+        }
+        .tagline {
+            font-family: 'PT Serif', serif;
+            font-style: italic;
+            font-size: 0.82rem;
+            margin: 6px 0 4px;
+        }
+        .meta-bar {
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            padding: 3px 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .front-page-columns {
+            column-count: 3;
+            column-gap: 0;
+            column-rule: 1px solid var(--ink);
+        }
+        
+        @media (max-width: 600px)  { .front-page-columns { column-count: 1; } }
+        @media (max-width: 900px)  { .front-page-columns { column-count: 2; } }
+
+        .news-section {
+            break-inside: avoid-column;
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-fullwidth {
+            column-span: all;
+            border-top: 3px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px 0 16px;
+        }
+        @media (min-width: 700px) {
+            .section-fullwidth {
+                grid-template-columns: 1.6fr 1fr;
+                align-items: start;
+            }
+            .section-fullwidth .section-banner {
+                grid-column: 1 / -1;
+            }
+            .section-fullwidth .minor-stories-container {
+                border-top: none;
+                border-left: 1px solid var(--ink);
+                padding: 0 0 0 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        .section-banner {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        .story-lead h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.85rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 6px 0 5px;
+        }
+        .lead-summary {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .drop-cap {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            line-height: 1;
+            padding-right: 5px;
+            padding-top: 3px;
+        }
+
+        .minor-stories-container {
+            border-top: 1px dashed var(--ink);
+            padding-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .story-minor {
+            padding: 6px 0;
+            border-bottom: 1px dotted #999;
+        }
+        .story-minor:last-child { border-bottom: none; padding-bottom: 0; }
+        .story-minor h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 3px;
+        }
+        .story-minor p {
+            font-size: 0.78rem;
+            line-height: 1.45;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .source-credit {
+            font-size: 0.67rem !important;
+            font-style: italic;
+            text-align: right !important;
+            color: #444;
+            margin-top: 4px;
+        }
+        .news-photo {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.35) brightness(0.9) sepia(25%);
+            mix-blend-mode: multiply;
+            border: 2px double var(--ink);
+            display: block;
+        }
+
+        @media print {
+            body { background: var(--paper); padding: 0;
+                    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .newspaper-container { box-shadow: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="newspaper-container">
+    <header>
+        <h1 class="masthead">The Neo News</h1>
+        <div class="tagline">"Keeping You Informed the Old-Fashioned Way"</div>
+        <div class="meta-bar">
+            <span>VOL. CXXIV · No. 42,110</span>
+            <span>THURSDAY, DECEMBER 31, 2026</span>
+            <span>PRICE 25 CENTS</span>
+        </div>
+    </header>
+    <main class="front-page-columns">
+        
+        <section class="news-section section-US section-fullwidth">
+            <div class="section-banner">US</div>
+            <article class="story-lead">
+                <img src="https://thefederalist.com/wp-content/uploads/2026/12/robin-worrall-FPt10LXK0cg-unsplash-1200x675.jpg" alt="Lead Story Image" class="news-photo">
+                <h3>Why GOP Consultants Are Losing The Social Media Generation And How To Fix It</h3>
+                <p class="lead-summary"><strong class="drop-cap">P</strong>oliticians considered perfect by the consultant class won’t beat the ones who can consistently film 30-second videos that go viral. From the start of 2026 through the midterms, “Senate Democrats drew 7.4x more engagement than Republicans,” according to an audit by Trump adviser and political consultant Alex Bruesewitz. So while many commentators have pointed to the economy as the primary reason for the Republican wipeout in the midterms, the GOP didn’t just lose the financial economy; it lost the attention economy too. The attention economy cannot be measured by traditional economic metrics such as GDP growth or the Consumer Price Index. Instead, it is identified by which candidates most consistently capture voters’ eyeballs. Whose videos get a teenager to stop doomscrolling to listen to the message, and whose videos get that same teen to dismiss the candidate as “just another politician”? We can draw on insights from economist Friedrich Hayek to make this point clearer. Hayek summed up socialism’s central failure with one problem: information. Hayek concluded that no central government could ever allocate prices more effectively than a free market because of the overwhelming amount of information inherent to an economy. Elections are similarly big and messy. Many elections deal with complicated local issues; more still hinge on the subjective feelings of voters. There is no omniscient political strategist who can control for all these factors. For Hayek, currency solved the information problem. The laws of supply and demand would result in equilibria, denominated by prices. In the digital age, followers, likes, and reposts can reflect the revealed preferences of voters. Of course, this is by no means a perfect analogy. No one would suppose that social media always, or even more often than not, sets equilibria as accurate as prices. Markets can be rigged, and so can Big Tech feeds: Outside of X, conservatives are often heavily censored, so it can be hard to discern how much online engagement is organic versus rigged. But just as the dinner table priced at $1,000 collects dust in the corner of the furniture store when no one would buy it for more than $500, many politicians considered perfect by the consultant class won’t beat the ones who can consistently film 30-second videos that go viral. There is no question the GOP lost the battle in the attention economy in 2026. Just think about any Senate race from the midterm elections. Which party’s nominee was more interesting? Who was more charismatic? If you have voting-age kids who use social media, who did they bring up in conversation?</p>
+                <p class="source-credit">— The Federalist</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>The Democratic Socialists of America Plan to Shut Down Amazon Entirely</h4>
+                <p>In news that will surprise no one, the Democratic Socialists of America don't just want to regulate businesses and seize control of everything — just like their buddies in Cuba did — but they want to shut down one of the nation's largest retailers and employers: Amazon. The socialists have been waging war on the company for a while, with New York targeting it via the Delivery Protection Act, which will lead thousands of last-mile delivery workers to lose their jobs and cost New Yorkers at least $5 more on every delivery order. Socialists believe that because companies make a lot of money, they can afford to pay for their insane welfare schemes. But the people who have never held a real job a day in their lives don't understand what profit margins and expenses are, and that even Amazon has a slim profit margin that keeps the company in business.</p>
+                <p class="source-credit">— Townhall</p>
+            </div>
+            <div class="story-minor">
+                <h4>How Trump’s Interventions Are Worse Than Iraq</h4>
+                <p>Left: Then-President George W. Bush announces the start of the Iraq War in a televised address from the Oval Office, March 19, 2003. Right: President Donald Trump speaks at a press conference at Mar-a-Lago in Palm Beach, Fla., following U.S. strikes on Cuba, December 28, 2026. The Trump administration’s military interventions over the last year — against the Venezuelan, Iranian, and Cuban regimes — have not been as costly as the Iraq war. They have, thankfully, generated far fewer casualties. In other respects, though, they have been worse. Unlike President Trump’s wars, the Iraq conflict complied with the Constitution. President George W. Bush made the case for military action and persuaded both Congress and the public. A bipartisan majority in Congress voted to authorize force.</p>
+                <p class="source-credit">— National Review</p>
+            </div>
+            <div class="story-minor">
+                <h4>'This cannot be tolerated': DHS to investigate Loudoun County schools over adult Afghan migrants in brawl at high school</h4>
+                <p>DHS says it will investigate a brawl at high school that involved two adult Afghan migrant students. The U.S. Department of Homeland Security said it would fully investigate a harrowing incident at Loudoun County Schools in Virginia. Loudoun County School Board member Deana Griffiths called for a districtwide audit after a bizarre fight that included two Afghan students at Potomac Falls High School. Seven students in total were charged over the Dec. 7 incident. The district defended its actions and claimed its policies allowed it to determine student punishments on a 'case-by-case basis.' Eighteen-year-old Ahmad Bakhshi and 21-year-old Naweed Sultani were charged with assault and battery for the fight that was caught on video.</p>
+                <p class="source-credit">— The Blaze</p>
+            </div></div>
+        </section>
+        <section class="news-section section-World">
+            <div class="section-banner">World</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/09/1200/675/iran-tehran-rally.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>Iran declares it's 'ready for war' as Trump reportedly weighs renewed military strikes</h3>
+                <p class="lead-summary"><strong class="drop-cap">R</strong>egional tensions escalate as President Donald Trump reportedly considers resuming major combat operations against Iran within the next few weeks. IAEA Director General Rafael Grossi warns that Iran's nuclear program is "stronger than before." Iranian Foreign Minister Abbas Araghchi warned Thursday that Tehran is prepared for renewed warfare after President Donald Trump reportedly convened his national security team to discuss the possibility of resuming major military operations against the Islamic Republic. "Do not threaten us. We are ready for war, more prepared than ever, with firm resolve and capabilities that will surprise you again," Araghchi said, according to Iran's state-run IRNA news agency. Speaking in the southern Iranian city of Minab, Araghchi accused Washington of failing to achieve its military and political objectives and warned that renewed attacks against Iran would endanger the wider Middle East. "The whole region should be careful," he said, according to Reuters. Iranian Foreign Minister Abbas Araghchi speaks during a joint press conference with Turkish Foreign Minister Hakan Fidan (not pictured) in Tehran, Iran, Nov. 30, 2025.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Iran’s foreign minister says country is primed for more war in 2027</h4>
+                <p>President Donald Trump is reportedly weighing a fresh round of military strikes on Iran after 10 months of conflict.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Florida flexes financial muscle against European nations over anti-Israel boycotts</h4>
+                <p>Fox News' Steve Harrigan reports on the United Kingdom barring imports from Israeli West Bank settlements, with France and Canada joining the ban, on ‘Special Report.’ Florida is fighting back against anti-Israel boycotts in Europe, using the financial weight of its public pension fund to impose investment restrictions on Ireland and at least two other nations in response to their bans on imports of goods produced in Israeli settlements in the West Bank.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Venezuela’s most popular politician angles to lead Trump’s neo-colony</h4>
+                <p>A resurgent María Corina Machado, packing a fervent base of support and a detailed plan, seeks relevance on a path to a new government.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Sports">
+            <div class="section-banner">Sports</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-dfxmuivnh-1798733954853.jpg?quality%3D90%26strip%3Dall%261798716035" alt="Lead Story Image" class="news-photo">
+                <h3>Warriors’ optimism after Anthony Davis trade cooled after another starter goes down</h3>
+                <p class="lead-summary"><strong class="drop-cap">S</strong>AN FRANCISCO — The Warriors could get their first glimpse of a close-to-full-strength starting five when they host the Nets on Saturday, with the potential debut of Anthony Davis and return of Stephen Curry, who has missed the past two games with a bone bruise in his knee. An awkward screen that left Brandin Podziemski doubled over late in their 106-105 win over the Rockets on Wednesday threatens to get in the way of their best-laid plans. The fourth-year guard is set to undergo an MRI on his left hip, coach Steve Kerr revealed after the game. He was shaken up when he ran into Amen Thompson while chasing Reed Sheppard around a screen with less than five minutes left in the game. He initially recovered but doubled over and fell to the floor in pain moments later. He remained down for some time before gingerly hobbling off the court and back to the locker room with the assistance of Dr. Rick Celebrini, the head of the team’s training staff. Podziemski appeared to be in serious discomfort, grabbing at his left side. He had a hard time making it off the court but was walking better by the time he disappeared into the tunnel. Brandin Podziemski had to be helped to the locker room after taking a hard hit on this play pic.twitter.com/jYxzdRTL3S Before the injury, Podziemski was putting together another sensational game in what has been a breakout season. He had 26 points on 10-of-21 shooting in 34 minutes, stepping up as the primary scorer in a game without Curry or Green or Davis (or Jimmy Butler).</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Warriors star rookie pays tribute to Draymond Green, reveals immediate pain</h4>
+                <p>SAN FRANCISCO — Yaxel Lendeborg processed the Warriors’ stunning trade of Draymond Green for Anthony Davis like he does with just about everything else that comes his way. Golden State’s star rookie whom Green had taken under his wing almost immediately acknowledged the deal on social media, calling it his “first NBA heartbreak.” He paid special tribute in the Warriors’ first game without Green on Wednesday — a 106-105 win over the Rockets — and was clearly still going through it when he took the podium after the game. “He’s been my vet this year,” Lendeborg said. “A guy I’ve been asking every single question, teaching me about the game, making fun of me, playing a big brother or just mentor role in general – so it really hurt to see him go, like, out of nowhere.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Man with fractured skull from fight at youth softball game released from hospital as parents face felony charges</h4>
+                <p>A man who suffered serious injuries during a violent altercation at a girls’ softball game in Sugar Land, Texas, in October was released from the hospital and is able to walk and talk, his attorney Steve Shellist said Tuesday, according to KHOU 11. Shellist explained that his client is no longer in critical condition and making improvements, though his family is uncertain of the long-term effects of his injuries. The lawyer previously said his client sustained a broken cheekbone, a fractured skull, three brain bleeds and a blood clot in his head in the incident. A video reviewed by investigators allegedly showed Kiarious Marshun Hall striking the man in the head with a metal water bottle, knocking him unconscious, during a softball game between two 12-year-old softball teams at Imperial Park on Oct. 24.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Novig promo code NYPOST: Deposit $10, get $50 in trade credits for NHL Winter Classic</h4>
+                <p>The 2026 NHL Winter Classic hits Salt Lake City on New Year’s Eve and prediction market users can use the Novig promo code NYPOST to deposit $10 to receive $50 in trade credits. Colorado is a modest -120 moneyline favorite with the goal total set at 6.5 for the 6 p.m. ET face-off. New traders will unlock $50 in trade credits by entering the Novig promo code NYPOST during sign-up. This trading value is eligible for any sporting events on the schedule, including NBA, NFL, college football, college hoops, and whatever else is happening in the sports world. Novig is available in the following locations: Alaska, Arkansas, Florida, Georgia, Hawaii, Illinois, Indiana, Iowa, Kansas, Kentucky, Maine, Massachusetts, Minnesota, Missouri, Nebraska, New Hampshire, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, South Carolina, South Dakota, Texas, Vermont, Virginia, Washington, D.C., Wisconsin and Wyoming.</p>
+                <p class="source-credit">— New York Post</p>
+            </div></div>
+        </section>
+        <section class="news-section section-Entertainment">
+            <div class="section-banner">Entertainment</div>
+            <article class="story-lead">
+                <img src="https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnewspress-collage-go2xl3kjd-1798650360634.jpg?quality%3D90%26strip%3Dall%261798632584" alt="Lead Story Image" class="news-photo">
+                <h3>Celebrities’ most TMI health confessions of 2026 — from JLaw’s postpartum butthole to Mayim Bialik’s diarrhea</h3>
+                <p class="lead-summary"><strong class="drop-cap">B</strong>ack in the Golden Age of Hollywood, the rich and famous guarded their mystique at all costs. But today, between unfiltered podcasts, confessional essays and candid talk show appearances, A-listers are leaving absolutely nothing to the imagination. From the bedroom to the bathroom, here are eight of the most unforgettable TMI health confessions stars shared in 2026. Even Hollywood royalty isn’t immune to the brutal side of the “change of life.” In June, Halle Berry got candid with The Healthy about “plummeting” into perimenopause at 54 — and suddenly feeling like she had “razor blades in [her] vagina” during sex. Adding insult to injury, the actress’s doctors jumped the gun and misdiagnosed her with herpes before her test results even came back, leaving her “horrified.” The actual culprit was vaginal dryness, a common side effect of declining estrogen that can lead to burning, itching and painful intercourse. J.Law took her famously unfiltered interview style a step farther in November, opening up about the lasting physical changes she’s experienced since giving birth. “Your vagina will bounce back, your butthole won’t,” the Oscar-winning actress said during an appearance on the “Call Her Daddy” podcast, shocking host Alex Cooper, who was pregnant with her first child at the time. Lawrence, 36, shares two sons with husband Cooke Maroney. The couple welcomed Cy in 2022, and baby boy No. 2 arrived in early 2025.</p>
+                <p class="source-credit">— New York Post</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>Jelly Roll says he’s 'tired' of having 'man boobs’ as he recommits to weight loss journey after a setback</h4>
+                <p>While at the 2025 ACM Awards, Jelly Roll told Fox News Digital about the toughest part of losing weight after shedding close to 200 pounds. Jelly Roll's dramatic weight loss transformation not only peaked in 2026 but also plateaued. The singer faced a setback toward the end of the year, leading him to recommit to his goal days before the start of 2027.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Billionaire producer behind ‘Crazy Rich Asians,’ ‘Moneyball’ Sidney Kimmel dies</h4>
+                <p>Hollywood is in mourning with the news that a beloved film producer, fashion titan and billionaire philanthropist has passed away just after the Christmas holiday. Sidney J. Kimmel passed away at 98 years of age on Tuesday in Beverly Hills, according to a spokesperson for his foundation (via Deadline). Kimmel rose from humble working class roots in Philadelphia to forging an iconic career in film and fashion, giving away over $1 billion of his fortune throughout the years. Kimmel was born in Philadelphia, the son of a Jewish cab driver, who served two tours of duty for the US Army before attending Temple University, though he did not graduate.</p>
+                <p class="source-credit">— New York Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>Hollywood stars who died in 2026: PHOTOS</h4>
+                <p>A photo gallery of the stars lost in 2026.</p>
+                <p class="source-credit">— Fox News</p>
+            </div></div>
+        </section>
+        <section class="news-section section-ScienceTech section-fullwidth">
+            <div class="section-banner">Science & Tech</div>
+            <article class="story-lead">
+                <img src="https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/Password-Photo-2.jpg?ve=1&tl=1" alt="Lead Story Image" class="news-photo">
+                <h3>10 worst passwords of 2026 revealed. Is yours on the list?</h3>
+                <p class="lead-summary"><strong class="drop-cap">R</strong>et. FBI supervisory special agent Jason Pack explains how people can enable two-factor authorization and create solid passwords to avoid cyberattacks on ‘My View with Lara Trump.’ Before I tell you the most popular password in the world this year, I want you to take a wild guess. Got one? Well, here's a little hint. It showed up more than 7 million times in a new cybersecurity report. Every year, I look forward to seeing whether we’ve finally gotten a little more creative with our passwords. After looking at the worst passwords of 2026, I’m beginning to think I may be waiting a while. In fact, some people have apparently decided that typing six digits takes too much effort. A four-digit password has managed to work its way into the top five. So, did your password make this year’s list? Let's find out. I'll also show you how to check whether any of your other passwords could be putting your personal information at risk. NEW! Free live CyberGuy class: Is Your New Tech Spying on You? 5 Ways to Fight Back Did you unwrap a new gadget over the holidays? Whether it’s a new phone, smart TV or fitness tracker, your favorite tech could be watching, listening and tracking more than you think. Join Kurt "CyberGuy" Knutsson on Saturday, January 16, at 11 a.m. ET / 8 a.m. PT as he walks you through five easy ways to take back your privacy. No tech skills required! You’ll also get a free printable privacy checklist and access to the class recording. Your smartphone can help you spot weak or compromised passwords without spending a dime. (Photo by Kim Kulish/Corbis via Getty Images) Password management company NordPass recently released its eighth annual report on the world's 200 most common passwords. Working with NordLayer Intelligence by NordStellar and independent cybersecurity researchers, the company examined passwords exposed between September 2025 and September 2026. Researchers analyzed publicly available data breaches and information circulating on the dark web. The research covered 44 countries. For the seventh time in eight years, "123456" claimed the top spot worldwide. However, one of the biggest surprises was the appearance of "1234" in fifth place. Yes, somewhere along the way, we actually went backward.</p>
+                <p class="source-credit">— Fox News</p>
+            </article>
+            <div class="minor-stories-container">
+            <div class="story-minor">
+                <h4>The Post flagged suspicious Flock searches by police. Then the investigations began.</h4>
+                <p>At least 22 police officers or government employees resigned, were fired or faced criminal investigations after The Post inquired about possible misuse of the cameras.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div>
+            <div class="story-minor">
+                <h4>FTC sues Roblox and its CEO over child safety concerns</h4>
+                <p>Dave Baszucki, Roblox co-founder and CEO, discusses the platform's new 'Kids' and 'Select' accounts designed to enhance child safety. If you have children or grandchildren who play Roblox, I have a question for you. If you went into the parental controls and turned off the chat feature, would you expect your child to still be able to exchange messages with other players? I certainly wouldn't. However, as I discovered while looking into a new federal lawsuit, the answer depends on the type of communication we're talking about.</p>
+                <p class="source-credit">— Fox News</p>
+            </div>
+            <div class="story-minor">
+                <h4>Fed officials worry cyberattacks could hurt the U.S. economy</h4>
+                <p>Minutes of the central bank’s December meeting show officials discussing the need to be increasingly vigilant, after months of warnings about AI.</p>
+                <p class="source-credit">— Washington Post</p>
+            </div></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
